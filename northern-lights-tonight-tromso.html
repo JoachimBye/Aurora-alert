@@ -390,7 +390,15 @@
     loadStatus();
     loadKp();
     setInterval(loadStatus, 5 * 60 * 1000);
-    setInterval(refreshCam, 60 * 1000);
+    var camRefreshTimer = setInterval(refreshCam, 60 * 1000);
+
+    // If UiT's camera is unreachable, hide the frame instead of showing a broken
+    // image under a "Live" tag.
+    document.getElementById('live-cam').addEventListener('error', function () {
+      clearInterval(camRefreshTimer);
+      var frame = document.querySelector('.cam-frame');
+      if (frame) frame.style.display = 'none';
+    });
   </script>
 </body>
 </html>

@@ -665,6 +665,17 @@
       });
     });
 
+    // Default language: the sales flow is English; only Norwegian browsers (or an
+    // explicit ?lang=no) start on Norwegian.
+    (function () {
+      const wanted = new URLSearchParams(window.location.search).get('lang')
+        || (/^(no|nb|nn)/i.test(navigator.language || '') ? 'no' : 'en');
+      if (wanted !== 'no') {
+        const enBtn = document.querySelector('.lang-btn[data-lang="en"]');
+        if (enBtn) enBtn.click();
+      }
+    })();
+
     // Table of contents: open by default on wide screens, collapsible on mobile
     const wide = window.matchMedia('(min-width: 1024px)');
     function syncTocOpen() {

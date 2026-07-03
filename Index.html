@@ -189,9 +189,9 @@
     "mainEntity": [
       { "@type": "Question", "name": "What if it's cloudy my entire stay?", "acceptedAnswer": { "@type": "Answer", "text": "Weather is unpredictable in the Arctic. We monitor continuously, but cloud cover may prevent visibility. Our service is about maximizing your chances, you'll know the instant conditions are favorable, rather than guessing or wasting hours outside in the cold." } },
       { "@type": "Question", "name": "How is this different from aurora forecast apps?", "acceptedAnswer": { "@type": "Answer", "text": "Apps like \"My Aurora Forecast\" use solar wind predictions. We use actual camera verification from professional weather cameras at UiT. Think of it as the difference between a weather forecast and looking out the window." } },
-      { "@type": "Question", "name": "Will I get spam messages?", "acceptedAnswer": { "@type": "Answer", "text": "No. Maximum one alert per hour, only during prime viewing hours (6 PM – 12 AM). Your phone number is automatically deleted 48 hours after your pass expires. We never use it for marketing." } },
+      { "@type": "Question", "name": "Will I get spam messages?", "acceptedAnswer": { "@type": "Answer", "text": "No. Maximum one alert per hour, only during prime viewing hours (6 PM – 12 AM). Your phone number is automatically anonymized (permanently overwritten) within 48 hours after your pass expires. We never use it for marketing." } },
       { "@type": "Question", "name": "What if I'm not in Tromsø city center?", "acceptedAnswer": { "@type": "Answer", "text": "Our cameras are in Breivika, approximately 5 km from Tromsø center. Aurora visibility is regional, if it's visible on our cameras, you'll likely see it within a 50 km radius, assuming clear skies at your location." } },
-      { "@type": "Question", "name": "What happens after my 5 days expire?", "acceptedAnswer": { "@type": "Answer", "text": "Your alerts stop automatically. No recurring charges, no subscription to cancel. Your phone number is purged from our system within 48 hours. If you want more time, simply purchase a new pass." } }
+      { "@type": "Question", "name": "What happens after my 5 days expire?", "acceptedAnswer": { "@type": "Answer", "text": "Your alerts stop automatically. No recurring charges, no subscription to cancel. Your phone number is anonymized in our system within 48 hours — permanently overwritten. If you want more time, simply purchase a new pass." } }
     ]
   }
   </script>
@@ -290,8 +290,8 @@
               </div>
             </div>
             <div class="animate-slide-up-delayed-3" style="max-width:28rem;margin:2.5rem auto 0">
-              <div class="stats-grid">
-                <div><div id="stat-alerts" class="stat__number">22</div><div class="stat__label">Alerts since January 2026</div></div>
+              <div class="stats-grid" aria-live="polite">
+                <div id="stat-alerts-wrap"><div id="stat-alerts" class="stat__number">&mdash;</div><div id="stat-alerts-label" class="stat__label">Alerts since January 2026</div></div>
                 <div><div class="stat__number">4</div><div class="stat__label">Sky cameras (N·E·S·W)</div></div>
                 <div><div id="stat-interval" class="stat__number">15 min</div><div class="stat__label">Updated every 15 min</div></div>
               </div>
@@ -372,9 +372,9 @@
               <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 40rem; margin: 0 auto;">
                 <details class="faq-item"><summary><span>What if it's cloudy my entire stay?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Weather is unpredictable in the Arctic. We monitor continuously, but cloud cover may prevent visibility. Our service is about <strong style="color: var(--color-text-primary)">maximizing your chances</strong>, you'll know the instant conditions are favorable, rather than guessing or wasting hours outside in the cold.</p></div></details>
                 <details class="faq-item"><summary><span>How is this different from aurora forecast apps?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Apps like "My Aurora Forecast" use <strong style="color: var(--color-text-primary)">solar wind predictions</strong>. We use <strong style="color: var(--color-green-primary)">actual camera verification</strong> from professional weather cameras at UiT. Think of it as the difference between a weather forecast and looking out the window.</p></div></details>
-                <details class="faq-item"><summary><span>Will I get spam messages?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>No. Maximum one alert per hour, only during prime viewing hours (6 PM – 12 AM). Your phone number is automatically deleted <strong style="color: var(--color-text-primary)">48 hours after your pass expires</strong>. We never use it for marketing.</p></div></details>
+                <details class="faq-item"><summary><span>Will I get spam messages?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>No. Maximum one alert per hour, only during prime viewing hours (6 PM – 12 AM). Your phone number is automatically anonymized (permanently overwritten) <strong style="color: var(--color-text-primary)">within 48 hours after your pass expires</strong>. We never use it for marketing.</p></div></details>
                 <details class="faq-item"><summary><span>What if I'm not in Tromsø city center?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Our cameras are in Breivika, approximately 5 km from Tromsø center. Aurora visibility is regional, if it's visible on our cameras, you'll likely see it within a 50 km radius, assuming clear skies at your location.</p></div></details>
-                <details class="faq-item"><summary><span>What happens after my 5 days expire?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Your alerts stop automatically. No recurring charges, no subscription to cancel. Your phone number is purged from our system within 48 hours. If you want more time, simply purchase a new pass.</p></div></details>
+                <details class="faq-item"><summary><span>What happens after my 5 days expire?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Your alerts stop automatically. No recurring charges, no subscription to cancel. Your phone number is anonymized in our system within 48 hours — permanently overwritten. If you want more time, simply purchase a new pass.</p></div></details>
               </div>
             </div>
           </section>
@@ -647,7 +647,7 @@
         </p>
 
         <!-- Disclaimer -->
-        <p class="text-center" style="font-size:0.68rem;color:rgba(255,255,255,0.22);font-style:italic;line-height:1.55;margin-top:0.75rem;padding:0 0.5rem">
+        <p class="text-center" style="font-size:0.68rem;color:var(--color-text-muted);font-style:italic;line-height:1.55;margin-top:0.75rem;padding:0 0.5rem">
           Pilot project powered by data from UiT StormCast. Visibility depends on weather conditions — cloud cover may obstruct the view.
         </p>
 
@@ -681,28 +681,56 @@
 
     // --- Navigation ---
     let cameraInterval = null;
+    let openerElement = null;
 
     function openRegistration() {
+      openerElement = document.activeElement;
       landingPage.classList.add('hidden');
       registrationPage.classList.add('active');
       if (termsCheckbox) termsCheckbox.focus();
       window.scrollTo(0, 0);
       refreshCameraImage();
       cameraInterval = setInterval(refreshCameraImage, CAMERA_REFRESH_MS);
+      // Give the overlay a history entry so the back button closes it instead of
+      // navigating away mid-purchase (mobile instinct).
+      if (!(history.state && history.state.checkout)) {
+        history.pushState({ checkout: true }, '', '#checkout');
+      }
     }
 
-    function closeRegistration() {
+    function closeRegistration(fromPopstate) {
       landingPage.classList.remove('hidden');
       registrationPage.classList.remove('active');
       clearInterval(cameraInterval);
       cameraInterval = null;
+      if (openerElement && typeof openerElement.focus === 'function') {
+        openerElement.focus();  // WCAG 2.4.3: return focus to the trigger
+      }
+      if (!fromPopstate && history.state && history.state.checkout) {
+        history.back();
+      }
     }
+
+    window.addEventListener('popstate', () => {
+      if (registrationPage.classList.contains('active')) closeRegistration(true);
+    });
 
     // --- Camera Feed ---
     function refreshCameraImage() {
       if (liveCamImg) {
         liveCamImg.src = CAMERA_URL + '?t=' + Date.now();
       }
+    }
+
+    // If UiT's camera is unreachable, hide the whole camera card rather than
+    // showing a broken image under a "LIVE" badge in the purchase moment.
+    if (liveCamImg) {
+      liveCamImg.addEventListener('error', () => {
+        clearInterval(cameraInterval);
+        cameraInterval = null;
+        const card = liveCamImg.closest('.card');
+        if (card) card.style.display = 'none';
+      });
     }
 
 
@@ -769,10 +797,18 @@
     fetch("https://aurora-real-time-backend-production.up.railway.app/stats")
       .then(r => r.json())
       .then(d => {
-        document.getElementById("stat-alerts").textContent = d.alerts_since_jan_2026;
+        const count = (d.alerts_since_jan !== undefined) ? d.alerts_since_jan : d.alerts_since_jan_2026;
+        document.getElementById("stat-alerts").textContent = count;
+        if (d.alerts_year) {
+          document.getElementById("stat-alerts-label").textContent = "Alerts since January " + d.alerts_year;
+        }
         document.getElementById("stat-interval").textContent = d.scan_interval_minutes + " min";
       })
-      .catch(() => {});
+      .catch(() => {
+        // No live data — hide the alert counter instead of showing a stale number.
+        const wrap = document.getElementById("stat-alerts-wrap");
+        if (wrap) wrap.style.display = "none";
+      });
   </script>
 </body>
 </html>
