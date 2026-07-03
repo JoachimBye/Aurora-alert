@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aurora Real Time | Northern Lights Alerts in Tromsø</title>
   <link rel="canonical" href="https://aurorarealtime.com/">
-  <meta name="description" content="Get instant SMS alerts when the Northern Lights are actually visible over Tromsø. AI monitors professional camera feeds from UiT The Arctic University of Norway 24/7.">
+  <meta name="description" content="Get instant SMS alerts when the Northern Lights are actually visible over Tromsø. AI checks professional camera feeds from UiT The Arctic University of Norway every 15 minutes on aurora-season evenings (Sep–Mar).">
   <meta name="theme-color" content="#0a0f1a">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="styles.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Aurora Real Time | Northern Lights Alerts in Tromsø">
-  <meta property="og:description" content="Get instant SMS alerts when the Northern Lights are actually visible in Tromsø. AI monitors university cameras 24/7. Not predictions — verified sightings.">
+  <meta property="og:description" content="Get instant SMS alerts when the Northern Lights are actually visible in Tromsø. AI checks university sky cameras every 15 minutes on winter evenings. Not predictions — verified sightings.">
   <meta property="og:url" content="https://aurorarealtime.com/">
   <meta property="og:image" content="https://aurorarealtime.com/nordlysbilde1.jpeg">
   <meta property="og:image:alt" content="Northern Lights visible over Tromsø, Norway">
@@ -112,6 +112,8 @@
     .map-promo:hover .map-promo__link svg { transform: translateX(3px); }
     @media (max-width: 640px) { .map-promo { flex-direction: column; align-items: flex-start; padding: 1.5rem; gap: 1.25rem; } .map-promo__link { width: 100%; justify-content: center; } }
     .checkout-hero { width: 100%; border-radius: var(--radius-2xl); overflow: hidden; margin-bottom: 1.5rem; border: 1px solid var(--color-border); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 60px rgba(34, 197, 94, 0.06); }
+    .season-notice { background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.45); color: #fcd34d; border-radius: var(--radius-xl); padding: 0.875rem 1rem; font-size: 0.85rem; line-height: 1.55; margin-bottom: 1.25rem; }
+    .season-notice a { color: #fcd34d; text-decoration: underline; }
     .checkout-hero img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
     .section { padding-block: 5rem; }
     .section-label { display: inline-block; padding: 0.375rem 1rem; border-radius: 9999px; font-size: 0.875rem; color: var(--color-green-primary); background: rgba(34, 197, 94, 0.08); margin-bottom: 1rem; }
@@ -290,7 +292,7 @@
             <div class="animate-slide-up-delayed-3" style="max-width:28rem;margin:2.5rem auto 0">
               <div class="stats-grid">
                 <div><div id="stat-alerts" class="stat__number">22</div><div class="stat__label">Alerts since January 2026</div></div>
-                <div><div id="stat-accuracy" class="stat__number">90%</div><div class="stat__label">Accuracy</div></div>
+                <div><div class="stat__number">4</div><div class="stat__label">Sky cameras (N·E·S·W)</div></div>
                 <div><div id="stat-interval" class="stat__number">15 min</div><div class="stat__label">Updated every 15 min</div></div>
               </div>
             </div>
@@ -425,7 +427,7 @@
                 <div class="card" style="padding:1.75rem;text-align:center">
                   <div class="icon-box icon-box--purple mx-auto" style="margin-bottom:1rem"><svg width="24" height="24" fill="none" stroke="#a78bfa" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
                   <h3 class="font-heading" style="font-weight:600;font-size:1.125rem;margin-bottom:0.5rem">AI Analysis</h3>
-                  <p class="text-secondary" style="font-size:0.875rem;line-height:1.5">Machine learning models trained specifically for aurora detection</p>
+                  <p class="text-secondary" style="font-size:0.875rem;line-height:1.5">Advanced AI vision (GPT-4o) guided by aurora-specific detection instructions</p>
                 </div>
                 <div class="card" style="padding:1.75rem;text-align:center">
                   <div class="icon-box icon-box--blue mx-auto" style="margin-bottom:1rem"><svg width="24" height="24" fill="none" stroke="#60a5fa" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
@@ -502,6 +504,13 @@
           <p class="text-secondary" style="font-size:1rem;line-height:1.5">
             Real-time SMS alerts based on actual sky observations — not forecasts.
           </p>
+        </div>
+
+        <!-- Off-season notice (shown by JS outside Sep–Mar; monitoring is paused then) -->
+        <div id="season-notice" class="season-notice" role="status" hidden>
+          <strong>Monitoring is paused until September.</strong> Tromsø has midnight sun in summer, so
+          the Northern Lights are not visible and no alerts are sent. Your 5-day pass starts at purchase —
+          if you buy now, it will expire before monitoring resumes. Aurora season: <strong>September–March</strong>.
         </div>
 
         <!-- Data source -->
@@ -581,7 +590,7 @@
             </div>
             <div style="display:flex;gap:0.625rem;align-items:flex-start;font-size:0.82rem;color:var(--color-text-secondary);line-height:1.5">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px"><path d="M3 8.5L6.5 12L13 4" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>Active monitoring every evening 6:00 PM – 12:00 AM ("Prime Time")</span>
+              <span>Active monitoring every evening 6:00 PM – 12:00 AM, September–March</span>
             </div>
             <div style="display:flex;gap:0.625rem;align-items:flex-start;font-size:0.82rem;color:var(--color-text-secondary);line-height:1.5">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px"><path d="M3 8.5L6.5 12L13 4" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -634,7 +643,7 @@
 
         <!-- Social proof -->
         <p class="text-center animate-slide-up-delayed-3" style="font-size:0.75rem;color:var(--color-text-muted);margin-top:1.25rem">
-          ~<strong style="color:var(--color-text-secondary)">90% accuracy</strong> on confirmed sightings · Based on real camera data
+          <strong style="color:var(--color-text-secondary)">AI-verified sightings</strong> from 4 sky cameras · Real camera data, not forecasts
         </p>
 
         <!-- Disclaimer -->
@@ -659,6 +668,16 @@
     const termsCheckbox = document.getElementById('terms-checkbox');
     const stripeBtn = document.getElementById('stripe-btn');
     const liveCamImg = document.getElementById('live-cam-img');
+
+    // --- Season handling (monitoring runs Sep–Mar only; mirrors map.html) ---
+    const seasonNotice = document.getElementById('season-notice');
+    const nowMonth = new Date().getMonth() + 1;
+    const inAuroraSeason = (nowMonth >= 9 || nowMonth <= 3);
+    if (!inAuroraSeason) {
+      if (seasonNotice) seasonNotice.hidden = false;
+      const regHeadingAccent = document.querySelector('#reg-heading .text-green');
+      if (regHeadingAccent) regHeadingAccent.textContent = 'this winter';
+    }
 
     // --- Navigation ---
     let cameraInterval = null;
@@ -751,7 +770,6 @@
       .then(r => r.json())
       .then(d => {
         document.getElementById("stat-alerts").textContent = d.alerts_since_jan_2026;
-        document.getElementById("stat-accuracy").textContent = d.accuracy_percent + "%";
         document.getElementById("stat-interval").textContent = d.scan_interval_minutes + " min";
       })
       .catch(() => {});

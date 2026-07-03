@@ -454,8 +454,8 @@
 
           <!-- Title -->
           <h1 class="success-title fade-up-d2" style="margin-bottom:0.5rem">You're All Set!</h1>
-          <p class="success-subtitle fade-up-d2" style="margin-bottom:0.75rem">Your aurora alerts are active</p>
-          <p class="success-desc fade-up-d2" style="margin-bottom:2rem">
+          <p id="success-subtitle" class="success-subtitle fade-up-d2" style="margin-bottom:0.75rem">Your aurora alerts are active</p>
+          <p id="success-desc" class="success-desc fade-up-d2" style="margin-bottom:2rem">
             You'll receive an SMS the moment our AI confirms Northern Lights are visible in Tromsø. Keep your phone nearby during evening hours.
           </p>
 
@@ -466,7 +466,7 @@
           <div class="detail-grid fade-up-d3" style="margin-bottom:1.5rem">
             <div style="text-align:left">
               <p class="detail-label">Status</p>
-              <p class="detail-value"><span class="status-dot"></span>Active</p>
+              <p id="pass-status" class="detail-value"><span class="status-dot"></span>Active</p>
             </div>
             <div style="text-align:right">
               <p class="detail-label">Pass</p>
@@ -474,7 +474,7 @@
             </div>
             <div style="text-align:left">
               <p class="detail-label">Monitoring</p>
-              <p class="detail-value">6 PM – 12 AM</p>
+              <p class="detail-value">6 PM – 12 AM · Sep–Mar</p>
             </div>
             <div style="text-align:right">
               <p class="detail-label">Delivery</p>
@@ -493,7 +493,7 @@
               <div class="next-step__icon">
                 <svg width="14" height="14" fill="none" stroke="#22c55e" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
               </div>
-              <p class="next-step__text"><strong>Alerts start immediately.</strong> Our AI is already monitoring the Tromsø sky for you.</p>
+              <p id="next-step-monitoring" class="next-step__text"><strong>Alerts start immediately.</strong> Our AI is already monitoring the Tromsø sky for you.</p>
             </div>
 
             <div class="next-step">
@@ -537,5 +537,33 @@
     </main>
   </div>
 
+  <script>
+    // Monitoring runs Sep–Mar only (backend scheduler) — never promise instant
+    // alerts during midnight-sun months. Mirrors the season check in map.html.
+    (function () {
+      var month = new Date().getMonth() + 1;
+      var inSeason = (month >= 9 || month <= 3);
+      if (inSeason) return;
+
+      var status = document.getElementById('pass-status');
+      if (status) {
+        status.innerHTML = '<span class="status-dot" style="background:#fbbf24;animation:none"></span>Off-season';
+      }
+      var subtitle = document.getElementById('success-subtitle');
+      if (subtitle) subtitle.textContent = 'Your 5-day pass is registered';
+      var desc = document.getElementById('success-desc');
+      if (desc) {
+        desc.textContent = 'Heads up: it is currently off-season in Tromsø — the midnight sun makes '
+          + 'the aurora invisible in summer. Automated monitoring runs September–March, '
+          + 'every evening 6 PM–12 AM.';
+      }
+      var step = document.getElementById('next-step-monitoring');
+      if (step) {
+        step.innerHTML = '<strong>Monitoring resumes in September.</strong> Automated checks run '
+          + 'every 15 minutes during aurora season evenings. Questions about your purchase? '
+          + '<a href="contact.html" style="color:var(--color-green-primary)">Contact us</a>.';
+      }
+    })();
+  </script>
 </body>
 </html>
