@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tromsø Aurora Forecast: Clouds &amp; KP for 3 Nights</title>
+  <link rel="canonical" href="https://aurorarealtime.com/tromso-aurora-forecast.html" />
+  <meta name="description" content="Northern lights forecast for Tromsø: cloud cover and KP index for tonight and the next two nights, so you know which evening to go out." />
+  <meta name="theme-color" content="#0a0f1a">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tromsø Aurora Forecast: Clouds &amp; KP for 3 Nights">
+  <meta property="og:description" content="Northern lights forecast for Tromsø: cloud cover and KP index for tonight and the next two nights, so you know which evening to go out.">
+  <meta property="og:url" content="https://aurorarealtime.com/tromso-aurora-forecast.html">
+  <meta property="og:image" content="https://aurorarealtime.com/nordlysbilde1.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebPage", "name": "Tromsø Aurora Forecast: Clouds & KP for 3 Nights", "description": "Northern lights forecast for Tromsø: cloud cover and KP index for tonight and the next two nights, so you know which evening to go out.", "url": "https://aurorarealtime.com/tromso-aurora-forecast.html", "isPartOf": {"@type": "WebSite", "name": "Aurora Real Time", "url": "https://aurorarealtime.com/"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aurorarealtime.com/"}, {"@type": "ListItem", "position": 2, "name": "Tromsø Aurora Forecast", "item": "https://aurorarealtime.com/tromso-aurora-forecast.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will I see the northern lights in Tromsø tonight?", "acceptedAnswer": {"@type": "Answer", "text": "It depends mostly on clouds. Tromsø sits under the auroral oval, so even a KP of 1 or 2 can give a visible aurora if the sky is clear. A forecast can only tell you the odds; the live webcams show what is happening right now."}}, {"@type": "Question", "name": "How far ahead can the aurora be forecast?", "acceptedAnswer": {"@type": "Answer", "text": "The KP forecast from NOAA covers three days and becomes less certain the further ahead you look. Cloud forecasts for Tromsø can change within hours, so check again on the afternoon you plan to go out."}}, {"@type": "Question", "name": "What is a good KP index in Tromsø?", "acceptedAnswer": {"@type": "Answer", "text": "KP 2 or higher with clear skies is a good evening in Tromsø. Higher values mean brighter and more active aurora, but a high KP behind thick cloud shows you nothing."}}, {"@type": "Question", "name": "What should I do if it is cloudy in Tromsø?", "acceptedAnswer": {"@type": "Answer", "text": "Wait for a gap, or travel away from the coast. Inland areas such as Skibotn are often clearer than the city. The viewing map shows spots you can reach by foot, bus or car."}}]}
+  </script>
+
+  <style>
+    /* ===== Background + nav + footer (matches map.html) ===== */
+    .aurora-bg { position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 120% 60% at 20% 0%, rgba(34,197,94,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 50% at 80% 10%, rgba(45,212,191,0.04) 0%, transparent 50%),
+        radial-gradient(ellipse 100% 80% at 50% 100%, rgba(10,15,26,1) 0%, transparent 80%),
+        var(--color-bg-primary);
+      pointer-events: none; }
+    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      background: rgba(10,15,26,0.75); border-bottom: 1px solid var(--color-border); }
+    .nav__inner { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; height: 64px;
+      display: flex; align-items: center; justify-content: space-between; }
+    .nav__right { display: flex; align-items: center; gap: 1.5rem; flex-shrink: 0; }
+    .nav__links { display: none; align-items: center; gap: 2rem; list-style: none; }
+    .nav__links a { font-size: 0.875rem; color: var(--color-text-secondary); text-decoration: none; transition: color var(--transition-base); position: relative; }
+    .nav__links a:hover { color: var(--color-text-primary); }
+    .nav__links a.active { color: var(--color-text-primary); }
+    .nav__links a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--color-green-primary); border-radius: 1px; }
+    @media (min-width: 768px) { .nav__links { display: flex; } }
+    .nav__brand { min-width: 0; }
+    .nav__brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav__cta { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 1rem; border-radius: 9999px;
+      background: linear-gradient(135deg, var(--color-green-primary) 0%, var(--color-green-dark) 100%); color: #fff;
+      font-family: var(--font-heading); font-size: 0.8125rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+      box-shadow: 0 2px 12px rgba(34,197,94,0.25); transition: transform var(--transition-base), box-shadow var(--transition-base); }
+    .nav__cta:hover { transform: translateY(-1px); box-shadow: 0 4px 18px rgba(34,197,94,0.4); }
+
+    .page-content { position: relative; z-index: 1; padding-top: 64px; }
+    .wrap { max-width: 56rem; margin: 0 auto; padding-inline: 1.5rem; }
+
+    /* ===== Hero / live status ===== */
+    .live-hero { padding-block: 2.5rem 1rem; }
+    .live-badge-top { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem; border-radius: 9999px;
+      background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2); font-size: 0.8125rem; font-weight: 500;
+      color: var(--color-green-primary); margin-bottom: 1rem; }
+    .live-badge-top .live-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse-glow 2s ease-in-out infinite; }
+    .live-hero h1 { font-family: var(--font-heading); font-size: clamp(1.85rem, 4.5vw, 2.75rem); font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 0.75rem; }
+    .live-lead { font-size: 1.0625rem; color: var(--color-text-secondary); line-height: 1.65; max-width: 42rem; }
+
+    /* The status card — the strongest cue on the page */
+    .status-card { margin-top: 1.75rem; border-radius: var(--radius-2xl); border: 1px solid var(--color-border);
+      background: var(--color-bg-card); backdrop-filter: blur(12px); padding: 1.5rem 1.5rem 1.25rem; }
+    .status-card.is-visible { border-color: rgba(34,197,94,0.35); box-shadow: 0 0 40px rgba(34,197,94,0.08); }
+    .status-headline { display: flex; align-items: center; gap: 0.85rem; }
+    .status-orb { width: 14px; height: 14px; border-radius: 50%; background: var(--color-text-muted); flex-shrink: 0; }
+    .status-card.is-visible .status-orb { background: var(--color-green-primary); box-shadow: 0 0 12px rgba(34,197,94,0.6); animation: pulse-glow 1.6s ease-in-out infinite; }
+    .status-title { font-family: var(--font-heading); font-size: clamp(1.25rem, 3.5vw, 1.6rem); font-weight: 700; line-height: 1.15; }
+    .status-sub { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--color-text-secondary); line-height: 1.5; }
+    .status-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .meta-pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.75rem; border-radius: 9999px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--color-border); font-size: 0.8125rem; color: var(--color-text-secondary); }
+    .meta-pill[hidden] { display: none; }
+    a.meta-pill { text-decoration: none; }
+    .meta-pill strong { color: var(--color-text-primary); font-weight: 600; }
+    .meta-pill .live-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    /* ===== Live camera ===== */
+    .cam-heading { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; margin-top: 2rem; }
+    .cam-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-top: 0.75rem; }
+    @media (min-width: 640px) { .cam-grid { grid-template-columns: 1fr 1fr; } }
+    .cam-grid .cam-frame { margin: 0; aspect-ratio: 16/9; }
+    .cam-grid .cam-frame a { display: block; height: 100%; }
+    .cam-note { margin-top: 0.6rem; font-size: 0.8125rem; color: var(--color-text-muted); line-height: 1.5; }
+    .cam-note a, .cta-link { color: var(--color-green-primary); }
+    .cta-link { font-size: 0.9375rem; }
+    .cam-frame { margin-top: 1.25rem; position: relative; width: 100%; aspect-ratio: 16/10; background: #080c14;
+      border-radius: var(--radius-2xl); overflow: hidden; border: 1px solid var(--color-border); }
+    .cam-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cam-live-tag { position: absolute; top: 0.75rem; left: 0.75rem; display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; background: rgba(0,0,0,0.55); backdrop-filter: blur(8px); border: 1px solid rgba(34,197,94,0.3);
+      border-radius: 20px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--color-green-primary); font-family: var(--font-heading); }
+    .cam-live-tag .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-green-primary); animation: pulse-glow 2s ease-in-out infinite; }
+    .cam-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 12px;
+      background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%); font-family: var(--font-mono);
+      font-size: 0.6rem; color: rgba(255,255,255,0.5); letter-spacing: 0.04em; display: flex; justify-content: space-between; }
+
+    /* ===== CTA ===== */
+    .cta-inline { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.875rem 1.75rem;
+      border-radius: var(--radius-xl); border: none; background: linear-gradient(135deg, var(--color-green-primary) 0%, var(--color-green-dark) 100%);
+      color: #fff; font-family: var(--font-heading); font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(34,197,94,0.3); transition: all var(--transition-smooth); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--color-green-glow); }
+    .cta-note { font-size: 0.8125rem; color: var(--color-text-muted); }
+
+    /* ===== Content sections ===== */
+    .section { padding-block: 2.5rem; border-top: 1px solid var(--color-border); }
+    .section h2 { font-family: var(--font-heading); font-size: clamp(1.4rem, 3.5vw, 1.85rem); font-weight: 700;
+      letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .section p { color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1rem; max-width: 44rem; }
+    .section p a { color: var(--color-green-primary); text-decoration: none; }
+    .section p a:hover { text-decoration: underline; }
+    .info-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.25rem; }
+    @media (min-width: 640px) { .info-grid { grid-template-columns: repeat(2, 1fr); } }
+    .info-card { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 1.25rem 1.35rem; }
+    .info-card h3 { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .info-card p { font-size: 0.875rem; line-height: 1.6; margin: 0; }
+
+    /* ===== FAQ ===== */
+    .faq-item { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 1.25rem 1.35rem; margin-bottom: 0.75rem; }
+    .faq-item summary { cursor: pointer; list-style: none; font-family: var(--font-heading); font-weight: 600; font-size: 1rem; line-height: 1.4; display: flex; justify-content: space-between; gap: 1rem; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item .faq-a { color: var(--color-text-secondary); font-size: 0.9375rem; line-height: 1.7; margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px solid var(--color-border); }
+
+    /* ===== Footer ===== */
+    .footer { border-top: 1px solid rgba(255,255,255,0.05); padding: 2rem 0; position: relative; z-index: 1; }
+    .footer__inner { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .footer__links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+    .footer__links a { font-size: 0.875rem; color: var(--color-text-secondary); text-decoration: none; }
+    .footer__links a:hover { color: var(--color-text-primary); }
+    .footer__copy { font-size: 0.75rem; color: var(--color-text-muted); line-height: 1.8; }
+    @media (min-width: 768px) { .footer__inner { flex-direction: row; align-items: center; justify-content: space-between; } }
+
+    /* ===== Forecast cards ===== */
+    .nights { display: grid; gap: 1rem; margin-top: 1.5rem; }
+    .night { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-2xl); padding: 1.25rem; }
+    .night__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .night h2 { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; }
+    .badge-v { padding: 0.3rem 0.75rem; border-radius: 9999px; font-size: 0.8125rem; font-weight: 600; border: 1px solid var(--color-border); color: var(--color-text-secondary); }
+    .badge-v.good { color: #22c55e; border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.08); }
+    .badge-v.possible { color: #2dd4bf; border-color: rgba(45,212,191,0.4); }
+    .badge-v.unlikely { color: #ffb450; border-color: rgba(255,180,80,0.4); }
+    .night__nums { margin-top: 0.6rem; font-size: 0.9375rem; color: var(--color-text-secondary); }
+    .night__nums strong { color: var(--color-text-primary); }
+    .hours { display: flex; gap: 4px; margin-top: 0.9rem; }
+    .hour { flex: 1; min-width: 0; text-align: center; font-size: 0.68rem; color: var(--color-text-muted); }
+    .hour__bar { height: 56px; border-radius: 6px; background: rgba(255,255,255,0.06); position: relative; overflow: hidden; margin-bottom: 4px; }
+    .hour__bar span { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(34,197,94,0.75), rgba(45,212,191,0.55)); }
+    .updated { margin-top: 0.75rem; font-size: 0.8125rem; color: var(--color-text-muted); }
+    .section ul { margin: 0 0 1rem 1.1rem; color: var(--color-text-secondary); line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="aurora-bg" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav__inner">
+      <a href="/" class="nav__brand" aria-label="Aurora Real Time — Home">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M5 32 L20 12 L35 32" stroke="url(#a-line)" stroke-width="2" fill="none"/>
+          <path d="M8 28 Q20 5 32 28" stroke="#22c55e" stroke-width="3" fill="none" opacity="0.8"/>
+          <path d="M12 25 Q20 8 28 25" stroke="#2dd4bf" stroke-width="2" fill="none" opacity="0.6"/>
+          <defs><linearGradient id="a-line" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#2dd4bf"/></linearGradient></defs>
+        </svg>
+        <span class="nav__brand-name">Aurora Real Time</span>
+      </a>
+      <div class="nav__right">
+        <ul class="nav__links" role="list">
+          <li><a href="/">Home</a></li>
+          <li><a href="northern-lights-tonight-tromso.html" >Tonight</a></li>
+          <li><a href="tromso-aurora-forecast.html" class="active" aria-current="page">Forecast</a></li>
+          <li><a href="map.html">Viewing Map</a></li>
+        </ul>
+        <a href="/#checkout" class="nav__cta">Get alerts</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="page-content">
+    <section class="live-hero wrap">
+      <h1>Tromsø Aurora Forecast: Next 3 Nights</h1>
+      <p class="live-lead">Cloud cover and KP index for 6 PM to 2 AM. This far north, clouds usually decide whether you see anything.</p>
+
+      <div class="nights" id="nights" aria-live="polite">
+        <div class="night"><p class="night__nums">Loading the latest forecast…</p></div>
+      </div>
+      <p class="updated" id="updated"></p>
+
+      <div class="cta-inline">
+        <a href="/#checkout" class="btn-primary">Text me when the aurora is visible · $7.99</a>
+        <a href="northern-lights-tonight-tromso.html" class="cta-link">Watch the live webcams</a>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="read-heading">
+      <h2 id="read-heading">How to read this forecast</h2>
+      <ul>
+        <li><strong>Good:</strong> 40% cloud cover or less and a KP of at least 2. Plan to be outside.</li>
+        <li><strong>Possible:</strong> broken cloud or quiet activity. Keep an eye on the sky and be ready to move.</li>
+        <li><strong>Unlikely:</strong> 80% cloud cover or more. Even strong aurora is usually hidden.</li>
+      </ul>
+      <p>The green bars show how much <strong>clear sky</strong> is expected each hour. Taller is better. A single tall bar can be all you need.</p>
+    </section>
+
+    <section class="section wrap" aria-labelledby="clouds-heading">
+      <h2 id="clouds-heading">Why clouds matter more than KP in Tromsø</h2>
+      <p>Tromsø lies directly under the auroral oval, so activity is rarely the problem. Coastal weather is. Read <a href="kp-index-tromso-northern-lights.html">what KP index you need</a> and <a href="aurora-forecast-vs-reality-tromso.html">why forecasts and reality differ</a>.</p>
+      <p>Cloudy in the city? See the <a href="best-places-northern-lights-tromso.html">best places to watch</a> or open the <a href="map.html">viewing map</a>.</p>
+    </section>
+
+    <section class="section wrap" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Tromsø aurora forecast: FAQ</h2>
+      <details class="faq-item"><summary>Will I see the northern lights in Tromsø tonight?<span aria-hidden="true">＋</span></summary><div class="faq-a">It depends mostly on clouds. Tromsø sits under the auroral oval, so even a KP of 1 or 2 can give a visible aurora if the sky is clear. A forecast can only tell you the odds; the live webcams show what is happening right now.</div></details>
+      <details class="faq-item"><summary>How far ahead can the aurora be forecast?<span aria-hidden="true">＋</span></summary><div class="faq-a">The KP forecast from NOAA covers three days and becomes less certain the further ahead you look. Cloud forecasts for Tromsø can change within hours, so check again on the afternoon you plan to go out.</div></details>
+      <details class="faq-item"><summary>What is a good KP index in Tromsø?<span aria-hidden="true">＋</span></summary><div class="faq-a">KP 2 or higher with clear skies is a good evening in Tromsø. Higher values mean brighter and more active aurora, but a high KP behind thick cloud shows you nothing.</div></details>
+      <details class="faq-item"><summary>What should I do if it is cloudy in Tromsø?<span aria-hidden="true">＋</span></summary><div class="faq-a">Wait for a gap, or travel away from the coast. Inland areas such as Skibotn are often clearer than the city. The viewing map shows spots you can reach by foot, bus or car.</div></details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <nav class="footer__links" aria-label="Footer navigation">
+        <a href="map.html">Viewing Map</a>
+        <a href="/">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="footer__copy">
+        <p>Cloud data: MET Norway (CC BY 4.0), averaged for 6 PM–2 AM · KP forecast: NOAA SWPC · © 2026 Aurora Real Time · Tromsø, Norway</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var API = 'https://aurora-real-time-backend-production.up.railway.app/forecast';
+    var LABELS = { good: 'Good chance', possible: 'Possible', unlikely: 'Unlikely (cloudy)', unknown: 'No data yet' };
+
+    function el(tag, cls, text) {
+      var node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function dayName(iso, index) {
+      var date = new Date(iso + 'T12:00:00Z');
+      var nice = date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+      return (index === 0 ? 'Tonight · ' : index === 1 ? 'Tomorrow · ' : '') + nice;
+    }
+    function card(night, index) {
+      var box = el('article', 'night');
+      var head = el('div', 'night__head');
+      head.appendChild(el('h2', '', dayName(night.date, index)));
+      head.appendChild(el('span', 'badge-v ' + night.verdict, LABELS[night.verdict] || LABELS.unknown));
+      box.appendChild(head);
+
+      var nums = el('p', 'night__nums');
+      nums.append('Clouds: ', el('strong', '', night.cloud_avg === null ? '—' : night.cloud_avg + '% average'));
+      if (night.cloud_min !== null) nums.append(' (clearest hour ' + night.cloud_min + '%)');
+      nums.append(' · KP max: ', el('strong', '', night.kp_max === null ? '—' : String(night.kp_max)));
+      box.appendChild(nums);
+
+      if (night.hours.length > 1) {
+        var row = el('div', 'hours');
+        night.hours.forEach(function (h) {
+          var col = el('div', 'hour');
+          col.title = h.time + ': ' + h.cloud + '% cloud cover';
+          var bar = el('div', 'hour__bar');
+          var fill = el('span');
+          fill.style.height = Math.max(3, 100 - h.cloud) + '%';
+          bar.appendChild(fill);
+          col.appendChild(bar);
+          col.appendChild(el('div', '', h.time.slice(0, 2)));
+          row.appendChild(col);
+        });
+        box.appendChild(row);
+      }
+      return box;
+    }
+
+    fetch(API)
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var list = document.getElementById('nights');
+        list.textContent = '';
+        d.nights.forEach(function (night, i) { list.appendChild(card(night, i)); });
+        document.getElementById('updated').textContent = 'Updated ' + new Date(d.generated_at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Oslo' }) + ' Tromsø time.';
+      })
+      .catch(function () {
+        var list = document.getElementById('nights');
+        list.textContent = '';
+        var box = el('div', 'night');
+        box.appendChild(el('p', 'night__nums', 'The forecast is temporarily unavailable. The live webcams still work.'));
+        list.appendChild(box);
+      });
+  </script>
+  <script src="/ads.js" defer></script>
+</body>
+</html>

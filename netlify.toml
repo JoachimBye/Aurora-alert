@@ -1,0 +1,5 @@
+# Keep links exactly as written (.html). With "Pretty URLs" on, Netlify rewrote
+# internal links to extensionless addresses that Google treated as duplicates of
+# the canonical .html pages.
+[build.processing.html]
+  pretty_urls = false

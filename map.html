@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Viewing Map — Best Aurora Spots in Tromsø | Aurora Real Time</title>
+  <title>Tromsø Northern Lights Map: 15 Viewing Spots</title>
   <link rel="canonical" href="https://aurorarealtime.com/map.html" />
-  <meta name="description" content="15 curated aurora viewing locations around Tromsø. City walks, bus-accessible sites, and remote wilderness corridors with darkness ratings, transport info, and photography tips.">
+  <meta name="description" content="Map of 15 northern lights viewing spots around Tromsø: city walks, bus stops and remote dark-sky sites, with darkness ratings and transport tips.">
   <meta name="theme-color" content="#0a0f1a">
 
   <!-- Fonts -->
@@ -20,8 +20,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Aurora Viewing Map — Best Spots in Tromsø | Aurora Real Time">
-  <meta property="og:description" content="15 curated aurora viewing locations around Tromsø with darkness ratings, transport info, and light pollution map.">
+  <meta property="og:title" content="Tromsø Northern Lights Map: 15 Viewing Spots">
+  <meta property="og:description" content="Map of 15 northern lights viewing spots around Tromsø: city walks, bus stops and remote dark-sky sites, with darkness ratings and transport tips.">
   <meta property="og:url" content="https://aurorarealtime.com/map.html">
   <meta property="og:image" content="https://aurorarealtime.com/nordlysbilde1.jpeg">
   <meta property="og:image:alt" content="Northern Lights visible over Tromsø, Norway">
@@ -728,6 +728,10 @@
 
     .leaflet-control-zoom a:last-child { border-bottom: none !important; }
 
+    .leaflet-tile-pane {
+      filter: invert(1) hue-rotate(180deg) brightness(1.15) contrast(0.9) sepia(0.35) hue-rotate(170deg) saturate(1.6);
+    }
+
     .leaflet-control-attribution {
       background: rgba(10, 15, 26, 0.75) !important;
       backdrop-filter: blur(8px);
@@ -847,7 +851,7 @@
   <!-- NAV — matches landing page -->
   <nav class="nav" aria-label="Main navigation">
     <div class="nav__inner">
-      <a href="index.html" class="nav__brand" aria-label="Aurora Real Time — Home">
+      <a href="/" class="nav__brand" aria-label="Aurora Real Time — Home">
         <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <path d="M5 32 L20 12 L35 32" stroke="url(#a-line)" stroke-width="2" fill="none"/>
           <path d="M8 28 Q20 5 32 28" stroke="#22c55e" stroke-width="3" fill="none" opacity="0.8"/>
@@ -863,12 +867,13 @@
       </a>
       <div class="nav__right">
         <ul class="nav__links" role="list">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="/">Home</a></li>
           <li><a href="northern-lights-tonight-tromso.html">Tonight</a></li>
+          <li><a href="tromso-aurora-forecast.html">Forecast</a></li>
           <li><a href="map.html" class="active" aria-current="page">Viewing Map</a></li>
           <li><a href="#legend">Guide</a></li>
         </ul>
-        <a href="index.html#pricing" class="nav__cta">Get alerts</a>
+        <a href="/#checkout" class="nav__cta">Get alerts</a>
       </div>
     </div>
   </nav>
@@ -981,7 +986,7 @@
           <p>Found your viewing spot? Get an SMS the moment aurora is visible in Tromsø, so you know exactly when to go.</p>
         </div>
         <div>
-          <a href="index.html#pricing" class="btn-primary">
+          <a href="/#checkout" class="btn-primary">
             Get Real Time Alerts — $7.99
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
@@ -1305,9 +1310,10 @@
         attributionControl: true
       });
 
-      tileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
-        subdomains: 'abcd',
+      // Kartverket (Norwegian Mapping Authority): free, no API key, CC BY 4.0.
+      // The grey map is inverted in CSS to match the dark theme.
+      tileLayer = L.tileLayer('https://cache.kartverket.no/v1/wmts/1.0.0/topograatone/default/webmercator/{z}/{y}/{x}.png', {
+        attribution: '&copy; <a href="https://www.kartverket.no/">Kartverket</a>',
         maxZoom: 18
       }).addTo(map);
 
@@ -1466,5 +1472,6 @@
       .then(function(d) { showLastPill(d && d.last_aurora_detected_at); })
       .catch(function() { showLastPill(null); });
   </script>
+  <script src="/ads.js" defer></script>
 </body>
 </html>

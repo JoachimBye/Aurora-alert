@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Northern Lights in Tromsø Tonight — Live Aurora Status | Aurora Real Time</title>
+  <title>Tromsø Aurora Webcam: Northern Lights Live Tonight</title>
   <link rel="canonical" href="https://aurorarealtime.com/northern-lights-tonight-tromso.html" />
-  <meta name="description" content="Is the aurora visible in Tromsø right now? Live, AI-verified Northern Lights status from university sky cameras in Tromsø, updated every 15 minutes — not a probability forecast." />
+  <meta name="description" content="Live Tromsø aurora webcam: four sky cameras and an AI check that shows whether the northern lights are visible right now. Free to watch." />
   <meta name="theme-color" content="#0a0f1a">
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="styles.css">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Northern Lights in Tromsø Tonight — Live Aurora Status">
-  <meta property="og:description" content="Is the aurora visible in Tromsø right now? Live, AI-verified Northern Lights status from university cameras, updated every 15 minutes.">
+  <meta property="og:title" content="Tromsø Aurora Webcam: Northern Lights Live Tonight">
+  <meta property="og:description" content="Live Tromsø aurora webcam: four sky cameras and an AI check that shows whether the northern lights are visible right now. Free to watch.">
   <meta property="og:url" content="https://aurorarealtime.com/northern-lights-tonight-tromso.html">
   <meta property="og:image" content="https://aurorarealtime.com/nordlysbilde1.jpeg">
   <meta property="og:image:alt" content="Northern Lights visible over Tromsø, Norway">
@@ -26,7 +26,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Northern Lights in Tromsø Tonight — Live Aurora Status",
+    "name": "Tromsø Aurora Webcam: Northern Lights Live Tonight",
     "description": "Live, AI-verified Northern Lights status for Tromsø, Norway, from university sky cameras updated every 15 minutes.",
     "url": "https://aurorarealtime.com/northern-lights-tonight-tromso.html",
     "primaryImageOfPage": "https://aurorarealtime.com/nordlysbilde1.jpeg",
@@ -50,6 +50,7 @@
     "@type": "FAQPage",
     "mainEntity": [
       { "@type": "Question", "name": "Are the northern lights visible in Tromsø tonight?", "acceptedAnswer": { "@type": "Answer", "text": "This page shows the live, AI-verified aurora status from professional sky cameras at UiT The Arctic University of Norway in Tromsø, updated every 15 minutes during the evening in aurora season (September to March). Rather than a probability forecast, it tells you whether the Northern Lights are actually visible right now." } },
+      { "@type": "Question", "name": "Is there a live aurora webcam in Tromsø?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. This page shows four live sky cameras from UiT The Arctic University of Norway in Tromsø, facing north, east, south and west. The images refresh every 2 minutes. A faint aurora can be hard to spot on a webcam, so the AI status at the top tells you whether it is confirmed visible." } },
       { "@type": "Question", "name": "What time is best to see the aurora in Tromsø?", "acceptedAnswer": { "@type": "Answer", "text": "The aurora is most often visible in Tromsø between 6 PM and 1 AM local time, with peak activity around 10 PM to midnight. You need darkness, so the season runs from late September to late March; in summer the midnight sun makes the aurora invisible." } },
       { "@type": "Question", "name": "What KP index do you need to see the northern lights in Tromsø?", "acceptedAnswer": { "@type": "Answer", "text": "Tromsø sits directly under the auroral oval, so the Northern Lights can appear at a KP index as low as 1 or 2 when skies are clear. The biggest limiting factor in Tromsø is usually cloud cover, not geomagnetic activity, which is why a real-time camera check beats a KP forecast." } },
       { "@type": "Question", "name": "Why check a camera instead of an aurora forecast app?", "acceptedAnswer": { "@type": "Answer", "text": "Forecast apps predict geomagnetic probability but cannot see the sky over Tromsø. A 60% forecast still means nothing if it is cloudy. Aurora Real Time analyses live camera feeds so you only head outside when the aurora is genuinely visible." } }
@@ -90,7 +91,7 @@
     .wrap { max-width: 56rem; margin: 0 auto; padding-inline: 1.5rem; }
 
     /* ===== Hero / live status ===== */
-    .live-hero { padding: 2.5rem 0 1rem; }
+    .live-hero { padding-block: 2.5rem 1rem; }
     .live-badge-top { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem; border-radius: 9999px;
       background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2); font-size: 0.8125rem; font-weight: 500;
       color: var(--color-green-primary); margin-bottom: 1rem; }
@@ -111,10 +112,20 @@
     .status-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
     .meta-pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.75rem; border-radius: 9999px;
       background: rgba(255,255,255,0.04); border: 1px solid var(--color-border); font-size: 0.8125rem; color: var(--color-text-secondary); }
+    .meta-pill[hidden] { display: none; }
+    a.meta-pill { text-decoration: none; }
     .meta-pill strong { color: var(--color-text-primary); font-weight: 600; }
     .meta-pill .live-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
     /* ===== Live camera ===== */
+    .cam-heading { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; margin-top: 2rem; }
+    .cam-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-top: 0.75rem; }
+    @media (min-width: 640px) { .cam-grid { grid-template-columns: 1fr 1fr; } }
+    .cam-grid .cam-frame { margin: 0; aspect-ratio: 16/9; }
+    .cam-grid .cam-frame a { display: block; height: 100%; }
+    .cam-note { margin-top: 0.6rem; font-size: 0.8125rem; color: var(--color-text-muted); line-height: 1.5; }
+    .cam-note a, .cta-link { color: var(--color-green-primary); }
+    .cta-link { font-size: 0.9375rem; }
     .cam-frame { margin-top: 1.25rem; position: relative; width: 100%; aspect-ratio: 16/10; background: #080c14;
       border-radius: var(--radius-2xl); overflow: hidden; border: 1px solid var(--color-border); }
     .cam-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -135,9 +146,10 @@
       box-shadow: 0 4px 20px rgba(34,197,94,0.3); transition: all var(--transition-smooth); }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--color-green-glow); }
     .cta-note { font-size: 0.8125rem; color: var(--color-text-muted); }
+    .status-card .btn-primary { width: 100%; max-width: 24rem; padding-inline: 0.75rem; font-size: 0.9375rem; }
 
     /* ===== Content sections ===== */
-    .section { padding: 2.5rem 0; border-top: 1px solid var(--color-border); }
+    .section { padding-block: 2.5rem; border-top: 1px solid var(--color-border); }
     .section h2 { font-family: var(--font-heading); font-size: clamp(1.4rem, 3.5vw, 1.85rem); font-weight: 700;
       letter-spacing: -0.02em; margin-bottom: 1rem; }
     .section p { color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 1rem; max-width: 44rem; }
@@ -171,7 +183,7 @@
 
   <nav class="nav" aria-label="Main navigation">
     <div class="nav__inner">
-      <a href="index.html" class="nav__brand" aria-label="Aurora Real Time — Home">
+      <a href="/" class="nav__brand" aria-label="Aurora Real Time — Home">
         <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <path d="M5 32 L20 12 L35 32" stroke="url(#a-line)" stroke-width="2" fill="none"/>
           <path d="M8 28 Q20 5 32 28" stroke="#22c55e" stroke-width="3" fill="none" opacity="0.8"/>
@@ -182,11 +194,12 @@
       </a>
       <div class="nav__right">
         <ul class="nav__links" role="list">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="/">Home</a></li>
           <li><a href="northern-lights-tonight-tromso.html" class="active" aria-current="page">Tonight</a></li>
+          <li><a href="tromso-aurora-forecast.html">Forecast</a></li>
           <li><a href="map.html">Viewing Map</a></li>
         </ul>
-        <a href="index.html#pricing" class="nav__cta">Get alerts</a>
+        <a href="/#checkout" class="nav__cta">Get alerts</a>
       </div>
     </div>
   </nav>
@@ -194,13 +207,8 @@
   <main id="main-content" class="page-content">
     <section class="live-hero wrap">
       <div class="live-badge-top"><span class="live-dot" aria-hidden="true"></span> Live from Tromsø, Norway</div>
-      <h1>Northern Lights in Tromsø Tonight</h1>
-      <p class="live-lead">
-        Is the aurora visible in Tromsø right now? This page shows the <strong>live, AI-verified Northern Lights status</strong>
-        from professional sky cameras at UiT The Arctic University of Norway, checked every 15 minutes through the evening.
-        It is a real observation of the sky over Tromsø — not a probability forecast. Check the live status below before you
-        head out into the cold.
-      </p>
+      <h1>Northern Lights in Tromsø Tonight: Live Aurora Webcam</h1>
+      <p class="live-lead">Is the aurora visible right now? AI checks four sky cameras every 15 minutes on winter evenings.</p>
 
       <div class="status-card" id="status-card" aria-live="polite">
         <div class="status-headline">
@@ -210,22 +218,47 @@
         <p class="status-sub" id="status-sub">Loading the latest camera reading.</p>
         <div class="status-meta" id="status-meta">
           <span class="meta-pill" id="kp-pill" hidden><span class="live-dot" id="kp-dot" aria-hidden="true"></span>KP now: <strong id="kp-value">—</strong> <span id="kp-label" style="color:var(--color-text-muted)"></span></span>
+          <a class="meta-pill" id="cloud-pill" href="tromso-aurora-forecast.html" hidden>Cloud cover tonight: <strong id="cloud-value">—</strong></a>
           <span class="meta-pill" id="last-pill" hidden>Last confirmed: <strong id="last-detected">—</strong></span>
+        </div>
+        <div class="cta-inline">
+          <a href="/#checkout" class="btn-primary">Text me when it appears · $7.99 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <span class="cta-note">One-time payment · 5 days of SMS alerts · no subscription</span>
         </div>
       </div>
 
-      <div class="cam-frame">
-        <img id="live-cam" src="https://weather.cs.uit.no/wcam3/wcam3_1280.jpg" alt="Live sky camera view facing north from UiT in Tromsø, showing current sky and cloud conditions" loading="eager" decoding="async" />
-        <span class="cam-live-tag"><span class="live-dot" aria-hidden="true"></span> Live — UiT SkyCam (North)</span>
-        <span class="cam-caption"><span>UiT TROMSØ · 69.6°N · CAM facing NORTH</span><span>UPDATES ~EVERY MIN</span></span>
+      <h2 class="cam-heading" id="cams">Live webcams: the sky over Tromsø right now</h2>
+      <div class="cam-grid">
+        <figure class="cam-frame">
+          <a href="https://weather.cs.uit.no/wcam3/wcam3_1280.jpg" target="_blank" rel="noopener">
+            <img data-cam="wcam3" src="https://weather.cs.uit.no/wcam3/wcam3_1280.jpg" width="1280" height="720" alt="Live aurora webcam in Tromsø facing north" loading="eager" decoding="async">
+          </a>
+          <figcaption class="cam-live-tag"><span class="live-dot" aria-hidden="true"></span> Live · North</figcaption>
+        </figure>
+        <figure class="cam-frame">
+          <a href="https://weather.cs.uit.no/wcam4/wcam4_1280.jpg" target="_blank" rel="noopener">
+            <img data-cam="wcam4" src="https://weather.cs.uit.no/wcam4/wcam4_1280.jpg" width="1280" height="720" alt="Live aurora webcam in Tromsø facing east" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="cam-live-tag"><span class="live-dot" aria-hidden="true"></span> Live · East</figcaption>
+        </figure>
+        <figure class="cam-frame">
+          <a href="https://weather.cs.uit.no/wcam0/wcam0_1280.jpg" target="_blank" rel="noopener">
+            <img data-cam="wcam0" src="https://weather.cs.uit.no/wcam0/wcam0_1280.jpg" width="1280" height="720" alt="Live aurora webcam in Tromsø facing south" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="cam-live-tag"><span class="live-dot" aria-hidden="true"></span> Live · South</figcaption>
+        </figure>
+        <figure class="cam-frame">
+          <a href="https://weather.cs.uit.no/wcam2/wcam2_1280.jpg" target="_blank" rel="noopener">
+            <img data-cam="wcam2" src="https://weather.cs.uit.no/wcam2/wcam2_1280.jpg" width="1280" height="720" alt="Live aurora webcam in Tromsø facing west" loading="lazy" decoding="async">
+          </a>
+          <figcaption class="cam-live-tag"><span class="live-dot" aria-hidden="true"></span> Live · West</figcaption>
+        </figure>
       </div>
+      <p class="cam-note">Images refresh every 2 minutes. Tap a camera for full size. Cameras: <a href="https://weather.cs.uit.no/" target="_blank" rel="noopener">UiT The Arctic University of Norway</a>, Breivika.</p>
 
       <div class="cta-inline">
-        <a href="index.html#pricing" class="btn-primary">
-          Get an SMS the moment it appears — $7.99
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
-        <span class="cta-note">One-time payment · 5 days of alerts · no subscription</span>
+        <a href="/#checkout" class="btn-primary">Stop watching, get an SMS instead <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="tromso-aurora-forecast.html" class="cta-link">See the 3-night forecast</a>
       </div>
     </section>
 
@@ -255,7 +288,7 @@
         you can wait somewhere warm and step out only when it is worth it.
       </p>
       <p>
-        Want the alert on your phone instead of checking this page? <a href="index.html#pricing">Get real-time SMS alerts for
+        Want the alert on your phone instead of checking this page? <a href="/#checkout">Get real-time SMS alerts for
         $7.99</a> — a one-time payment covering five days, no subscription. Not sure where to go once you get the alert? Start
         with the <a href="map.html">Tromsø aurora viewing map</a>.
       </p>
@@ -271,6 +304,7 @@
     <section class="section wrap" aria-labelledby="faq-heading">
       <h2 id="faq-heading">Tromsø aurora tonight — FAQ</h2>
       <details class="faq-item"><summary>Are the northern lights visible in Tromsø tonight?<span aria-hidden="true">＋</span></summary><div class="faq-a">The live status at the top of this page shows whether the aurora is confirmed visible right now, based on AI-verified camera readings updated every 15 minutes during aurora season (September–March). It is an actual observation of the Tromsø sky, not a probability forecast.</div></details>
+      <details class="faq-item"><summary>Is there a live aurora webcam in Tromsø?<span aria-hidden="true">＋</span></summary><div class="faq-a">Yes. This page shows four live sky cameras from UiT The Arctic University of Norway in Tromsø, facing north, east, south and west. The images refresh every 2 minutes. A faint aurora can be hard to spot on a webcam, so the AI status at the top tells you whether it is confirmed visible.</div></details>
       <details class="faq-item"><summary>What time is best to see the aurora in Tromsø?<span aria-hidden="true">＋</span></summary><div class="faq-a">Between about 6 PM and 1 AM local time, with peak activity around 10 PM to midnight. You need full darkness, so plan for the September–March season.</div></details>
       <details class="faq-item"><summary>What KP index do you need in Tromsø?<span aria-hidden="true">＋</span></summary><div class="faq-a">Because Tromsø lies under the auroral oval, the Northern Lights can appear at KP 1–2 when skies are clear. Cloud cover, not geomagnetic activity, is usually the limiting factor — which is why a real-time camera check is more useful than a KP forecast.</div></details>
       <details class="faq-item"><summary>Why check a camera instead of a forecast app?<span aria-hidden="true">＋</span></summary><div class="faq-a">Forecast apps estimate geomagnetic probability but cannot see the clouds over Tromsø. A "60% chance" means nothing if the sky is overcast. Aurora Real Time analyses live camera feeds so you only go out when the aurora is genuinely visible.</div></details>
@@ -281,7 +315,7 @@
     <div class="footer__inner">
       <nav class="footer__links" aria-label="Footer navigation">
         <a href="map.html">Viewing Map</a>
-        <a href="index.html">Home</a>
+        <a href="/">Home</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
         <a href="contact.html">Contact</a>
@@ -380,25 +414,43 @@
         .catch(function () {});
     }
 
-    // Refresh the live camera frame and status periodically so the page stays "live".
-    function refreshCam() {
-      var img = document.getElementById('live-cam');
-      var base = 'https://weather.cs.uit.no/wcam3/wcam3_1280.jpg';
-      img.src = base + '?t=' + Date.now();
+    // Cloud cover for tonight, from our own forecast endpoint (MET Norway data)
+    function loadClouds() {
+      fetch(BACKEND.replace('/stats', '/forecast'))
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) {
+          var tonight = d.nights && d.nights[0];
+          if (!tonight || tonight.cloud_avg === null) return;
+          document.getElementById('cloud-value').textContent = tonight.cloud_avg + '%';
+          document.getElementById('cloud-pill').hidden = false;
+        })
+        .catch(function () {});
+    }
+
+    // Refresh the camera images; hide a frame if that camera is unreachable
+    var cams = Array.prototype.slice.call(document.querySelectorAll('img[data-cam]'));
+    cams.forEach(function (img) {
+      var frame = img.closest('.cam-frame');
+      img.addEventListener('error', function () { frame.style.display = 'none'; });
+      img.addEventListener('load', function () { frame.style.display = ''; });
+    });
+    function refreshCams() {
+      if (document.visibilityState !== 'visible') return;
+      cams.forEach(function (img) {
+        var id = img.getAttribute('data-cam');
+        img.src = 'https://weather.cs.uit.no/' + id + '/' + id + '_1280.jpg?t=' + Date.now();
+      });
     }
 
     loadStatus();
     loadKp();
+    loadClouds();
     setInterval(loadStatus, 5 * 60 * 1000);
-    var camRefreshTimer = setInterval(refreshCam, 60 * 1000);
-
-    // If UiT's camera is unreachable, hide the frame instead of showing a broken
-    // image under a "Live" tag.
-    document.getElementById('live-cam').addEventListener('error', function () {
-      clearInterval(camRefreshTimer);
-      var frame = document.querySelector('.cam-frame');
-      if (frame) frame.style.display = 'none';
+    setInterval(refreshCams, 2 * 60 * 1000);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') { refreshCams(); loadStatus(); }
     });
   </script>
+  <script src="/ads.js" defer></script>
 </body>
 </html>

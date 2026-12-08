@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aurora Real Time | Northern Lights Alerts in Tromsø</title>
+  <title>Northern Lights Alerts in Tromsø by SMS | Aurora Real Time</title>
   <link rel="canonical" href="https://aurorarealtime.com/">
-  <meta name="description" content="Get instant SMS alerts when the Northern Lights are actually visible over Tromsø. AI checks professional camera feeds from UiT The Arctic University of Norway every 15 minutes on aurora-season evenings (Sep–Mar).">
+  <meta name="description" content="Get an SMS when the northern lights are actually visible in Tromsø. AI checks four university sky cameras every 15 minutes. $7.99 for 5 days.">
   <meta name="theme-color" content="#0a0f1a">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,8 +14,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Aurora Real Time | Northern Lights Alerts in Tromsø">
-  <meta property="og:description" content="Get instant SMS alerts when the Northern Lights are actually visible in Tromsø. AI checks university sky cameras every 15 minutes on winter evenings. Not predictions — verified sightings.">
+  <meta property="og:title" content="Northern Lights Alerts in Tromsø by SMS">
+  <meta property="og:description" content="Get an SMS when the northern lights are actually visible in Tromsø. AI checks four university sky cameras every 15 minutes. $7.99 for 5 days.">
   <meta property="og:url" content="https://aurorarealtime.com/">
   <meta property="og:image" content="https://aurorarealtime.com/nordlysbilde1.jpeg">
   <meta property="og:image:alt" content="Northern Lights visible over Tromsø, Norway">
@@ -145,6 +145,12 @@
     .notification-preview__time { font-size: 0.75rem; color: var(--color-text-secondary); }
     .notification-preview__body { font-size: 0.875rem; color: rgba(255, 255, 255, 0.85); line-height: 1.5; }
     #landing-page { display: block; }
+    .guides-title { font-family: var(--font-heading); font-size: clamp(1.4rem, 3.5vw, 1.85rem); font-weight: 700; text-align: center; margin-bottom: 1.5rem; }
+    .guides-grid { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    @media (min-width: 640px) { .guides-grid { grid-template-columns: 1fr 1fr; } }
+    .guide-card { display: block; height: 100%; padding: 1.1rem 1.25rem; text-decoration: none; color: inherit; }
+    .guide-card h3 { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .guide-card p { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.5; }
     #landing-page.hidden { display: none; }
     #registration-page { display: none; position: fixed; inset: 0; z-index: 1000; overflow-y: auto; }
     #registration-page.active { display: block; }
@@ -245,6 +251,7 @@
               <ul class="nav__links" role="list">
                 <li><a href="#how-it-works">How It Works</a></li>
                 <li><a href="northern-lights-tonight-tromso.html">Tonight</a></li>
+                <li><a href="tromso-aurora-forecast.html">Forecast</a></li>
                 <li><a href="map.html">Viewing Map</a></li>
                 <li><a href="#faq-heading">FAQ</a></li>
                 <li><a href="#pricing">Pricing</a></li>
@@ -260,7 +267,7 @@
                 Live monitoring from Tromsø, Norway
               </div>
               <h1 id="hero-heading" class="hero__title">
-                See the Northern Lights Tonight<br>
+                See the Northern Lights in Tromsø Tonight<br>
                 <span class="hero__accent">Without the $150 Safari Price Tag</span>
               </h1>
               <p class="hero__subtitle">
@@ -411,6 +418,22 @@
           </section>
 
           <!-- TECHNOLOGY — moved below pricing -->
+          <section id="guides" class="section" aria-labelledby="guides-heading">
+            <div class="container container--mid">
+              <h2 id="guides-heading" class="guides-title">Plan your aurora night in Tromsø</h2>
+              <ul class="guides-grid" role="list">
+                <li><a class="card guide-card" href="northern-lights-tonight-tromso.html"><h3>Live aurora webcams</h3><p>Four sky cameras in Tromsø and the current AI-checked status.</p></a></li>
+                <li><a class="card guide-card" href="tromso-aurora-forecast.html"><h3>3-night aurora forecast</h3><p>Cloud cover and KP index for tonight and the next two nights.</p></a></li>
+                <li><a class="card guide-card" href="best-places-northern-lights-tromso.html"><h3>Best places to watch</h3><p>Where to go on foot, by bus or by car.</p></a></li>
+                <li><a class="card guide-card" href="when-to-see-northern-lights-tromso.html"><h3>When to see them</h3><p>Season, best months and best hours in Tromsø.</p></a></li>
+                <li><a class="card guide-card" href="kp-index-tromso-northern-lights.html"><h3>KP index explained</h3><p>Why KP 1–2 can be enough this far north.</p></a></li>
+                <li><a class="card guide-card" href="how-to-photograph-northern-lights-phone.html"><h3>Photograph with your phone</h3><p>Settings that work, and how to beat the cold.</p></a></li>
+                <li><a class="card guide-card" href="aurora-forecast-vs-reality-tromso.html"><h3>Forecast vs. reality</h3><p>Why the app says 60% and you see nothing.</p></a></li>
+                <li><a class="card guide-card" href="map.html"><h3>Viewing map</h3><p>15 spots with darkness ratings and transport.</p></a></li>
+              </ul>
+            </div>
+          </section>
+
           <section id="technology" class="section" aria-labelledby="tech-heading">
             <div class="container container--mid">
               <div class="text-center" style="margin-bottom:3.5rem">
@@ -470,7 +493,7 @@
                 <a href="#" class="nav__brand" style="margin-bottom:0.375rem" aria-label="Aurora Real Time – Home"><svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M8 28 Q20 5 32 28" stroke="#22c55e" stroke-width="3" fill="none" opacity="0.8"/><path d="M12 25 Q20 8 28 25" stroke="#2dd4bf" stroke-width="2" fill="none" opacity="0.6"/></svg><span class="nav__brand-name">Aurora Real Time</span></a>
                 <p style="font-size:0.875rem;color:var(--color-text-secondary);margin-top:0.25rem">Tromsø, Norway</p>
               </div>
-              <nav class="footer__links" aria-label="Footer navigation"><a href="map.html">Viewing Map</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="contact.html">Contact</a></nav>
+              <nav class="footer__links" aria-label="Footer navigation"><a href="northern-lights-tonight-tromso.html">Live Webcams</a><a href="tromso-aurora-forecast.html">Forecast</a><a href="map.html">Viewing Map</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="contact.html">Contact</a></nav>
             </div>
             <div class="footer__bottom"><p>Data: UiT StormCast (CC BY 4.0) · Not affiliated with TGO</p><p>© 2026 Aurora Real Time. Tromsø, Norway.</p></div>
           </div>
@@ -687,7 +710,9 @@
       openerElement = document.activeElement;
       landingPage.classList.add('hidden');
       registrationPage.classList.add('active');
-      if (termsCheckbox) termsCheckbox.focus();
+      // preventScroll: without it the overlay opened scrolled to the bottom
+      if (termsCheckbox) termsCheckbox.focus({ preventScroll: true });
+      registrationPage.scrollTop = 0;
       window.scrollTo(0, 0);
       refreshCameraImage();
       cameraInterval = setInterval(refreshCameraImage, CAMERA_REFRESH_MS);
@@ -784,6 +809,11 @@
       }
     });
 
+    if (location.hash === '#checkout') {
+      history.replaceState(null, '', location.pathname + location.search);
+      openRegistration();
+    }
+
     document.querySelectorAll('a[href^="#"]').forEach(link => {
       link.addEventListener('click', (e) => {
         const targetId = link.getAttribute('href');
@@ -798,7 +828,11 @@
       .then(r => r.json())
       .then(d => {
         const count = (d.alerts_since_jan !== undefined) ? d.alerts_since_jan : d.alerts_since_jan_2026;
-        document.getElementById("stat-alerts").textContent = count;
+        if (count >= 5) {
+          document.getElementById("stat-alerts").textContent = count;
+        } else {
+          document.getElementById("stat-alerts-wrap").style.display = "none";
+        }
         if (d.alerts_year) {
           document.getElementById("stat-alerts-label").textContent = "Alerts since January " + d.alerts_year;
         }
@@ -810,5 +844,6 @@
         if (wrap) wrap.style.display = "none";
       });
   </script>
+  <script src="/ads.js" defer></script>
 </body>
 </html>
