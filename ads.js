@@ -1,12 +1,11 @@
 /* Google Ads conversion tracking.
  *
- * Does nothing at all until ADS_ID is filled in. Once it is, Google's script is
- * loaded only after the visitor clicks "Accept". Before switching it on, add a
- * Google Ads section to privacy.html.
+ * Google's script is loaded only after the visitor clicks "Accept". What it
+ * collects is described in privacy.html: keep the two in step.
  */
 (function () {
-  var ADS_ID = '';          // e.g. 'AW-1234567890'
-  var PURCHASE_LABEL = '';  // conversion label of the "Purchase" conversion action
+  var ADS_ID = 'AW-17297857808';
+  var PURCHASE_LABEL = 'SqjmCJaeiMgdEJC6obhA';  // the "Kjøp" conversion action
 
   if (!ADS_ID) return;
 
@@ -81,6 +80,36 @@
     box.append(row);
     document.body.append(box);
   }
+
+  // An ad click arrives with a click id in the address. Carry it along internal
+  // links (nothing is stored), so it is still there if the visitor accepts on a
+  // later page.
+  var click = location.search.match(/[?&](gclid|gbraid|wbraid)=([^&#]+)/);
+  if (click) {
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      if (link.getAttribute('href').charAt(0) === '#') return;
+      var url = new URL(link.href, location.href);
+      if (url.origin !== location.origin || url.searchParams.has(click[1])) return;
+      url.search += (url.search ? '&' : '?') + click[1] + '=' + click[2];
+      link.href = url.href;
+    });
+  }
+
+  // "Change my choice" on the privacy page: forget the answer, drop Google's ad
+  // cookies and ask again.
+  document.querySelectorAll('[data-ads-reset]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      var site = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (cookie) {
+        var name = cookie.split('=')[0].trim();
+        if (name.indexOf('_gcl') !== 0) return;
+        document.cookie = name + '=; Max-Age=0; path=/';
+        document.cookie = name + '=; Max-Age=0; path=/; domain=.' + site;
+      });
+      location.reload();
+    });
+  });
 
   var stored = read();
   if (stored === 'yes') loadGoogle();
