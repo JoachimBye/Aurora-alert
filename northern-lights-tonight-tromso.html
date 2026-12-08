@@ -225,6 +225,7 @@
           <a href="/#checkout" class="btn-primary">Text me when it appears · $7.99 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <span class="cta-note">One-time payment · 5 days of SMS alerts · no subscription</span>
         </div>
+        <p class="status-tour" id="status-tour" hidden>Cloudy tonight? <a href="https://www.getyourguide.com/tromso-l32375/northern-lights-tc310/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=webcam_cloudy" target="_blank" rel="sponsored noopener">Guided tours drive to clearer sky</a> <span>Ad</span></p>
       </div>
 
       <h2 class="cam-heading" id="cams">Live webcams: the sky over Tromsø right now</h2>
@@ -260,6 +261,17 @@
         <a href="/#checkout" class="btn-primary">Stop watching, get an SMS instead <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         <a href="tromso-aurora-forecast.html" class="cta-link">See the 3-night forecast</a>
       </div>
+
+      <aside class="tour-card" aria-label="Advertisement: guided tours">
+        <p class="tour-card__label">Ad &middot; affiliate links</p>
+        <p class="tour-card__title" id="tour-title">Rather have a guide find clear sky?</p>
+        <p class="tour-card__text">Many tours from Tromsø drive far out of town to get away from cloud and city lights. Departures are usually around 6 PM. No tour can guarantee the aurora.</p>
+        <div class="tour-card__links">
+          <a class="tour-card__btn" id="tour-link" href="https://www.getyourguide.com/tromso-l32375/northern-lights-tc310/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=webcam" target="_blank" rel="sponsored noopener">See northern lights tours</a>
+          <a class="tour-card__more" href="https://www.getyourguide.com/tromso-l32375/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=webcam_other" target="_blank" rel="sponsored noopener">Other things to do in Tromsø</a>
+        </div>
+        <p class="tour-card__note">You book on GetYourGuide. We earn a commission if you book through these links.</p>
+      </aside>
     </section>
 
     <section class="section wrap" aria-labelledby="tonight-heading">
@@ -423,6 +435,7 @@
           if (!tonight || tonight.cloud_avg === null) return;
           document.getElementById('cloud-value').textContent = tonight.cloud_avg + '%';
           document.getElementById('cloud-pill').hidden = false;
+          document.getElementById('status-tour').hidden = tonight.cloud_avg < 70;
         })
         .catch(function () {});
     }
