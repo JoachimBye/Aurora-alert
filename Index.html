@@ -184,17 +184,14 @@
     #registration-page.active { display: flex; }
     .reg-card { position: relative; width: min(30rem, 100%); margin: auto; padding: 1.5rem; border-radius: var(--radius-2xl); border: 1px solid var(--color-border); background: #0d1626; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6); animation: pop-in 0.25s ease-out; }
     .reg-card__title { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; line-height: 1.2; padding-right: 2.75rem; }
-    .reg-card__lead { margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.5; color: var(--color-text-secondary); }
     .reg-card .season-notice { margin: 1rem 0 0; }
-    .reg-card__list { list-style: none; margin: 1rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+    .reg-card__list { list-style: none; margin: 1.1rem 0 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
     .reg-card__list li { display: flex; gap: 0.6rem; font-size: 0.85rem; line-height: 1.45; color: var(--color-text-secondary); }
     .reg-card__list svg { flex-shrink: 0; margin-top: 2px; }
     .reg-card__total { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); font-size: 0.875rem; color: var(--color-text-secondary); }
     .reg-card__total strong { font-family: var(--font-heading); font-size: 1.25rem; color: var(--color-text-primary); }
     .reg-card__terms { margin-top: 1rem; font-size: 0.82rem; line-height: 1.45; color: var(--color-text-secondary); }
     .reg-card__terms a { color: var(--color-green-primary); text-decoration: underline; }
-    .reg-card__note { margin-top: 0.75rem; font-size: 0.8rem; line-height: 1.45; color: var(--color-text-secondary); }
-    .reg-card__note strong { color: var(--color-text-primary); }
     .reg-card__btn { width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.05rem; }
     .reg-card__secure { margin-top: 0.75rem; text-align: center; font-size: 0.72rem; color: var(--color-text-muted); }
     .reg-close-btn { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1; width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--color-border); border-radius: var(--radius-lg); color: var(--color-text-secondary); cursor: pointer; transition: all var(--transition-base); line-height: 0; }
@@ -478,7 +475,6 @@
           <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
         <h2 id="reg-heading" class="reg-card__title">Get an SMS when the aurora appears</h2>
-        <p class="reg-card__lead">We text you the moment the cameras confirm the Northern Lights over Tromsø.</p>
 
         <!-- Off-season notice (shown by JS outside Sep–Mar; monitoring is paused then) -->
         <div id="season-notice" class="season-notice" role="status" hidden>
@@ -488,20 +484,18 @@
         </div>
 
         <ul class="reg-card__list">
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SMS only when aurora is confirmed visible in the sky</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Active monitoring every evening 6:00 PM – 12:00 AM, September–March</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Maximum one alert per hour — no spam</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Access for 5 days from the time of purchase</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Only when the aurora is confirmed visible</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Evenings 6 PM – 12 AM, max one per hour</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 days from purchase, no subscription</span></li>
         </ul>
-        <div class="reg-card__total"><span>Aurora alerts (5 days), SMS included</span><strong>$7.99</strong></div>
+        <div class="reg-card__total"><span>5-day SMS alert pass</span><strong>$7.99</strong></div>
 
         <label class="checkbox-wrapper reg-card__terms">
           <input type="checkbox" id="terms-checkbox" aria-required="true">
-          <span>I have read and understand what is included in this purchase, and I accept the <a href="terms.html" target="_blank" rel="noopener" onclick="event.stopPropagation()">Terms of Service</a></span>
+          <span>I accept the <a href="terms.html" target="_blank" rel="noopener" onclick="event.stopPropagation()">Terms of Service</a> and want my pass to start now (no 14-day cancellation).</span>
         </label>
-        <p class="reg-card__note">On the next page, enter the mobile number that should receive your alerts.<br><strong>SMS alerts can’t be delivered to US phone numbers yet.</strong></p>
         <button id="stripe-btn" class="btn-primary reg-card__btn" disabled>Accept terms to continue</button>
-        <p class="reg-card__secure">Secure payment via Stripe · No subscription · Instant activation</p>
+        <p class="reg-card__secure">Secure payment via Stripe · No US numbers yet</p>
       </div>
     </div>
 
