@@ -1,0 +1,23 @@
+# Aurora Real Time
+
+> SMS alerts when the northern lights are actually visible in Tromsø, Norway. AI checks live sky cameras from UiT The Arctic University of Norway (StormCast project) every 15 minutes during the evening (6 PM to midnight, September to March) and sends a text message only when aurora is confirmed on camera. One-time payment of $7.99 for 5 days of alerts. No app needed, no subscription. SMS can't be delivered to US phone numbers yet.
+
+Operated from Tromsø, Norway. Contact: support@aurorarealtime.com
+
+## Service
+- [Aurora Real Time: SMS alerts for Tromsø](https://aurorarealtime.com/): How the alerts work, pricing and FAQ
+- [Live Tromsø aurora webcams](https://aurorarealtime.com/northern-lights-tonight-tromso.html): Four sky cameras and the latest AI check
+- [Tromsø aurora forecast](https://aurorarealtime.com/tromso-aurora-forecast.html): Cloud cover and KP index for the next three nights
+
+## Guides
+- [Northern lights viewing map](https://aurorarealtime.com/map.html): 15 viewing spots around Tromsø with darkness ratings and transport
+- [Best places to see the northern lights in Tromsø](https://aurorarealtime.com/best-places-northern-lights-tromso.html)
+- [Best time to see the northern lights in Tromsø](https://aurorarealtime.com/when-to-see-northern-lights-tromso.html): Season, months and hours
+- [KP index in Tromsø explained](https://aurorarealtime.com/kp-index-tromso-northern-lights.html): Why KP 1–2 can be enough this far north
+- [Aurora forecast vs. reality](https://aurorarealtime.com/aurora-forecast-vs-reality-tromso.html): Why a 60% forecast can mean seeing nothing
+- [Photograph the northern lights with your phone](https://aurorarealtime.com/how-to-photograph-northern-lights-phone.html)
+
+## Optional
+- [Privacy policy](https://aurorarealtime.com/privacy.html)
+- [Terms of service](https://aurorarealtime.com/terms.html)
+- [Contact](https://aurorarealtime.com/contact.html)
