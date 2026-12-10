@@ -116,6 +116,7 @@
     .season-notice a { color: #fcd34d; text-decoration: underline; }
     .checkout-hero img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
     .section { padding-block: 5rem; }
+    @media (max-width: 767px) { .section { padding-block: 3.5rem; } }
     .section-label { display: inline-block; padding: 0.375rem 1rem; border-radius: 9999px; font-size: 0.875rem; color: var(--color-green-primary); background: rgba(34, 197, 94, 0.08); margin-bottom: 1rem; }
     .section-title { font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; margin-bottom: 1rem; }
     .section-subtitle { color: var(--color-text-secondary); max-width: 36rem; margin-inline: auto; line-height: 1.6; }
@@ -146,6 +147,25 @@
     @media (max-width: 767px) { .footer { padding-bottom: 5.5rem; } }
     .notification-demo { max-width: 24rem; margin-inline: auto; margin-top: 3rem; }
     .notification-demo__phone-label { text-align: center; font-size: 0.75rem; color: var(--color-text-muted); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-heading); }
+    /* Lock-screen example: the SMS as it lands on a phone at night */
+    .lock-phone { position: relative; width: min(18.75rem, 78vw); aspect-ratio: 300 / 540; margin: 0 auto; border-radius: 2.75rem; border: 8px solid #1c2433; overflow: hidden; text-align: left;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(34, 197, 94, 0.14); }
+    .lock-phone > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .lock-phone::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, transparent 40%, rgba(0,0,0,0.25) 100%); pointer-events: none; }
+    .lock-phone__clock { position: absolute; z-index: 1; top: 8%; left: 0; right: 0; text-align: center; }
+    .lock-phone__date { font-size: 0.9375rem; font-weight: 500; color: rgba(255, 255, 255, 0.85); }
+    .lock-phone__time { font-family: var(--font-heading); font-size: clamp(3.5rem, 17vw, 4.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+    .lock-phone__sms { position: absolute; z-index: 1; left: 0.625rem; right: 0.625rem; bottom: 22%; display: flex; gap: 0.625rem; padding: 0.75rem 0.875rem; border-radius: 1.25rem;
+      background: rgba(30, 34, 44, 0.62); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); }
+    /* Arrival animation: JS arms it, so without JS (or with reduced motion) the SMS is simply shown */
+    .lock-phone--armed .lock-phone__sms { opacity: 0; transform: translateY(-28px) scale(0.94); }
+    .lock-phone--arrived .lock-phone__sms { opacity: 1; transform: none; transition: opacity 0.35s ease-out, transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .lock-caption { margin-top: 1rem; text-align: center; font-size: 0.875rem; color: var(--color-text-secondary); }
+    .lock-caption strong { color: var(--color-text-primary); font-family: var(--font-heading); }
+    .lock-phone__icon { width: 2.125rem; height: 2.125rem; border-radius: 0.5625rem; background: #34c759; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .lock-phone__head { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.8125rem; }
+    .lock-phone__head span { color: rgba(255, 255, 255, 0.6); }
+    .lock-phone__sms p { margin-top: 2px; font-size: 0.8125rem; line-height: 1.35; color: rgba(255, 255, 255, 0.92); }
     .notification-preview__inner { display: flex; align-items: flex-start; gap: 0.875rem; padding: 1.125rem; }
     .notification-preview__icon { width: 2.5rem; height: 2.5rem; border-radius: var(--radius-lg); background: rgba(34, 197, 94, 0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .notification-preview__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem; }
@@ -291,60 +311,33 @@
             </div>
             <div class="notification-demo animate-slide-up-delayed-2">
               <p class="notification-demo__phone-label" aria-hidden="true">What you'll receive</p>
-              <div class="notification-preview animate-float" role="img" aria-label="Example SMS notification: Northern Lights visible now in Tromsø, clear skies, strong activity">
-                <div class="notification-preview__inner">
-                  <div class="notification-preview__icon" aria-hidden="true">
-                    <svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 00-5-5.917V4a1 1 0 10-2 0v1.083A6 6 0 006 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0a3 3 0 11-6 0m6 0H9"/></svg>
-                  </div>
-                  <div style="flex:1;min-width:0">
-                    <div class="notification-preview__header">
-                      <span class="notification-preview__app-name">Aurora Real Time</span>
-                      <span class="notification-preview__time">now</span>
-                    </div>
-                    <p class="notification-preview__body">Northern Lights visible <strong>NOW</strong> in Tromsø. Clear skies, strong activity. Go outside!</p>
+              <div class="lock-phone" role="img" aria-label="Example: a phone lock screen at 21:14 with the SMS: Northern Lights are visible to the north and west in Tromsø right now. Get outside!">
+                <img src="lockscreen-aurora.jpg" alt="" width="346" height="624" loading="eager" decoding="async">
+                <div class="lock-phone__clock" aria-hidden="true">
+                  <div id="lock-date" class="lock-phone__date">Tonight in Tromsø</div>
+                  <div class="lock-phone__time">21:14</div>
+                </div>
+                <div class="lock-phone__sms" aria-hidden="true">
+                  <div class="lock-phone__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                  <div style="min-width:0">
+                    <div class="lock-phone__head"><strong>Aurora Real Time</strong><span>now</span></div>
+                    <p>Northern Lights are visible to the north and west in Tromsø RIGHT NOW. Get outside!</p>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="animate-slide-up-delayed-3" style="max-width:28rem;margin:2.5rem auto 0">
-              <div class="stats-grid" aria-live="polite">
-                <div id="stat-alerts-wrap"><div id="stat-alerts" class="stat__number">&mdash;</div><div id="stat-alerts-label" class="stat__label">Alerts since January 2026</div></div>
-                <div><div class="stat__number">4</div><div class="stat__label">Sky cameras (N·E·S·W)</div></div>
-                <div><div id="stat-interval" class="stat__number">15 min</div><div class="stat__label">Updated every 15 min</div></div>
-              </div>
+              <p id="stat-alerts-wrap" class="lock-caption" hidden><strong id="stat-alerts">&mdash;</strong> <span id="stat-alerts-label">alerts like this since January 2026</span></p>
             </div>
           </section>
-          <section id="how-it-works" class="section" aria-labelledby="comparison-heading">
-            <div class="container container--mid">
-              <div class="text-center" style="margin-bottom:3.5rem">
-                <h2 id="comparison-heading" class="section-title">Why Forecasts Fail You</h2>
-                <p class="section-subtitle">Traditional aurora apps predict probability. We show you what's actually in the sky.</p>
+          <section id="how-it-works" class="section" aria-labelledby="how-heading">
+            <div class="container container--narrow">
+              <div class="text-center" style="margin-bottom:2.5rem">
+                <h2 id="how-heading" class="section-title">How It Works</h2>
+                <p class="section-subtitle">Three steps. No app, no forecast-watching.</p>
               </div>
-              <div class="grid-2">
-                <div class="card card--red-border" style="padding:2rem">
-                  <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem">
-                    <div class="icon-box icon-box--red"><svg width="20" height="20" fill="none" stroke="#f87171" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></div>
-                    <h3 class="font-heading" style="font-weight:600;font-size:1.25rem;color:#f87171">Traditional Apps</h3>
-                  </div>
-                  <div style="display:flex;flex-direction:column;gap:0.875rem;color:var(--color-text-secondary)">
-                    <div class="comparison-item"><span class="comparison-icon text-red" aria-hidden="true">✗</span><span>Based on solar wind data, not actual visibility</span></div>
-                    <div class="comparison-item"><span class="comparison-icon text-red" aria-hidden="true">✗</span><span>Don't account for local cloud cover</span></div>
-                    <div class="comparison-item"><span class="comparison-icon text-red" aria-hidden="true">✗</span><span>"High probability" often means seeing nothing</span></div>
-                    <div class="comparison-item"><span class="comparison-icon text-red" aria-hidden="true">✗</span><span>Wastes your time waiting in the cold</span></div>
-                  </div>
-                </div>
-                <div class="card card--green-border" style="padding:2rem">
-                  <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem">
-                    <div class="icon-box icon-box--green"><svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div>
-                    <h3 class="font-heading" style="font-weight:600;font-size:1.25rem;color:var(--color-green-primary)">Aurora Real Time</h3>
-                  </div>
-                  <div style="display:flex;flex-direction:column;gap:0.875rem;color:var(--color-text-primary)">
-                    <div class="comparison-item"><span class="comparison-icon text-green" aria-hidden="true">✓</span><span>AI analyzes live camera feeds every 15 minutes</span></div>
-                    <div class="comparison-item"><span class="comparison-icon text-green" aria-hidden="true">✓</span><span>Only alerts when aurora is actually visible</span></div>
-                    <div class="comparison-item"><span class="comparison-icon text-green" aria-hidden="true">✓</span><span>Accounts for real weather conditions</span></div>
-                    <div class="comparison-item"><span class="comparison-icon text-green" aria-hidden="true">✓</span><span>Step outside only when it's worth it</span></div>
-                  </div>
-                </div>
+              <div class="card card--green-border" style="padding:1.75rem;display:flex;flex-direction:column;gap:1.5rem">
+                <div style="display:flex;gap:1rem;align-items:flex-start"><div class="icon-box icon-box--green font-heading" style="font-size:1.25rem;font-weight:700;color:var(--color-green-primary)" aria-hidden="true">1</div><div><h3 class="font-heading" style="font-weight:600;font-size:1.125rem;margin-bottom:0.25rem">Get a 5-day pass</h3><p class="text-secondary" style="line-height:1.55">Pay once and enter your mobile number. Done.</p></div></div>
+                <div style="display:flex;gap:1rem;align-items:flex-start"><div class="icon-box icon-box--green font-heading" style="font-size:1.25rem;font-weight:700;color:var(--color-green-primary)" aria-hidden="true">2</div><div><h3 class="font-heading" style="font-weight:600;font-size:1.125rem;margin-bottom:0.25rem">We watch the sky</h3><p class="text-secondary" style="line-height:1.55">AI checks four university sky cameras every 15 minutes, every evening.</p></div></div>
+                <div style="display:flex;gap:1rem;align-items:flex-start"><div class="icon-box icon-box--green font-heading" style="font-size:1.25rem;font-weight:700;color:var(--color-green-primary)" aria-hidden="true">3</div><div><h3 class="font-heading" style="font-weight:600;font-size:1.125rem;margin-bottom:0.25rem">Your phone buzzes</h3><p class="text-secondary" style="line-height:1.55">Only when the aurora is really out. Cloudy night? No message, you sleep.</p></div></div>
               </div>
             </div>
           </section>
@@ -352,8 +345,8 @@
             <div class="container container--mid">
               <div class="text-center" style="margin-bottom: 3rem;">
                 <span class="section-label">Real Camera Data</span>
-                <h2 id="see-it-work" class="section-title">See It In Action</h2>
-                <p class="section-subtitle">Actual images from the UiT StormCast camera. This is what our AI analyzes every 15 minutes.</p>
+                <h2 id="see-it-work" class="section-title">Forecasts Guess. Cameras See.</h2>
+                <p class="section-subtitle">A 60% forecast means nothing under clouds. These are real frames our AI checked.</p>
               </div>
               <div class="grid-2" style="gap: 1.5rem; max-width: 48rem; margin: 0 auto;">
                 <div class="camera-card">
@@ -382,22 +375,6 @@
               <p class="text-center" style="margin-top: 1.5rem; font-size: 0.8125rem; color: var(--color-text-muted);">Actual images from UiT StormCast (CC BY 4.0). This is exactly what our AI sees, not retouched photographs.</p>
             </div>
           </section>
-          <!-- FAQ — moved up for tourist decision flow -->
-          <section class="section" aria-labelledby="faq-heading" style="background: rgba(255, 255, 255, 0.008);">
-            <div class="container container--mid">
-              <div class="text-center" style="margin-bottom: 3rem;"><h2 id="faq-heading" class="section-title">Common Questions</h2><p class="section-subtitle">Everything you need to know before purchasing.</p></div>
-              <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 40rem; margin: 0 auto;">
-                <details class="faq-item"><summary><span>What if it's cloudy my entire stay?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Weather is unpredictable in the Arctic. We monitor continuously, but cloud cover may prevent visibility. Our service is about <strong style="color: var(--color-text-primary)">maximizing your chances</strong>, you'll know the instant conditions are favorable, rather than guessing or wasting hours outside in the cold.</p></div></details>
-                <details class="faq-item"><summary><span>How is this different from aurora forecast apps?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Apps like "My Aurora Forecast" use <strong style="color: var(--color-text-primary)">solar wind predictions</strong>. We use <strong style="color: var(--color-green-primary)">actual camera verification</strong> from professional weather cameras at UiT. Think of it as the difference between a weather forecast and looking out the window.</p></div></details>
-                <details class="faq-item"><summary><span>Will I get spam messages?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>No. Maximum one alert per hour, only during prime viewing hours (6 PM – 12 AM). Your phone number is automatically anonymized (permanently overwritten) <strong style="color: var(--color-text-primary)">within 48 hours after your pass expires</strong>. We never use it for marketing.</p></div></details>
-                <details class="faq-item"><summary><span>What if I'm not in Tromsø city center?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Our cameras are in Breivika, approximately 5 km from Tromsø center. Aurora visibility is regional, if it's visible on our cameras, you'll likely see it within a 50 km radius, assuming clear skies at your location.</p></div></details>
-                <details class="faq-item"><summary><span>What happens after my 5 days expire?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Your alerts stop automatically. No recurring charges, no subscription to cancel. Your phone number is anonymized in our system within 48 hours — permanently overwritten. If you want more time, simply purchase a new pass.</p></div></details>
-                <details class="faq-item"><summary><span>Do I need to install an app?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>No. Alerts arrive as a normal text message (SMS), so they work on any phone, <strong style="color: var(--color-text-primary)">even without mobile data</strong>. You just enter your mobile number at checkout.</p></div></details>
-                <details class="faq-item"><summary><span>Which phone numbers can receive alerts?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Most international mobile numbers work, including Norwegian, UK and European numbers. <strong style="color: var(--color-text-primary)">SMS alerts can't be delivered to US phone numbers yet.</strong> Enter your number with country code at checkout, for example +44 7700 900123.</p></div></details>
-              </div>
-            </div>
-          </section>
-
           <!-- PRICING -->
           <section id="pricing" class="section" aria-labelledby="pricing-heading">
             <div class="container container--narrow text-center">
@@ -418,18 +395,22 @@
             </div>
           </section>
 
-          <!-- MAP PROMO — standalone after pricing -->
-          <section class="section" style="padding-block: 3rem;" aria-label="Viewing map recommendation">
+          <!-- FAQ — moved up for tourist decision flow -->
+          <section class="section" aria-labelledby="faq-heading" style="background: rgba(255, 255, 255, 0.008);">
             <div class="container container--mid">
-              <div class="map-promo">
-                <div class="map-promo__icon" aria-hidden="true"><svg width="24" height="24" fill="none" stroke="#2dd4bf" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3" stroke-width="2"/></svg></div>
-                <div class="map-promo__content"><h3 class="map-promo__title">Not sure where to go?</h3><p class="map-promo__desc">Explore our curated map of the best dark-sky viewing spots around Tromsø, with darkness ratings, transport info, and light pollution zones.</p></div>
-                <a href="map.html" class="map-promo__link">Viewing Map <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <div class="text-center" style="margin-bottom: 3rem;"><h2 id="faq-heading" class="section-title">Common Questions</h2><p class="section-subtitle">Everything you need to know before purchasing.</p></div>
+              <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 40rem; margin: 0 auto;">
+                <details class="faq-item"><summary><span>What if it's cloudy my entire stay?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Weather is unpredictable in the Arctic. We monitor continuously, but cloud cover may prevent visibility. Our service is about <strong style="color: var(--color-text-primary)">maximizing your chances</strong>, you'll know the instant conditions are favorable, rather than guessing or wasting hours outside in the cold.</p></div></details>
+                <details class="faq-item"><summary><span>How is this different from aurora forecast apps?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Apps like "My Aurora Forecast" use <strong style="color: var(--color-text-primary)">solar wind predictions</strong>. We use <strong style="color: var(--color-green-primary)">actual camera verification</strong> from professional weather cameras at UiT. Think of it as the difference between a weather forecast and looking out the window.</p></div></details>
+                <details class="faq-item"><summary><span>Will I get spam messages?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>No. Maximum one alert per hour, only during prime viewing hours (6 PM – 12 AM). Your phone number is automatically anonymized (permanently overwritten) <strong style="color: var(--color-text-primary)">within 48 hours after your pass expires</strong>. We never use it for marketing.</p></div></details>
+                <details class="faq-item"><summary><span>What if I'm not in Tromsø city center?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Our cameras are in Breivika, approximately 5 km from Tromsø center. Aurora visibility is regional, if it's visible on our cameras, you'll likely see it within a 50 km radius, assuming clear skies at your location.</p></div></details>
+                <details class="faq-item"><summary><span>What happens after my 5 days expire?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Your alerts stop automatically. No recurring charges, no subscription to cancel. Your phone number is anonymized in our system within 48 hours — permanently overwritten. If you want more time, simply purchase a new pass.</p></div></details>
+                <details class="faq-item"><summary><span>Do I need to install an app?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>No. Alerts arrive as a normal text message (SMS), so they work on any phone, <strong style="color: var(--color-text-primary)">even without mobile data</strong>. You just enter your mobile number at checkout.</p></div></details>
+                <details class="faq-item"><summary><span>Which phone numbers can receive alerts?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Most international mobile numbers work, including Norwegian, UK and European numbers. <strong style="color: var(--color-text-primary)">SMS alerts can't be delivered to US phone numbers yet.</strong> Enter your number with country code at checkout, for example +44 7700 900123.</p></div></details>
               </div>
             </div>
           </section>
 
-          <!-- TECHNOLOGY — moved below pricing -->
           <section id="guides" class="section" aria-labelledby="guides-heading">
             <div class="container container--mid">
               <h2 id="guides-heading" class="guides-title">Plan your aurora night in Tromsø</h2>
@@ -446,54 +427,12 @@
             </div>
           </section>
 
-          <section id="technology" class="section" aria-labelledby="tech-heading">
-            <div class="container container--mid">
-              <div class="text-center" style="margin-bottom:3.5rem">
-                <span class="section-label">Built on Academic Excellence</span>
-                <h2 id="tech-heading" class="section-title">Professional Grade Infrastructure</h2>
-                <p class="section-subtitle">Powered by the StormCast project at UiT The Arctic University of Norway</p>
-              </div>
-              <div class="grid-3" style="margin-bottom:2rem">
-                <div class="card" style="padding:1.75rem;text-align:center">
-                  <div class="icon-box icon-box--green mx-auto" style="margin-bottom:1rem"><svg width="24" height="24" fill="none" stroke="#22c55e" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></div>
-                  <h3 class="font-heading" style="font-weight:600;font-size:1.125rem;margin-bottom:0.5rem">Axis HD Cameras</h3>
-                  <p class="text-secondary" style="font-size:0.875rem;line-height:1.5">High resolution network cameras mounted in Breivika, Tromsø</p>
-                </div>
-                <div class="card" style="padding:1.75rem;text-align:center">
-                  <div class="icon-box icon-box--purple mx-auto" style="margin-bottom:1rem"><svg width="24" height="24" fill="none" stroke="#a78bfa" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
-                  <h3 class="font-heading" style="font-weight:600;font-size:1.125rem;margin-bottom:0.5rem">AI Analysis</h3>
-                  <p class="text-secondary" style="font-size:0.875rem;line-height:1.5">Advanced AI vision (GPT-4o) guided by aurora-specific detection instructions</p>
-                </div>
-                <div class="card" style="padding:1.75rem;text-align:center">
-                  <div class="icon-box icon-box--blue mx-auto" style="margin-bottom:1rem"><svg width="24" height="24" fill="none" stroke="#60a5fa" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
-                  <h3 class="font-heading" style="font-weight:600;font-size:1.125rem;margin-bottom:0.5rem"> 15 Minute Updates</h3>
-                  <p class="text-secondary" style="font-size:0.875rem;line-height:1.5">Continuous monitoring ensures you never miss a display</p>
-                </div>
-              </div>
-              <div class="card" style="padding:1.5rem;display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center">
-                <div style="display:flex;flex-direction:column;align-items:center;gap:0.5rem">
+          <section class="section" style="padding-block:3rem" aria-label="About the data">
+            <div class="container container--narrow">
+              <div class="card" style="padding:1.5rem;display:flex;flex-direction:column;align-items:center;gap:0.75rem;text-align:center">
                   <div class="icon-box" style="width:4rem;height:4rem;background:rgba(255,255,255,0.06);border-radius:0.75rem"><svg width="28" height="28" viewBox="0 0 40 40" fill="#94a3b8" aria-hidden="true"><path d="M20 4C11.16 4 4 11.16 4 20C4 28.84 11.16 36 20 36C28.84 36 36 28.84 36 20C36 11.16 28.84 4 20 4ZM20 8C26.63 8 32 13.37 32 20C32 26.63 26.63 32 20 32C13.37 32 8 26.63 8 20C8 13.37 13.37 8 20 8Z"/></svg></div>
-                  <div>
-                    <h4 class="font-heading" style="font-weight:600;font-size:1.125rem;margin-bottom:0.25rem">UiT The Arctic University of Norway</h4>
-                    <p class="text-secondary" style="font-size:0.875rem;line-height:1.5">Data sourced from the Department of Computer Science's StormCast project.<br>Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- TRANSPARENCY — moved below technology -->
-          <section class="section" aria-labelledby="transparency-heading">
-            <div class="container container--mid">
-              <div class="text-center" style="margin-bottom:3.5rem">
-                <h2 id="transparency-heading" class="section-title">Transparency &amp; Data Integrity</h2>
-                <p class="section-subtitle">Built on open science principles with respect for privacy, research, and technical infrastructure.</p>
-              </div>
-              <div class="grid-2">
-                <div class="card" style="padding:1.75rem"><div style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:0.75rem"><div class="icon-box icon-box--green"><svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C6.5 6.253 2 10.998 2 17s4.5 10.747 10 10.747c5.5 0 10-4.998 10-10.747 0-6.002-4.5-10.747-10-10.747z"/></svg></div><h3 class="font-heading" style="font-weight:600;font-size:1.125rem">Open Research Data</h3></div><p class="text-secondary" style="font-size:0.875rem;line-height:1.65">Visual data is sourced from the StormCast project at the UiT Department of Computer Science and used under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p></div>
-                <div class="card" style="padding:1.75rem"><div style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:0.75rem"><div class="icon-box icon-box--green"><svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><h3 class="font-heading" style="font-weight:600;font-size:1.125rem">Privacy First Design</h3></div><p class="text-secondary" style="font-size:0.875rem;line-height:1.65">Our service utilizes infrastructure designed for atmospheric monitoring. Cameras are angled toward the horizon and sky to ensure GDPR compliance and individual anonymity.</p></div>
-                <div class="card" style="padding:1.75rem"><div style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:0.75rem"><div class="icon-box icon-box--green"><svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg></div><h3 class="font-heading" style="font-weight:600;font-size:1.125rem">Infrastructure Respect</h3></div><p class="text-secondary" style="font-size:0.875rem;line-height:1.65">We adhere to strict data retrieval protocols and utilize official interfaces to ensure zero negative impact on university research servers.</p></div>
-                <div class="card" style="padding:1.75rem"><div style="display:flex;align-items:flex-start;gap:1rem;margin-bottom:0.75rem"><div class="icon-box icon-box--green"><svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><h3 class="font-heading" style="font-weight:600;font-size:1.125rem">TGO Disclaimer</h3></div><p class="text-secondary" style="font-size:0.875rem;line-height:1.65">This service currently utilizes open meteorological data (StormCast) and does not claim affiliation with or use restricted data from Tromsø Geophysical Observatory (TGO).</p></div>
+                <h2 class="font-heading" style="font-weight:600;font-size:1.125rem">UiT The Arctic University of Norway</h2>
+                <p class="text-secondary" style="font-size:0.875rem;line-height:1.6">Camera images come from the StormCast project (CC BY 4.0), fetched through official interfaces at a gentle rate. The cameras face the sky, so no people can be identified. AI analysis: GPT-4o. Not affiliated with Tromsø Geophysical Observatory (TGO).</p>
               </div>
             </div>
           </section>
@@ -854,13 +793,13 @@
         const count = (d.alerts_since_jan !== undefined) ? d.alerts_since_jan : d.alerts_since_jan_2026;
         if (count >= 5) {
           document.getElementById("stat-alerts").textContent = count;
+          document.getElementById("stat-alerts-wrap").hidden = false;
         } else {
           document.getElementById("stat-alerts-wrap").style.display = "none";
         }
         if (d.alerts_year) {
-          document.getElementById("stat-alerts-label").textContent = "Alerts since January " + d.alerts_year;
+          document.getElementById("stat-alerts-label").textContent = "alerts like this since January " + d.alerts_year;
         }
-        document.getElementById("stat-interval").textContent = d.scan_interval_minutes + " min";
         if (typeof updateLiveStatus === "function") updateLiveStatus(d);
       })
       .catch(() => {
@@ -925,6 +864,30 @@
       });
       io.observe(heroBtn);
       if (pricingBtn) io.observe(pricingBtn);
+    })();
+  </script>
+  <script>
+    // Lock-screen example shows today's date, like a real phone.
+    (function () {
+      var el = document.getElementById("lock-date");
+      if (!el) return;
+      try { el.textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Oslo" }); } catch (e) {}
+    })();
+    // The SMS pops in once the phone is on screen.
+    (function () {
+      var phone = document.querySelector(".lock-phone");
+      if (!phone || !("IntersectionObserver" in window)) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      phone.classList.add("lock-phone--armed");
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        setTimeout(function () {
+          phone.classList.add("lock-phone--arrived");
+          phone.classList.remove("lock-phone--armed");
+        }, 900);
+      }, { threshold: 0.6 });
+      io.observe(phone);
     })();
   </script>
   <script src="/ads.js" defer></script>
