@@ -258,7 +258,7 @@
         <button type="button" data-show="S" aria-pressed="false" aria-label="South camera">S</button>
         <button type="button" data-show="W" aria-pressed="false" aria-label="West camera">W</button>
       </div>
-      <p class="cam-note">Updates every 2 min · <a href="https://weather.cs.uit.no/" target="_blank" rel="noopener">UiT cameras</a> · <a href="#" id="cam-full" target="_blank" rel="noopener">Full size</a></p>
+      <p class="cam-note">The camera image refreshes every 2 minutes.</p>
 
       <h1>Northern lights in Tromsø tonight, live</h1>
       <p class="live-lead" id="status-sub">Four live aurora webcams. Our AI checks them every 15 minutes on winter evenings, so you don’t have to.</p>
@@ -483,13 +483,10 @@
     // One camera at a time, chosen with the N/E/S/W switch
     var DIR_NAMES = { N: 'North', E: 'East', S: 'South', W: 'West' };
     var switchBtns = Array.prototype.slice.call(document.querySelectorAll('.cam-switch button'));
-    var fullLink = document.getElementById('cam-full');
     function showCam(dir) {
       document.querySelectorAll('.cam-stage .cam-frame').forEach(function (f) { f.hidden = f.getAttribute('data-dir') !== dir; });
       switchBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-show') === dir ? 'true' : 'false'); });
       document.getElementById('cam-dir-label').textContent = DIR_NAMES[dir];
-      var img = document.querySelector('.cam-frame[data-dir="' + dir + '"] img');
-      if (img && fullLink) fullLink.href = img.src;
     }
     switchBtns.forEach(function (b) { b.addEventListener('click', function () { showCam(b.getAttribute('data-show')); }); });
     showCam('N');
