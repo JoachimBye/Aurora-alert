@@ -90,6 +90,25 @@
     .page-content { position: relative; z-index: 1; padding-top: 64px; }
     .wrap { max-width: 56rem; margin: 0 auto; padding-inline: 1.5rem; }
 
+    /* ===== Checkout dialog ===== */
+    .checkout { width: min(30rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); margin: auto; padding: 1.5rem; border-radius: var(--radius-2xl); border: 1px solid var(--color-border); background: #0d1626; color: var(--color-text-primary); box-shadow: 0 24px 80px rgba(0,0,0,0.6); }
+    .checkout::backdrop { background: rgba(3, 6, 12, 0.75); backdrop-filter: blur(4px); }
+    .checkout__close-form { position: absolute; top: 0.75rem; right: 0.75rem; }
+    .checkout__close { width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--color-border); background: transparent; color: var(--color-text-secondary); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+    .checkout__title { font-family: var(--font-heading); font-size: 1.35rem; line-height: 1.2; padding-right: 2.5rem; }
+    .checkout__lead { margin-top: 0.5rem; font-size: 0.9rem; color: var(--color-text-secondary); line-height: 1.5; }
+    .checkout__list { list-style: none; margin: 1rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+    .checkout__list li { display: flex; gap: 0.6rem; font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.45; }
+    .checkout__total { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); font-size: 0.875rem; color: var(--color-text-secondary); }
+    .checkout__total strong { font-family: var(--font-heading); font-size: 1.25rem; color: var(--color-text-primary); }
+    .checkout__terms { display: flex; gap: 0.6rem; align-items: flex-start; margin-top: 1rem; font-size: 0.82rem; color: var(--color-text-secondary); line-height: 1.45; cursor: pointer; }
+    .checkout__terms input { width: 1.1rem; height: 1.1rem; margin-top: 0.1rem; accent-color: var(--color-green-primary); flex-shrink: 0; }
+    .checkout__terms a { color: var(--color-green-primary); text-decoration: underline; }
+    .checkout__note { margin-top: 0.75rem; font-size: 0.8rem; color: var(--color-text-secondary); line-height: 1.45; }
+    .checkout__note strong { color: var(--color-text-primary); }
+    .checkout__btn { width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.05rem; border: 0; cursor: pointer; }
+    .checkout__btn[disabled] { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.8); transform: none; box-shadow: none; }
+    .checkout__secure { margin-top: 0.75rem; text-align: center; font-size: 0.72rem; color: var(--color-text-muted); }
     /* ===== Hero / live status ===== */
     .live-hero { padding-block: 2.5rem 1rem; }
     .live-badge-top { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem; border-radius: 9999px;
@@ -199,7 +218,7 @@
           <li><a href="tromso-aurora-forecast.html">Forecast</a></li>
           <li><a href="map.html">Viewing Map</a></li>
         </ul>
-        <a href="/#checkout" class="nav__cta">Get alerts</a>
+        <a href="/#checkout" class="nav__cta" data-checkout="nav">Get alerts</a>
       </div>
     </div>
   </nav>
@@ -222,10 +241,9 @@
           <span class="meta-pill" id="last-pill" hidden>Last confirmed: <strong id="last-detected">—</strong></span>
         </div>
         <div class="cta-inline">
-          <a href="/#checkout" class="btn-primary">Text me when it appears · $7.99 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a href="/#checkout" class="btn-primary" data-checkout="status"><span id="status-cta-text">Text me when it appears · $7.99</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <span class="cta-note">One-time payment · 5 days of SMS alerts · no subscription</span>
         </div>
-        <p class="status-tour" id="status-tour" hidden>Cloudy tonight? <a href="https://www.getyourguide.com/tromso-l32375/northern-lights-tc310/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=webcam_cloudy" target="_blank" rel="sponsored noopener">Guided tours drive to clearer sky</a> <span>Ad</span></p>
       </div>
 
       <h2 class="cam-heading" id="cams">Live webcams: the sky over Tromsø right now</h2>
@@ -258,7 +276,7 @@
       <p class="cam-note">Images refresh every 2 minutes. Tap a camera for full size. Cameras: <a href="https://weather.cs.uit.no/" target="_blank" rel="noopener">UiT The Arctic University of Norway</a>, Breivika.</p>
 
       <div class="cta-inline">
-        <a href="/#checkout" class="btn-primary">Stop watching, get an SMS instead <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a href="/#checkout" class="btn-primary" data-checkout="below_cams">Stop watching, get an SMS instead <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         <a href="tromso-aurora-forecast.html" class="cta-link">See the 3-night forecast</a>
       </div>
 
@@ -300,7 +318,7 @@
         you can wait somewhere warm and step out only when it is worth it.
       </p>
       <p>
-        Want the alert on your phone instead of checking this page? <a href="/#checkout">Get real-time SMS alerts for
+        Want the alert on your phone instead of checking this page? <a href="/#checkout" data-checkout="article">Get real-time SMS alerts for
         $7.99</a> — a one-time payment covering five days, no subscription. Not sure where to go once you get the alert? Start
         with the <a href="map.html">Tromsø aurora viewing map</a>.
       </p>
@@ -338,6 +356,25 @@
     </div>
   </footer>
 
+  <dialog class="checkout" id="checkout" aria-labelledby="checkout-heading">
+    <form method="dialog" class="checkout__close-form"><button class="checkout__close" aria-label="Close">&times;</button></form>
+    <h2 id="checkout-heading" class="checkout__title">Get an SMS when the aurora appears</h2>
+    <p class="checkout__lead">Stop refreshing the webcam. We text you the moment the cameras confirm the Northern Lights over Tromsø.</p>
+    <ul class="checkout__list">
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M3 8.5L6.5 12L13 4" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SMS only when aurora is confirmed visible in the sky</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M3 8.5L6.5 12L13 4" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Active monitoring every evening 6:00 PM – 12:00 AM, September–March</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M3 8.5L6.5 12L13 4" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Maximum one alert per hour — no spam</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><path d="M3 8.5L6.5 12L13 4" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Access for 5 days from the time of purchase</span></li>
+    </ul>
+    <div class="checkout__total"><span>Aurora alerts (5 days), SMS included</span><strong>$7.99</strong></div>
+    <label class="checkout__terms">
+      <input type="checkbox" id="checkout-terms" aria-required="true">
+      <span>I have read and understand what is included in this purchase, and I accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a></span>
+    </label>
+    <p class="checkout__note">On the next page, enter the mobile number that should receive your alerts.<br><strong>SMS alerts can’t be delivered to US phone numbers yet.</strong></p>
+    <button type="button" class="btn-primary checkout__btn" id="checkout-stripe" disabled>Accept terms to continue</button>
+    <p class="checkout__secure">Secure payment via Stripe · No subscription · Instant activation</p>
+  </dialog>
   <script>
     var BACKEND = 'https://aurora-real-time-backend-production.up.railway.app/stats';
     var DIRS = { N: 'north', E: 'east', S: 'south', W: 'west' };
@@ -394,6 +431,14 @@
         sub.textContent = 'Could not reach the camera service. Try refreshing in a moment.';
       }
 
+      var ctaText = document.getElementById('status-cta-text');
+      if (ctaText) {
+        if (status === 'visible_now') ctaText.textContent = 'It’s out now. Get alerts for the next 5 nights · $7.99';
+        else if (status === 'not_visible') ctaText.textContent = 'Don’t wait here. Text me when it appears · $7.99';
+        else if (status === 'monitoring_paused') ctaText.textContent = 'Get a text tonight if it appears · $7.99';
+        else ctaText.textContent = 'Text me when it appears · $7.99';
+      }
+
       if (d && d.last_aurora_detected_at) {
         document.getElementById('last-detected').textContent = timeAgo(d.last_aurora_detected_at);
         document.getElementById('last-pill').hidden = false;
@@ -435,7 +480,12 @@
           if (!tonight || tonight.cloud_avg === null) return;
           document.getElementById('cloud-value').textContent = tonight.cloud_avg + '%';
           document.getElementById('cloud-pill').hidden = false;
-          document.getElementById('status-tour').hidden = tonight.cloud_avg < 70;
+          if (tonight.cloud_avg >= 70) {
+            // Cloudy night: the tour card below the cameras speaks to it.
+            document.getElementById('tour-title').textContent = 'Cloudy tonight? Guided tours drive to clearer sky';
+            var tourLink = document.getElementById('tour-link');
+            tourLink.href = tourLink.href.replace('cmp=webcam', 'cmp=webcam_cloudy');
+          }
         })
         .catch(function () {});
     }
@@ -463,6 +513,41 @@
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible') { refreshCams(); loadStatus(); }
     });
+  </script>
+  <script>
+    // Checkout right on this page, instead of a detour via the homepage.
+    // Without <dialog> support (or off-season) the links still go to /#checkout.
+    (function () {
+      var STRIPE_LINK = 'https://buy.stripe.com/00w28t4w7f5dfE5cmQds404';
+      var dlg = document.getElementById('checkout');
+      var terms = document.getElementById('checkout-terms');
+      var go = document.getElementById('checkout-stripe');
+      var month = new Date().getMonth() + 1;
+      var inSeason = month >= 9 || month <= 3;  // off-season, the homepage explains the pause
+      function track(name, params) { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); }
+
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest('[data-checkout]');
+        if (!link) return;
+        var where = link.getAttribute('data-checkout');
+        track('cta_click', { cta_location: 'tonight_' + where });
+        if (!inSeason || !dlg || typeof dlg.showModal !== 'function') return;
+        e.preventDefault();
+        dlg.showModal();
+      });
+      if (!dlg || !terms || !go) return;
+      terms.addEventListener('change', function () {
+        go.disabled = !terms.checked;
+        go.textContent = terms.checked ? 'Proceed to Checkout — $7.99' : 'Accept terms to continue';
+      });
+      go.addEventListener('click', function () {
+        if (go.disabled) return;
+        track('begin_checkout', { value: 7.99, currency: 'USD', cta_location: 'tonight' });
+        window.location.href = STRIPE_LINK;
+      });
+      // Click on the dimmed backdrop closes the dialog.
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    })();
   </script>
   <script src="/ads.js" defer></script>
 </body>
