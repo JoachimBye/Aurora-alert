@@ -160,10 +160,6 @@
     /* Arrival animation: JS arms it, so without JS (or with reduced motion) the SMS is simply shown */
     .lock-phone--armed .lock-phone__sms { opacity: 0; transform: translateY(-28px) scale(0.94); }
     .lock-phone--arrived .lock-phone__sms { opacity: 1; transform: none; transition: opacity 0.35s ease-out, transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-    .lock-phone--arrived { animation: phone-buzz 0.45s ease-in-out 0.05s 2; }
-    @keyframes phone-buzz { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px) rotate(-0.6deg); } 75% { transform: translateX(3px) rotate(0.6deg); } }
-    .lock-phone--arrived::before { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 2px rgba(34, 197, 94, 0.0); animation: phone-glow 1.6s ease-out forwards; }
-    @keyframes phone-glow { 0% { box-shadow: inset 0 0 40px rgba(34, 197, 94, 0.45); } 100% { box-shadow: inset 0 0 0 rgba(34, 197, 94, 0); } }
     .lock-caption { margin-top: 1rem; text-align: center; font-size: 0.875rem; color: var(--color-text-secondary); }
     .lock-caption strong { color: var(--color-text-primary); font-family: var(--font-heading); }
     .lock-phone__icon { width: 2.125rem; height: 2.125rem; border-radius: 0.5625rem; background: #34c759; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
@@ -877,19 +873,16 @@
       if (!el) return;
       try { el.textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Oslo" }); } catch (e) {}
     })();
-    // The SMS lands once the phone is on screen: clock ticks 21:13 -> 21:14, the text slides in, the phone buzzes.
+    // The SMS pops in once the phone is on screen.
     (function () {
       var phone = document.querySelector(".lock-phone");
-      var time = phone && phone.querySelector(".lock-phone__time");
-      if (!phone || !time || !("IntersectionObserver" in window)) return;
+      if (!phone || !("IntersectionObserver" in window)) return;
       if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       phone.classList.add("lock-phone--armed");
-      time.textContent = "21:13";
       var io = new IntersectionObserver(function (entries) {
         if (!entries[0].isIntersecting) return;
         io.disconnect();
         setTimeout(function () {
-          time.textContent = "21:14";
           phone.classList.add("lock-phone--arrived");
           phone.classList.remove("lock-phone--armed");
         }, 900);
