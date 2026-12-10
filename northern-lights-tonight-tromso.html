@@ -109,54 +109,52 @@
     .checkout__btn { width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.05rem; border: 0; cursor: pointer; }
     .checkout__btn[disabled] { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.8); transform: none; box-shadow: none; }
     .checkout__secure { margin-top: 0.75rem; text-align: center; font-size: 0.72rem; color: var(--color-text-muted); }
-    /* ===== Hero / live status ===== */
-    .live-hero { padding-block: 2.5rem 1rem; }
-    .live-badge-top { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem; border-radius: 9999px;
-      background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2); font-size: 0.8125rem; font-weight: 500;
-      color: var(--color-green-primary); margin-bottom: 1rem; }
-    .live-badge-top .live-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse-glow 2s ease-in-out infinite; }
-    .live-hero h1 { font-family: var(--font-heading); font-size: clamp(1.85rem, 4.5vw, 2.75rem); font-weight: 700;
-      letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 0.75rem; }
-    .live-lead { font-size: 1.0625rem; color: var(--color-text-secondary); line-height: 1.65; max-width: 42rem; }
-
-    /* The status card — the strongest cue on the page */
-    .status-card { margin-top: 1.75rem; border-radius: var(--radius-2xl); border: 1px solid var(--color-border);
-      background: var(--color-bg-card); backdrop-filter: blur(12px); padding: 1.5rem 1.5rem 1.25rem; }
-    .status-card.is-visible { border-color: rgba(34,197,94,0.35); box-shadow: 0 0 40px rgba(34,197,94,0.08); }
-    .status-headline { display: flex; align-items: center; gap: 0.85rem; }
-    .status-orb { width: 14px; height: 14px; border-radius: 50%; background: var(--color-text-muted); flex-shrink: 0; }
-    .status-card.is-visible .status-orb { background: var(--color-green-primary); box-shadow: 0 0 12px rgba(34,197,94,0.6); animation: pulse-glow 1.6s ease-in-out infinite; }
-    .status-title { font-family: var(--font-heading); font-size: clamp(1.25rem, 3.5vw, 1.6rem); font-weight: 700; line-height: 1.15; }
-    .status-sub { margin-top: 0.5rem; font-size: 0.9375rem; color: var(--color-text-secondary); line-height: 1.5; }
-    .status-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-    .meta-pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.75rem; border-radius: 9999px;
-      background: rgba(255,255,255,0.04); border: 1px solid var(--color-border); font-size: 0.8125rem; color: var(--color-text-secondary); }
-    .meta-pill[hidden] { display: none; }
-    a.meta-pill { text-decoration: none; }
-    .meta-pill strong { color: var(--color-text-primary); font-weight: 600; }
-    .meta-pill .live-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-
-    /* ===== Live camera ===== */
-    .cam-heading { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; margin-top: 2rem; }
-    .cam-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; margin-top: 0.75rem; }
-    @media (min-width: 640px) { .cam-grid { grid-template-columns: 1fr 1fr; } }
-    .cam-grid .cam-frame { margin: 0; aspect-ratio: 16/9; }
-    .cam-grid .cam-frame a { display: block; height: 100%; }
-    .cam-note { margin-top: 0.6rem; font-size: 0.8125rem; color: var(--color-text-muted); line-height: 1.5; }
-    .cam-note a, .cta-link { color: var(--color-green-primary); }
-    .cta-link { font-size: 0.9375rem; }
-    .cam-frame { margin-top: 1.25rem; position: relative; width: 100%; aspect-ratio: 16/10; background: #080c14;
-      border-radius: var(--radius-2xl); overflow: hidden; border: 1px solid var(--color-border); }
+    /* ===== Hero: camera first (variant B) ===== */
+    .live-hero { padding-block: 0 1rem; }
+    .cam-stage { position: relative; margin-inline: -1.5rem; aspect-ratio: 4 / 3; max-height: 60vh; min-height: 260px; background: #080c14; overflow: hidden; }
+    @media (min-width: 640px) { .cam-stage { margin: 1.5rem 0 0; aspect-ratio: 16 / 9; max-height: none; border-radius: var(--radius-2xl); border: 1px solid var(--color-border); } }
+    .cam-frame { position: absolute; inset: 0; margin: 0; }
+    .cam-frame[hidden] { display: none; }
     .cam-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cam-live-tag { position: absolute; top: 0.75rem; left: 0.75rem; display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 11px; background: rgba(0,0,0,0.55); backdrop-filter: blur(8px); border: 1px solid rgba(34,197,94,0.3);
-      border-radius: 20px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--color-green-primary); font-family: var(--font-heading); }
-    .cam-live-tag .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-green-primary); animation: pulse-glow 2s ease-in-out infinite; }
-    .cam-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 12px;
-      background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%); font-family: var(--font-mono);
-      font-size: 0.6rem; color: rgba(255,255,255,0.5); letter-spacing: 0.04em; display: flex; justify-content: space-between; }
-
+      padding: 5px 11px; background: rgba(0,0,0,0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 20px;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; color: #f1f5f9; font-family: var(--font-heading); }
+    .cam-live-tag .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-green-primary); animation: pulse-glow 2s ease-in-out infinite; }
+    /* Status: frosted glass on top of the live image */
+    .status-card { position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; display: flex; align-items: center; gap: 0.85rem;
+      padding: 0.85rem 1rem; border-radius: 18px; background: rgba(10,15,26,0.72); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1); }
+    @media (min-width: 640px) { .status-card { left: 1rem; right: auto; bottom: 1rem; max-width: 30rem; } }
+    .status-card.is-visible { border-color: rgba(34,197,94,0.5); box-shadow: 0 0 40px rgba(34,197,94,0.2); }
+    .status-orb { width: 12px; height: 12px; border-radius: 50%; background: var(--color-text-muted); flex-shrink: 0; }
+    .status-card.is-visible .status-orb { background: var(--color-green-primary); box-shadow: 0 0 12px rgba(34,197,94,0.6); animation: pulse-glow 1.6s ease-in-out infinite; }
+    .status-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .status-title { font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 600; line-height: 1.25; }
+    .status-meta { display: flex; flex-wrap: wrap; gap: 0 0.5rem; font-size: 0.8125rem; color: #cbd5e1; }
+    .status-meta > *:not([hidden]) ~ *:not([hidden])::before { content: '·'; margin-right: 0.5rem; color: var(--color-text-muted); }
+    .status-meta [hidden] { display: none; }
+    .status-meta strong { color: var(--color-text-primary); font-weight: 600; }
+    a.meta-item { color: #cbd5e1; text-decoration: none; }
+    a.meta-item:hover { text-decoration: underline; }
+    /* Camera direction switch, iOS-style segmented control */
+    .cam-switch { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 3px; margin-top: 1rem; max-width: 24rem;
+      border-radius: 12px; background: rgba(255,255,255,0.06); }
+    .cam-switch button { height: 40px; border: 0; border-radius: 9px; background: transparent; color: #cbd5e1; font-family: var(--font-heading);
+      font-size: 0.9375rem; cursor: pointer; transition: background var(--transition-base), color var(--transition-base); }
+    .cam-switch button[aria-pressed="true"] { background: var(--color-text-primary); color: var(--color-bg-primary); font-weight: 600; }
+    .cam-switch button[disabled] { opacity: 0.35; cursor: not-allowed; }
+    .cam-note { margin-top: 0.6rem; font-size: 0.8125rem; color: var(--color-text-muted); line-height: 1.5; }
+    .cam-note a, .cta-link { color: var(--color-green-primary); }
+    .live-hero h1 { font-family: var(--font-heading); font-size: clamp(1.85rem, 4.5vw, 2.5rem); font-weight: 700;
+      letter-spacing: -0.025em; line-height: 1.1; margin-top: 1.5rem; }
+    .live-lead { margin-top: 0.6rem; font-size: 1.0625rem; color: var(--color-text-secondary); line-height: 1.55; max-width: 40rem; }
+    /* One clear action. Dark text on green passes WCAG contrast (white on green did not). */
+    .cta-block { margin-top: 1.5rem; display: flex; flex-direction: column; align-items: stretch; gap: 0.6rem; max-width: 26rem; }
+    @media (max-width: 420px) { #last-pill { display: none; } }
+    .cta-block .btn-primary { min-height: 54px; border-radius: 16px; background: var(--color-green-primary); color: #04130a; font-size: 1.0625rem; text-align: center; box-shadow: none; }
+    .cta-block .btn-primary:hover { background: #4ade80; transform: none; box-shadow: none; }
+    .cta-block .cta-note { text-align: center; }
+    .cta-block .cta-link { text-align: center; font-size: 0.9375rem; }
     /* ===== CTA ===== */
     .cta-inline { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
     .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.875rem 1.75rem;
@@ -225,58 +223,49 @@
 
   <main id="main-content" class="page-content">
     <section class="live-hero wrap">
-      <div class="live-badge-top"><span class="live-dot" aria-hidden="true"></span> Live from Tromsø, Norway</div>
-      <h1>Northern Lights in Tromsø Tonight: Live Aurora Webcam</h1>
-      <p class="live-lead">Is the aurora visible right now? AI checks four sky cameras every 15 minutes on winter evenings.</p>
-
-      <div class="status-card" id="status-card" aria-live="polite">
-        <div class="status-headline">
+      <!-- Variant B: camera first. The live sky fills the first screen, the status sits on top of it. -->
+      <div class="cam-stage">
+        <figure class="cam-frame" data-dir="N">
+          <img data-cam="wcam3" src="https://weather.cs.uit.no/wcam3/wcam3_1280.jpg" width="1280" height="720" alt="Live aurora webcam in Tromsø facing north" loading="eager" decoding="async">
+        </figure>
+        <figure class="cam-frame" data-dir="E" hidden>
+          <img data-cam="wcam4" src="https://weather.cs.uit.no/wcam4/wcam4_1280.jpg" width="1280" height="720" alt="Live aurora webcam in Tromsø facing east" loading="lazy" decoding="async">
+        </figure>
+        <figure class="cam-frame" data-dir="S" hidden>
+          <img data-cam="wcam0" src="https://weather.cs.uit.no/wcam0/wcam0_1280.jpg" width="1280" height="720" alt="Live aurora webcam in Tromsø facing south" loading="lazy" decoding="async">
+        </figure>
+        <figure class="cam-frame" data-dir="W" hidden>
+          <img data-cam="wcam2" src="https://weather.cs.uit.no/wcam2/wcam2_1280.jpg" width="1280" height="720" alt="Live aurora webcam in Tromsø facing west" loading="lazy" decoding="async">
+        </figure>
+        <span class="cam-live-tag"><span class="live-dot" aria-hidden="true"></span> Live · <span id="cam-dir-label">North</span></span>
+        <div class="status-card" id="status-card" aria-live="polite">
           <span class="status-orb" id="status-orb" aria-hidden="true"></span>
-          <span class="status-title" id="status-title">Checking the live sky over Tromsø…</span>
-        </div>
-        <p class="status-sub" id="status-sub">Loading the latest camera reading.</p>
-        <div class="status-meta" id="status-meta">
-          <span class="meta-pill" id="kp-pill" hidden><span class="live-dot" id="kp-dot" aria-hidden="true"></span>KP now: <strong id="kp-value">—</strong> <span id="kp-label" style="color:var(--color-text-muted)"></span></span>
-          <a class="meta-pill" id="cloud-pill" href="tromso-aurora-forecast.html" hidden>Cloud cover tonight: <strong id="cloud-value">—</strong></a>
-          <span class="meta-pill" id="last-pill" hidden>Last confirmed: <strong id="last-detected">—</strong></span>
-        </div>
-        <div class="cta-inline">
-          <a href="/#checkout" class="btn-primary" data-checkout="status"><span id="status-cta-text">Text me when it appears · $7.99</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-          <span class="cta-note">One-time payment · 5 days of SMS alerts · no subscription</span>
+          <div class="status-text">
+            <span class="status-title" id="status-title">Checking the live sky…</span>
+            <span class="status-meta" id="status-meta">
+              <span id="status-time" hidden></span>
+              <span class="meta-item" id="kp-pill" hidden><span id="kp-dot" hidden></span>KP <strong id="kp-value">—</strong><span id="kp-label" hidden></span></span>
+              <a class="meta-item" id="cloud-pill" href="tromso-aurora-forecast.html" hidden>Clouds <strong id="cloud-value">—</strong></a>
+              <span class="meta-item" id="last-pill" hidden>Last seen <strong id="last-detected">—</strong></span>
+            </span>
+          </div>
         </div>
       </div>
 
-      <h2 class="cam-heading" id="cams">Live webcams: the sky over Tromsø right now</h2>
-      <div class="cam-grid">
-        <figure class="cam-frame">
-          <a href="https://weather.cs.uit.no/wcam3/wcam3_1280.jpg" target="_blank" rel="noopener">
-            <img data-cam="wcam3" src="https://weather.cs.uit.no/wcam3/wcam3_1280.jpg" width="1280" height="720" alt="Live aurora webcam in Tromsø facing north" loading="eager" decoding="async">
-          </a>
-          <figcaption class="cam-live-tag"><span class="live-dot" aria-hidden="true"></span> Live · North</figcaption>
-        </figure>
-        <figure class="cam-frame">
-          <a href="https://weather.cs.uit.no/wcam4/wcam4_1280.jpg" target="_blank" rel="noopener">
-            <img data-cam="wcam4" src="https://weather.cs.uit.no/wcam4/wcam4_1280.jpg" width="1280" height="720" alt="Live aurora webcam in Tromsø facing east" loading="lazy" decoding="async">
-          </a>
-          <figcaption class="cam-live-tag"><span class="live-dot" aria-hidden="true"></span> Live · East</figcaption>
-        </figure>
-        <figure class="cam-frame">
-          <a href="https://weather.cs.uit.no/wcam0/wcam0_1280.jpg" target="_blank" rel="noopener">
-            <img data-cam="wcam0" src="https://weather.cs.uit.no/wcam0/wcam0_1280.jpg" width="1280" height="720" alt="Live aurora webcam in Tromsø facing south" loading="lazy" decoding="async">
-          </a>
-          <figcaption class="cam-live-tag"><span class="live-dot" aria-hidden="true"></span> Live · South</figcaption>
-        </figure>
-        <figure class="cam-frame">
-          <a href="https://weather.cs.uit.no/wcam2/wcam2_1280.jpg" target="_blank" rel="noopener">
-            <img data-cam="wcam2" src="https://weather.cs.uit.no/wcam2/wcam2_1280.jpg" width="1280" height="720" alt="Live aurora webcam in Tromsø facing west" loading="lazy" decoding="async">
-          </a>
-          <figcaption class="cam-live-tag"><span class="live-dot" aria-hidden="true"></span> Live · West</figcaption>
-        </figure>
+      <div class="cam-switch" role="group" aria-label="Camera direction">
+        <button type="button" data-show="N" aria-pressed="true" aria-label="North camera">N</button>
+        <button type="button" data-show="E" aria-pressed="false" aria-label="East camera">E</button>
+        <button type="button" data-show="S" aria-pressed="false" aria-label="South camera">S</button>
+        <button type="button" data-show="W" aria-pressed="false" aria-label="West camera">W</button>
       </div>
-      <p class="cam-note">Images refresh every 2 minutes. Tap a camera for full size. Cameras: <a href="https://weather.cs.uit.no/" target="_blank" rel="noopener">UiT The Arctic University of Norway</a>, Breivika.</p>
+      <p class="cam-note">Updates every 2 min · <a href="https://weather.cs.uit.no/" target="_blank" rel="noopener">UiT cameras</a> · <a href="#" id="cam-full" target="_blank" rel="noopener">Full size</a></p>
 
-      <div class="cta-inline">
-        <a href="/#checkout" class="btn-primary" data-checkout="below_cams">Stop watching, get an SMS instead <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <h1>Northern lights in Tromsø tonight, live</h1>
+      <p class="live-lead" id="status-sub">Four live aurora webcams. Our AI checks them every 15 minutes on winter evenings, so you don’t have to.</p>
+
+      <div class="cta-block">
+        <a href="/#checkout" class="btn-primary" data-checkout="status"><span id="status-cta-text">Text me when it appears · $7.99</span></a>
+        <span class="cta-note">One-time payment · 5 days of SMS alerts · no subscription</span>
         <a href="tromso-aurora-forecast.html" class="cta-link">See the 3-night forecast</a>
       </div>
 
@@ -408,6 +397,8 @@
       var lc = (d && d.latest_check) || {};
       var status = lc.status;
       var at = lc.checked_at ? osloTime(lc.checked_at) : '';
+      var timeEl = document.getElementById('status-time');
+      if (at) { timeEl.textContent = 'Checked ' + at; timeEl.hidden = false; }
 
       card.classList.remove('is-visible');
       if (status === 'visible_now') {
@@ -417,9 +408,8 @@
         sub.textContent = (where ? 'Confirmed ' + where + '. ' : 'Confirmed by the live cameras. ')
           + (at ? 'As of ' + at + ' local time. ' : '') + 'Get outside and look up.';
       } else if (status === 'not_visible') {
-        title.textContent = 'Not visible right now';
-        sub.textContent = (at ? 'Last checked ' + at + ' local time. ' : '')
-          + 'The cameras are clear of aurora at the moment — conditions can change within the hour, so check back or get an SMS alert.';
+        title.textContent = 'No aurora right now';
+        // Keep the page's own intro text; the time is shown on the camera.
       } else if (status === 'monitoring_paused') {
         title.textContent = 'Monitoring resumes this evening';
         sub.textContent = 'It is aurora season, but automated checks run during the dark evening hours (about 6 PM–midnight, Tromsø time). Check back tonight.';
@@ -433,9 +423,9 @@
 
       var ctaText = document.getElementById('status-cta-text');
       if (ctaText) {
-        if (status === 'visible_now') ctaText.textContent = 'It’s out now. Get alerts for the next 5 nights · $7.99';
-        else if (status === 'not_visible') ctaText.textContent = 'Don’t wait here. Text me when it appears · $7.99';
-        else if (status === 'monitoring_paused') ctaText.textContent = 'Get a text tonight if it appears · $7.99';
+        if (status === 'visible_now') ctaText.textContent = 'Get alerts for the next 5 days · $7.99';
+        else if (status === 'not_visible') ctaText.textContent = 'Text me when it appears · $7.99';
+        else if (status === 'monitoring_paused') ctaText.textContent = 'Text me tonight if it appears · $7.99';
         else ctaText.textContent = 'Text me when it appears · $7.99';
       }
 
@@ -490,12 +480,27 @@
         .catch(function () {});
     }
 
-    // Refresh the camera images; hide a frame if that camera is unreachable
+    // One camera at a time, chosen with the N/E/S/W switch
+    var DIR_NAMES = { N: 'North', E: 'East', S: 'South', W: 'West' };
+    var switchBtns = Array.prototype.slice.call(document.querySelectorAll('.cam-switch button'));
+    var fullLink = document.getElementById('cam-full');
+    function showCam(dir) {
+      document.querySelectorAll('.cam-stage .cam-frame').forEach(function (f) { f.hidden = f.getAttribute('data-dir') !== dir; });
+      switchBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-show') === dir ? 'true' : 'false'); });
+      document.getElementById('cam-dir-label').textContent = DIR_NAMES[dir];
+      var img = document.querySelector('.cam-frame[data-dir="' + dir + '"] img');
+      if (img && fullLink) fullLink.href = img.src;
+    }
+    switchBtns.forEach(function (b) { b.addEventListener('click', function () { showCam(b.getAttribute('data-show')); }); });
+    showCam('N');
+
+    // Refresh the camera images; disable a direction if that camera is unreachable
     var cams = Array.prototype.slice.call(document.querySelectorAll('img[data-cam]'));
     cams.forEach(function (img) {
-      var frame = img.closest('.cam-frame');
-      img.addEventListener('error', function () { frame.style.display = 'none'; });
-      img.addEventListener('load', function () { frame.style.display = ''; });
+      var dir = img.closest('.cam-frame').getAttribute('data-dir');
+      var btn = document.querySelector('.cam-switch button[data-show="' + dir + '"]');
+      img.addEventListener('error', function () { if (btn) btn.disabled = true; });
+      img.addEventListener('load', function () { if (btn) btn.disabled = false; });
     });
     function refreshCams() {
       if (document.visibilityState !== 'visible') return;
@@ -503,6 +508,8 @@
         var id = img.getAttribute('data-cam');
         img.src = 'https://weather.cs.uit.no/' + id + '/' + id + '_1280.jpg?t=' + Date.now();
       });
+      var active = document.querySelector('.cam-switch button[aria-pressed="true"]');
+      if (active) showCam(active.getAttribute('data-show'));
     }
 
     loadStatus();
