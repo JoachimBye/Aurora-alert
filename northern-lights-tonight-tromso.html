@@ -542,8 +542,9 @@
       });
       go.addEventListener('click', function () {
         if (go.disabled) return;
-        track('begin_checkout', { value: 7.99, currency: 'USD', cta_location: 'tonight' });
-        window.location.href = STRIPE_LINK;
+        var goStripe = function () { window.location.href = STRIPE_LINK; };
+        if (typeof window.artBeginCheckout === 'function') window.artBeginCheckout('tonight', goStripe);
+        else goStripe();
       });
       // Click on the dimmed backdrop closes the dialog.
       dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });

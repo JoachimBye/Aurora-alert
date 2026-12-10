@@ -791,8 +791,9 @@
     function goToStripe() {
       if (stripeBtn.disabled) return;
       if (!STRIPE_LINK) { alert("Please configure your Stripe link."); return; }
-      if (typeof window.gtag === 'function') window.gtag('event', 'begin_checkout', { value: 7.99, currency: 'USD', cta_location: 'home' });
-      window.location.href = STRIPE_LINK;
+      const go = () => { window.location.href = STRIPE_LINK; };
+      if (typeof window.artBeginCheckout === 'function') window.artBeginCheckout('home', go);
+      else go();
     }
 
     // --- Event Delegation ---

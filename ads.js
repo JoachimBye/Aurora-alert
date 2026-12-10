@@ -6,6 +6,7 @@
 (function () {
   var ADS_ID = 'AW-17297857808';
   var PURCHASE_LABEL = 'SqjmCJaeiMgdEJC6obhA';  // the "Kjøp" conversion action
+  var CHECKOUT_LABEL = 'U4lVCOycyskdEJC6obhA';  // "Klikk til Stripe (begin_checkout)"
 
   if (!ADS_ID) return;
 
@@ -43,6 +44,18 @@
       });
     }
   }
+
+  // Called by the buy buttons just before leaving for Stripe. Waits for Google
+  // (at most 800 ms) so the hit is not lost when the page unloads; without
+  // consent it calls go() straight away and sends nothing.
+  window.artBeginCheckout = function (where, go) {
+    var done = false;
+    function next() { if (!done) { done = true; go(); } }
+    if (typeof window.gtag !== 'function') return next();
+    window.gtag('event', 'begin_checkout', { value: 7.99, currency: 'USD', cta_location: where });
+    window.gtag('event', 'conversion', { send_to: ADS_ID + '/' + CHECKOUT_LABEL, event_callback: next });
+    setTimeout(next, 800);
+  };
 
   function banner() {
     var box = document.createElement('div');
