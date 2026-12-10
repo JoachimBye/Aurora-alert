@@ -48,8 +48,8 @@
     .card--elevated { box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.04); }
     .card--green-border { border-color: rgba(34, 197, 94, 0.2); }
     .card--red-border { border-color: rgba(239, 68, 68, 0.15); }
-    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: var(--color-green-primary); color: #04130a; font-family: var(--font-heading); font-weight: 600; border: none; border-radius: 16px; min-height: 52px; padding: 0.875rem 1.5rem; font-size: 1.0625rem; cursor: pointer; transition: all var(--transition-smooth); text-decoration: none; line-height: 1.2; }
-    .btn-primary:hover { background: #4ade80; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: linear-gradient(135deg, var(--color-green-primary) 0%, var(--color-green-dark) 100%); color: #fff; font-family: var(--font-heading); font-weight: 600; border: none; border-radius: var(--radius-xl); cursor: pointer; transition: all var(--transition-smooth); text-decoration: none; line-height: 1.2; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--color-green-glow); }
     .btn-primary:active { transform: translateY(0); }
     .btn-primary[disabled] { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.8); transform: none !important; box-shadow: none !important; }
     .btn-ghost { display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border); color: var(--color-text-primary); font-family: var(--font-heading); font-weight: 500; border-radius: var(--radius-xl); cursor: pointer; transition: all var(--transition-base); text-decoration: none; }
@@ -116,6 +116,7 @@
     .season-notice a { color: #fcd34d; text-decoration: underline; }
     .checkout-hero img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
     .section { padding-block: 5rem; }
+    @media (max-width: 767px) { .section { padding-block: 3.5rem; } }
     .section-label { display: inline-block; padding: 0.375rem 1rem; border-radius: 9999px; font-size: 0.875rem; color: var(--color-green-primary); background: rgba(34, 197, 94, 0.08); margin-bottom: 1rem; }
     .section-title { font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; margin-bottom: 1rem; }
     .section-subtitle { color: var(--color-text-secondary); max-width: 36rem; margin-inline: auto; line-height: 1.6; }
@@ -137,60 +138,11 @@
     .hero__cta-group .btn-primary { padding: 1rem 2rem; font-size: 1.125rem; width: 100%; max-width: 22rem; }
     .hero__cta-note { font-size: 0.875rem; color: var(--color-text-secondary); }
     .badge--live-now { border-color: rgba(34, 197, 94, 0.5); color: var(--color-text-primary); box-shadow: 0 0 24px rgba(34, 197, 94, 0.25); }
-    /* ===== One-story homepage (Apple-inspired: one message per section, lots of air) ===== */
-    .story__wrap { max-width: 40rem; margin-inline: auto; padding-inline: 1.5rem; }
-    .story .hero { text-align: left; padding-top: 2.5rem; padding-bottom: 3.5rem; }
-    .h-status { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: 0.875rem; color: #cbd5e1; text-decoration: none; }
-    .h-status__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-text-muted); flex-shrink: 0; }
-    .h-status.badge--live-now .h-status__dot { background: var(--color-green-primary); box-shadow: 0 0 10px rgba(34,197,94,0.7); }
-    .h-status.badge--live-now { color: var(--color-green-primary); }
-    .story .hero__title { font-size: clamp(2.5rem, 7vw, 3.5rem); line-height: 1.04; letter-spacing: -0.035em; margin: 0.5rem 0 1rem; }
-    .story .hero__subtitle { font-size: 1.125rem; line-height: 1.5; margin: 0 0 1.75rem; max-width: 34rem; }
-    .story .hero__cta-group { align-items: stretch; max-width: 26rem; }
-    .story .hero__cta-group .btn-primary { max-width: none; }
-    .story .hero__cta-note { text-align: center; font-size: 0.8125rem; }
-    .h-sms { margin-top: 2.5rem; max-width: 26rem; padding: 0.75rem 0.875rem; border-radius: 18px; background: rgba(245,245,247,0.94); color: #111; display: flex; gap: 0.75rem; box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
-    .h-sms__icon { width: 38px; height: 38px; border-radius: 10px; background: #34c759; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .h-sms__text { min-width: 0; }
-    .h-sms__head { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.8125rem; }
-    .h-sms__head span { color: #555; }
-    .h-sms__text p { margin-top: 2px; font-size: 0.875rem; line-height: 1.35; }
-    .h-section { padding-block: 3.5rem; border-top: 1px solid var(--color-border); }
-    .h-title { font-family: var(--font-heading); font-size: clamp(2rem, 5vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 1.25rem; }
-    .h-lead { font-size: 1.0625rem; line-height: 1.55; color: var(--color-text-secondary); }
-    .h-small { margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.5; color: var(--color-text-muted); }
-    .h-small strong { color: var(--color-text-primary); }
-    .h-steps { list-style: none; display: flex; flex-direction: column; gap: 1.75rem; margin-top: 0.5rem; }
-    .h-steps li { display: flex; gap: 1rem; }
-    .h-steps__n { font-family: var(--font-heading); font-size: 1.75rem; font-weight: 700; line-height: 1; color: var(--color-green-primary); width: 1.5rem; flex-shrink: 0; }
-    .h-steps h3 { font-family: var(--font-heading); font-size: 1.1875rem; font-weight: 600; }
-    .h-steps p { margin-top: 0.25rem; font-size: 1rem; line-height: 1.5; color: var(--color-text-secondary); }
-    .h-proof { position: relative; margin-top: 1.75rem; }
-    .h-proof img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 22px; display: block; }
-    .h-proof figcaption { position: absolute; left: 0.75rem; bottom: 0.75rem; padding: 0.375rem 0.75rem; border-radius: 999px; background: rgba(10,15,26,0.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 0.8125rem; }
-    .h-price { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
-    .h-price__amount { font-family: var(--font-heading); font-size: 4rem; font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
-    .h-price__what { font-size: 1.125rem; color: #cbd5e1; }
-    .h-price__terms { font-size: 0.9375rem; line-height: 1.7; color: var(--color-text-secondary); }
-    .h-price .btn-primary { width: 100%; max-width: 26rem; margin-top: 0.75rem; }
-    .h-faq details { border-bottom: 1px solid var(--color-border); }
-    .h-faq summary { list-style: none; cursor: pointer; padding: 1rem 2rem 1rem 0; position: relative; font-size: 1.0625rem; line-height: 1.4; }
-    .h-faq summary::-webkit-details-marker { display: none; }
-    .h-faq summary::after { content: '+'; position: absolute; right: 0.25rem; top: 0.9rem; font-size: 1.25rem; color: var(--color-text-muted); transition: transform var(--transition-base); }
-    .h-faq details[open] summary::after { transform: rotate(45deg); }
-    .h-faq p { padding-bottom: 1rem; font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-secondary); }
-    .h-faq p strong { color: var(--color-text-primary); }
-    .h-list { list-style: none; border-radius: 18px; background: rgba(255,255,255,0.05); overflow: hidden; }
-    .h-list li + li { border-top: 1px solid rgba(255,255,255,0.06); }
-    .h-list a { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 1rem; color: var(--color-text-primary); text-decoration: none; font-size: 1rem; }
-    .h-list a::after { content: '›'; font-size: 1.25rem; color: var(--color-text-muted); }
-    .h-list a:hover { background: rgba(255,255,255,0.04); }
-    .h-about p { font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-muted); }
     .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom)); background: rgba(10, 15, 26, 0.92); backdrop-filter: blur(12px); border-top: 1px solid var(--color-border); transform: translateY(110%); transition: transform var(--transition-smooth); }
     .sticky-cta.is-visible { transform: translateY(0); }
     .sticky-cta__text { flex: 1; min-width: 0; font-size: 0.8125rem; line-height: 1.3; color: var(--color-text-secondary); }
     .sticky-cta__text strong { display: block; color: var(--color-text-primary); font-size: 0.9375rem; }
-    .sticky-cta .btn-primary { min-height: 44px; padding: 0.625rem 1.25rem; font-size: 0.9375rem; white-space: nowrap; }
+    .sticky-cta .btn-primary { padding: 0.75rem 1.25rem; font-size: 0.9375rem; white-space: nowrap; }
     @media (min-width: 768px) { .sticky-cta { display: none; } }
     @media (max-width: 767px) { .footer { padding-bottom: 5.5rem; } }
     .notification-demo { max-width: 24rem; margin-inline: auto; margin-top: 3rem; }
@@ -318,91 +270,158 @@
             </div>
           </div>
         </nav>
-        <main id="main-content" class="story">
-          <!-- HERO: one message, one action -->
-          <section class="hero story__wrap" aria-labelledby="hero-heading">
-            <a href="northern-lights-tonight-tromso.html" id="live-status" class="h-status" aria-live="polite">
-              <span class="h-status__dot" aria-hidden="true"></span>
-              <span id="live-status-text">Live monitoring from Tromsø, Norway</span>
-              <span aria-hidden="true">›</span>
-            </a>
-            <h1 id="hero-heading" class="hero__title">See the northern lights in Tromsø. Skip the $150 tour.</h1>
-            <p class="hero__subtitle">A text message the moment university cameras over Tromsø see the aurora. Not a forecast.</p>
-            <div class="hero__cta-group">
-              <button class="btn-primary" data-action="register">Get alerts · $7.99</button>
-              <span class="hero__cta-note">One payment · 5 days of alerts · no app needed</span>
+        <main id="main-content">
+          <section class="hero container" aria-labelledby="hero-heading">
+            <div class="animate-slide-up">
+              <div id="live-status" class="badge mx-auto" style="margin-bottom:2rem" aria-live="polite">
+                <span class="badge__dot" aria-hidden="true"></span>
+                <span id="live-status-text">Live monitoring from Tromsø, Norway</span>
+              </div>
+              <h1 id="hero-heading" class="hero__title">
+                See the Northern Lights in Tromsø Tonight<br>
+                <span class="hero__accent">Without the $150 Safari Price Tag</span>
+              </h1>
+              <p class="hero__subtitle">
+                Real time SMS notifications when aurora is actually visible in Tromsø.
+                Not predictions, verified sightings from university cameras.
+              </p>
             </div>
-            <div class="h-sms" role="img" aria-label="Example SMS: Northern Lights visible now in Tromsø. Clear skies, strong activity. Go outside!">
-              <div class="h-sms__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-              <div class="h-sms__text">
-                <div class="h-sms__head"><strong>Aurora Real Time</strong><span>now</span></div>
-                <p>Northern Lights visible NOW in Tromsø. Clear skies, strong activity. Go outside!</p>
+            <div class="hero__cta-group animate-slide-up-delayed">
+              <button class="btn-primary" data-action="register">Get Real Time Access $7.99</button>
+              <span class="hero__cta-note">One time payment · 5 days of alerts · No app needed</span>
+            </div>
+            <div class="notification-demo animate-slide-up-delayed-2">
+              <p class="notification-demo__phone-label" aria-hidden="true">What you'll receive</p>
+              <div class="notification-preview animate-float" role="img" aria-label="Example SMS notification: Northern Lights visible now in Tromsø, clear skies, strong activity">
+                <div class="notification-preview__inner">
+                  <div class="notification-preview__icon" aria-hidden="true">
+                    <svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 00-5-5.917V4a1 1 0 10-2 0v1.083A6 6 0 006 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0a3 3 0 11-6 0m6 0H9"/></svg>
+                  </div>
+                  <div style="flex:1;min-width:0">
+                    <div class="notification-preview__header">
+                      <span class="notification-preview__app-name">Aurora Real Time</span>
+                      <span class="notification-preview__time">now</span>
+                    </div>
+                    <p class="notification-preview__body">Northern Lights visible <strong>NOW</strong> in Tromsø. Clear skies, strong activity. Go outside!</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="animate-slide-up-delayed-3" style="max-width:28rem;margin:2.5rem auto 0">
+              <div class="stats-grid" aria-live="polite">
+                <div id="stat-alerts-wrap"><div id="stat-alerts" class="stat__number">&mdash;</div><div id="stat-alerts-label" class="stat__label">Alerts since January 2026</div></div>
+                <div><div class="stat__number">4</div><div class="stat__label">Sky cameras (N·E·S·W)</div></div>
+                <div><div id="stat-interval" class="stat__number">15 min</div><div class="stat__label">Updated every 15 min</div></div>
+              </div>
+            </div>
+          </section>
+          <section id="how-it-works" class="section" aria-labelledby="how-heading">
+            <div class="container container--narrow">
+              <div class="text-center" style="margin-bottom:2.5rem">
+                <h2 id="how-heading" class="section-title">How It Works</h2>
+                <p class="section-subtitle">Three steps. No app, no forecast-watching.</p>
+              </div>
+              <div class="card card--green-border" style="padding:1.75rem;display:flex;flex-direction:column;gap:1.5rem">
+                <div style="display:flex;gap:1rem;align-items:flex-start"><div class="icon-box icon-box--green font-heading" style="font-size:1.25rem;font-weight:700;color:var(--color-green-primary)" aria-hidden="true">1</div><div><h3 class="font-heading" style="font-weight:600;font-size:1.125rem;margin-bottom:0.25rem">Get a 5-day pass</h3><p class="text-secondary" style="line-height:1.55">Pay once and enter your mobile number. Done.</p></div></div>
+                <div style="display:flex;gap:1rem;align-items:flex-start"><div class="icon-box icon-box--green font-heading" style="font-size:1.25rem;font-weight:700;color:var(--color-green-primary)" aria-hidden="true">2</div><div><h3 class="font-heading" style="font-weight:600;font-size:1.125rem;margin-bottom:0.25rem">We watch the sky</h3><p class="text-secondary" style="line-height:1.55">AI checks four university sky cameras every 15 minutes, every evening.</p></div></div>
+                <div style="display:flex;gap:1rem;align-items:flex-start"><div class="icon-box icon-box--green font-heading" style="font-size:1.25rem;font-weight:700;color:var(--color-green-primary)" aria-hidden="true">3</div><div><h3 class="font-heading" style="font-weight:600;font-size:1.125rem;margin-bottom:0.25rem">Your phone buzzes</h3><p class="text-secondary" style="line-height:1.55">Only when the aurora is really out. Cloudy night? No message, you sleep.</p></div></div>
+              </div>
+            </div>
+          </section>
+          <section class="section" aria-labelledby="see-it-work">
+            <div class="container container--mid">
+              <div class="text-center" style="margin-bottom: 3rem;">
+                <span class="section-label">Real Camera Data</span>
+                <h2 id="see-it-work" class="section-title">Forecasts Guess. Cameras See.</h2>
+                <p class="section-subtitle">A 60% forecast means nothing under clouds. These are real frames our AI checked.</p>
+              </div>
+              <div class="grid-2" style="gap: 1.5rem; max-width: 48rem; margin: 0 auto;">
+                <div class="camera-card">
+                  <div class="camera-card__image-wrap">
+                    <img src="Nordlysbilde2.jpg" alt="StormCast camera feed showing a cloudy night sky over Tromsø with no aurora visible" class="camera-card__image" loading="lazy" decoding="async" width="800" height="500" />
+                    <div class="camera-card__badge camera-card__badge--inactive">✗ No alert sent</div>
+                    <div class="camera-card__meta"><span>UiT Breivika · Cam-04</span><span>69.68°N, 18.97°E</span></div>
+                  </div>
+                  <div class="camera-card__body">
+                    <h3 class="camera-card__title">Cloudy Night</h3>
+                    <p class="camera-card__desc">AI detected cloud cover. No aurora visible. <strong style="color: var(--color-text-primary)">You sleep peacefully</strong>, no unnecessary wake up.</p>
+                  </div>
+                </div>
+                <div class="camera-card camera-card--active">
+                  <div class="camera-card__image-wrap">
+                    <img src="nordlysbilde1.jpeg" alt="StormCast camera feed showing green Northern Lights visible over Tromsø" class="camera-card__image" loading="lazy" decoding="async" width="800" height="500" />
+                    <div class="camera-card__badge camera-card__badge--active">✓ Alert triggered</div>
+                    <div class="camera-card__meta"><span>UiT Breivika · Cam-04</span><span>69.68°N, 18.97°E</span></div>
+                  </div>
+                  <div class="camera-card__body">
+                    <h3 class="camera-card__title">Aurora Detected</h3>
+                    <p class="camera-card__desc">AI confirmed visible aurora. <strong style="color: var(--color-green-primary)">SMS sent immediately</strong>. You're outside in 3 minutes.</p>
+                  </div>
+                </div>
+              </div>
+              <p class="text-center" style="margin-top: 1.5rem; font-size: 0.8125rem; color: var(--color-text-muted);">Actual images from UiT StormCast (CC BY 4.0). This is exactly what our AI sees, not retouched photographs.</p>
+            </div>
+          </section>
+          <!-- PRICING -->
+          <section id="pricing" class="section" aria-labelledby="pricing-heading">
+            <div class="container container--narrow text-center">
+              <h2 id="pricing-heading" class="section-title">Chase Aurora, Not Prices</h2>
+              <p class="section-subtitle mx-auto" style="margin-bottom:3rem">A fraction of safari costs. All the magic.</p>
+              <div class="card card--green-border card--elevated" style="padding:2.5rem">
+                <div style="margin-bottom:1.5rem"><span class="font-heading text-green" style="font-size:clamp(2.5rem,8vw,3.5rem);font-weight:700">$7.99</span><span class="text-secondary" style="font-size:1.125rem;margin-left:0.5rem">for 5 days</span></div>
+                <div style="display:flex;flex-direction:column;gap:0.875rem;max-width:18rem;margin:0 auto 2rem;text-align:left">
+                  <div style="display:flex;align-items:center;gap:0.75rem"><svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" style="flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>Instant SMS notifications</span></div>
+                  <div style="display:flex;align-items:center;gap:0.75rem"><svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" style="flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>15 minute monitoring cycles</span></div>
+                  <div style="display:flex;align-items:center;gap:0.75rem"><svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" style="flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>Only alerts for visible aurora</span></div>
+                  <div style="display:flex;align-items:center;gap:0.75rem"><svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" style="flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>No subscription, one time purchase</span></div>
+                </div>
+                <button class="btn-primary" data-action="register" style="width:100%;padding:1rem;font-size:1.125rem">Notify Me When Aurora Appears</button>
+                <p class="text-secondary" style="font-size:0.875rem;margin-top:1rem">Compare to $150+ for guided aurora tours</p>
+                <p class="text-secondary" style="font-size:0.8rem;margin-top:0.375rem">Aurora season in Tromsø: September – March</p>
               </div>
             </div>
           </section>
 
-          <!-- HOW IT WORKS -->
-          <section id="how-it-works" class="h-section story__wrap" aria-labelledby="how-heading">
-            <h2 id="how-heading" class="h-title">How it works.</h2>
-            <ol class="h-steps">
-              <li><span class="h-steps__n" aria-hidden="true">1</span><div><h3>Get a 5-day pass.</h3><p>Pay once and enter your mobile number. Done.</p></div></li>
-              <li><span class="h-steps__n" aria-hidden="true">2</span><div><h3>We watch the sky.</h3><p>AI checks four sky cameras every 15 minutes, every evening.</p></div></li>
-              <li><span class="h-steps__n" aria-hidden="true">3</span><div><h3>Your phone buzzes.</h3><p>Only when the aurora is really out. Cloudy night? No message, you sleep.</p></div></li>
-            </ol>
-          </section>
-
-          <!-- FORECAST VS CAMERA -->
-          <section class="h-section story__wrap" aria-labelledby="see-it-work">
-            <h2 id="see-it-work" class="h-title">Forecasts guess. Cameras see.</h2>
-            <p class="h-lead">A 60% forecast means nothing under clouds. We only text you when the sky over Tromsø actually shows the aurora.</p>
-            <figure class="h-proof">
-              <img src="nordlysbilde1.jpeg" alt="UiT sky camera frame where the AI confirmed visible northern lights over Tromsø" loading="lazy" decoding="async" width="800" height="500">
-              <figcaption>Aurora confirmed · SMS sent</figcaption>
-            </figure>
-            <p class="h-small"><span id="stat-alerts-wrap"><strong id="stat-alerts">&mdash;</strong> <span id="stat-alerts-label">aurora alerts since January 2026</span> · </span>Real camera frame from UiT StormCast (CC BY 4.0), not a retouched photo.</p>
-          </section>
-
-          <!-- PRICING -->
-          <section id="pricing" class="h-section h-price story__wrap" aria-labelledby="pricing-heading">
-            <h2 id="pricing-heading" class="h-price__amount">$7.99</h2>
-            <p class="h-price__what">5 days of alerts. That’s it.</p>
-            <p class="h-price__terms">No subscription · No app · Max one text per hour<br>A guided aurora tour costs $150 or more.</p>
-            <button class="btn-primary" data-action="register">Get alerts</button>
-            <p class="h-small">Aurora season in Tromsø: September to March</p>
-          </section>
-
-          <!-- FAQ -->
-          <section class="h-section story__wrap" aria-labelledby="faq-heading">
-            <h2 id="faq-heading" class="h-title">Questions.</h2>
-            <div class="h-faq">
-              <details><summary>What if it’s cloudy my entire stay?</summary><p>Weather is unpredictable in the Arctic. We monitor continuously, but cloud cover may prevent visibility. Our service is about maximizing your chances: you’ll know the instant conditions are favorable, rather than guessing or wasting hours outside in the cold.</p></details>
-              <details><summary>How is this different from aurora forecast apps?</summary><p>Apps like "My Aurora Forecast" use solar wind predictions. We use actual camera verification from professional weather cameras at UiT. Think of it as the difference between a weather forecast and looking out the window.</p></details>
-              <details><summary>Will I get spam messages?</summary><p>No. Maximum one alert per hour, only during prime viewing hours (6 PM – 12 AM). Your phone number is automatically anonymized (permanently overwritten) within 48 hours after your pass expires. We never use it for marketing.</p></details>
-              <details><summary>What if I’m not in Tromsø city center?</summary><p>Our cameras are in Breivika, approximately 5 km from Tromsø center. Aurora visibility is regional: if it’s visible on our cameras, you’ll likely see it within a 50 km radius, assuming clear skies at your location.</p></details>
-              <details><summary>What happens after my 5 days expire?</summary><p>Your alerts stop automatically. No recurring charges, no subscription to cancel. Your phone number is anonymized in our system within 48 hours — permanently overwritten. If you want more time, simply purchase a new pass.</p></details>
-              <details><summary>Do I need to install an app?</summary><p>No. Alerts arrive as a normal text message (SMS), so they work on any phone, even without mobile data. You just enter your mobile number at checkout.</p></details>
-              <details><summary>Which phone numbers can receive alerts?</summary><p>Most international mobile numbers work, including Norwegian, UK and European numbers. <strong>SMS alerts can’t be delivered to US phone numbers yet.</strong> Enter your number with country code at checkout, for example +44 7700 900123.</p></details>
+          <!-- FAQ — moved up for tourist decision flow -->
+          <section class="section" aria-labelledby="faq-heading" style="background: rgba(255, 255, 255, 0.008);">
+            <div class="container container--mid">
+              <div class="text-center" style="margin-bottom: 3rem;"><h2 id="faq-heading" class="section-title">Common Questions</h2><p class="section-subtitle">Everything you need to know before purchasing.</p></div>
+              <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 40rem; margin: 0 auto;">
+                <details class="faq-item"><summary><span>What if it's cloudy my entire stay?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Weather is unpredictable in the Arctic. We monitor continuously, but cloud cover may prevent visibility. Our service is about <strong style="color: var(--color-text-primary)">maximizing your chances</strong>, you'll know the instant conditions are favorable, rather than guessing or wasting hours outside in the cold.</p></div></details>
+                <details class="faq-item"><summary><span>How is this different from aurora forecast apps?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Apps like "My Aurora Forecast" use <strong style="color: var(--color-text-primary)">solar wind predictions</strong>. We use <strong style="color: var(--color-green-primary)">actual camera verification</strong> from professional weather cameras at UiT. Think of it as the difference between a weather forecast and looking out the window.</p></div></details>
+                <details class="faq-item"><summary><span>Will I get spam messages?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>No. Maximum one alert per hour, only during prime viewing hours (6 PM – 12 AM). Your phone number is automatically anonymized (permanently overwritten) <strong style="color: var(--color-text-primary)">within 48 hours after your pass expires</strong>. We never use it for marketing.</p></div></details>
+                <details class="faq-item"><summary><span>What if I'm not in Tromsø city center?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Our cameras are in Breivika, approximately 5 km from Tromsø center. Aurora visibility is regional, if it's visible on our cameras, you'll likely see it within a 50 km radius, assuming clear skies at your location.</p></div></details>
+                <details class="faq-item"><summary><span>What happens after my 5 days expire?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Your alerts stop automatically. No recurring charges, no subscription to cancel. Your phone number is anonymized in our system within 48 hours — permanently overwritten. If you want more time, simply purchase a new pass.</p></div></details>
+                <details class="faq-item"><summary><span>Do I need to install an app?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>No. Alerts arrive as a normal text message (SMS), so they work on any phone, <strong style="color: var(--color-text-primary)">even without mobile data</strong>. You just enter your mobile number at checkout.</p></div></details>
+                <details class="faq-item"><summary><span>Which phone numbers can receive alerts?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Most international mobile numbers work, including Norwegian, UK and European numbers. <strong style="color: var(--color-text-primary)">SMS alerts can't be delivered to US phone numbers yet.</strong> Enter your number with country code at checkout, for example +44 7700 900123.</p></div></details>
+              </div>
             </div>
           </section>
 
-          <!-- GUIDES -->
-          <section id="guides" class="h-section story__wrap" aria-labelledby="guides-heading">
-            <h2 id="guides-heading" class="h-title">Plan your night.</h2>
-            <ul class="h-list" role="list">
-              <li><a href="northern-lights-tonight-tromso.html">Live aurora webcams</a></li>
-              <li><a href="tromso-aurora-forecast.html">3-night aurora forecast</a></li>
-              <li><a href="map.html">Viewing map</a></li>
-              <li><a href="best-places-northern-lights-tromso.html">Best places to watch</a></li>
-              <li><a href="when-to-see-northern-lights-tromso.html">When to see them</a></li>
-              <li><a href="kp-index-tromso-northern-lights.html">KP index explained</a></li>
-              <li><a href="how-to-photograph-northern-lights-phone.html">Photograph with your phone</a></li>
-              <li><a href="aurora-forecast-vs-reality-tromso.html">Forecast vs. reality</a></li>
-            </ul>
+          <section id="guides" class="section" aria-labelledby="guides-heading">
+            <div class="container container--mid">
+              <h2 id="guides-heading" class="guides-title">Plan your aurora night in Tromsø</h2>
+              <ul class="guides-grid" role="list">
+                <li><a class="card guide-card" href="northern-lights-tonight-tromso.html"><h3>Live aurora webcams</h3><p>Four sky cameras in Tromsø and the current AI-checked status.</p></a></li>
+                <li><a class="card guide-card" href="tromso-aurora-forecast.html"><h3>3-night aurora forecast</h3><p>Cloud cover and KP index for tonight and the next two nights.</p></a></li>
+                <li><a class="card guide-card" href="best-places-northern-lights-tromso.html"><h3>Best places to watch</h3><p>Where to go on foot, by bus or by car.</p></a></li>
+                <li><a class="card guide-card" href="when-to-see-northern-lights-tromso.html"><h3>When to see them</h3><p>Season, best months and best hours in Tromsø.</p></a></li>
+                <li><a class="card guide-card" href="kp-index-tromso-northern-lights.html"><h3>KP index explained</h3><p>Why KP 1–2 can be enough this far north.</p></a></li>
+                <li><a class="card guide-card" href="how-to-photograph-northern-lights-phone.html"><h3>Photograph with your phone</h3><p>Settings that work, and how to beat the cold.</p></a></li>
+                <li><a class="card guide-card" href="aurora-forecast-vs-reality-tromso.html"><h3>Forecast vs. reality</h3><p>Why the app says 60% and you see nothing.</p></a></li>
+                <li><a class="card guide-card" href="map.html"><h3>Viewing map</h3><p>15 spots with darkness ratings and transport.</p></a></li>
+              </ul>
+            </div>
           </section>
 
-          <!-- ABOUT THE DATA (replaces the technology and transparency sections) -->
-          <section class="h-section h-about story__wrap" aria-label="About the data">
-            <p>Camera images come from the StormCast project at UiT The Arctic University of Norway (CC BY 4.0), fetched through official interfaces at a gentle rate. The cameras face the sky, so no people can be identified. AI image analysis: GPT-4o. Not affiliated with Tromsø Geophysical Observatory (TGO).</p>
+          <section class="section" style="padding-block:3rem" aria-label="About the data">
+            <div class="container container--narrow">
+              <div class="card" style="padding:1.5rem;display:flex;flex-direction:column;align-items:center;gap:0.75rem;text-align:center">
+                  <div class="icon-box" style="width:4rem;height:4rem;background:rgba(255,255,255,0.06);border-radius:0.75rem"><svg width="28" height="28" viewBox="0 0 40 40" fill="#94a3b8" aria-hidden="true"><path d="M20 4C11.16 4 4 11.16 4 20C4 28.84 11.16 36 20 36C28.84 36 36 28.84 36 20C36 11.16 28.84 4 20 4ZM20 8C26.63 8 32 13.37 32 20C32 26.63 26.63 32 20 32C13.37 32 8 26.63 8 20C8 13.37 13.37 8 20 8Z"/></svg></div>
+                <h2 class="font-heading" style="font-weight:600;font-size:1.125rem">UiT The Arctic University of Norway</h2>
+                <p class="text-secondary" style="font-size:0.875rem;line-height:1.6">Camera images come from the StormCast project (CC BY 4.0), fetched through official interfaces at a gentle rate. The cameras face the sky, so no people can be identified. AI analysis: GPT-4o. Not affiliated with Tromsø Geophysical Observatory (TGO).</p>
+              </div>
+            </div>
           </section>
         </main>
         <div id="sticky-cta" class="sticky-cta" aria-hidden="true">
@@ -765,8 +784,9 @@
           document.getElementById("stat-alerts-wrap").style.display = "none";
         }
         if (d.alerts_year) {
-          document.getElementById("stat-alerts-label").textContent = "aurora alerts since January " + d.alerts_year;
+          document.getElementById("stat-alerts-label").textContent = "Alerts since January " + d.alerts_year;
         }
+        document.getElementById("stat-interval").textContent = d.scan_interval_minutes + " min";
         if (typeof updateLiveStatus === "function") updateLiveStatus(d);
       })
       .catch(() => {
