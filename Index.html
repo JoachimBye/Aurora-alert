@@ -791,6 +791,7 @@
     function goToStripe() {
       if (stripeBtn.disabled) return;
       if (!STRIPE_LINK) { alert("Please configure your Stripe link."); return; }
+      if (typeof window.gtag === 'function') window.gtag('event', 'begin_checkout', { value: 7.99, currency: 'USD', cta_location: 'home' });
       window.location.href = STRIPE_LINK;
     }
 
@@ -800,7 +801,11 @@
       if (!target) return;
       const action = target.getAttribute('data-action');
       switch (action) {
-        case 'register': e.preventDefault(); openRegistration(); break;
+        case 'register':
+          e.preventDefault();
+          if (typeof window.gtag === 'function') window.gtag('event', 'cta_click', { cta_location: 'home' });
+          openRegistration();
+          break;
         case 'close-registration': closeRegistration(); break;
       }
     });
