@@ -361,7 +361,7 @@
           <h2 class="legal-section__title">Opplysninger vi samler inn og formål</h2>
           <p>For å kunne levere tjenesten du har betalt for, behandler vi følgende opplysninger:</p>
           <ul>
-            <li><span class="legal-highlight">Telefonnummer:</span> Brukes utelukkende til å sende deg automatiserte SMS-varsler når vår AI detekterer nordlysaktivitet.</li>
+            <li><span class="legal-highlight">Telefonnummer:</span> Brukes utelukkende til å sende deg automatiserte SMS-varsler når vår AI detekterer nordlysaktivitet, eller WhatsApp-meldinger dersom du har valgt WhatsApp i kassen.</li>
             <li><span class="legal-highlight">Språk:</span> Vi utleder hvilket språk SMS-en skal sendes på fra telefonnummerets landkode, og lagrer denne språkkoden.</li>
             <li><span class="legal-highlight">Betalingsdata:</span> Vi mottar informasjon om transaksjonstidspunkt og abonnementsstatus fra Stripe for å styre din tilgang. <em>Merk: Vi lagrer aldri dine kortdetaljer på våre egne servere; dette håndteres av Stripe i tråd med PCI-DSS standarder.</em></li>
             <li><span class="legal-highlight">Driftslogger:</span> Vi lagrer et aggregert antall sendte varsler for drift og statistikk. Vi fører ingen egen logg over hvilke meldinger som er sendt til hvilke numre — selve SMS-leveringsloggene håndteres av Twilio etter deres lagringstid.</li>
@@ -437,6 +437,7 @@
             <li><span class="legal-highlight">Supabase (database og fillagring, EU/EØS):</span> Lagrer telefonnummer, abonnementsstatus, tidsstempler, språk og kamerabilder.</li>
             <li><span class="legal-highlight">Stripe (betaling, USA):</span> Behandler kortdetaljer, e-post, telefonnummer og IP-adresse. PCI-DSS, DPF/SCC.</li>
             <li><span class="legal-highlight">Twilio (SMS-utsendelse, USA):</span> Mottar telefonnummer og meldingsinnhold for å levere SMS. DPF/SCC.</li>
+            <li><span class="legal-highlight">WhatsApp / Meta Platforms Ireland (kun hvis du velger WhatsApp, Irland/USA):</span> Mottar telefonnummer og meldingsinnhold for å levere varselet i WhatsApp. DPF/SCC.</li>
             <li><span class="legal-highlight">Railway (drift av backend, USA):</span> Kjører applikasjonen; telefonnummeret behandles midlertidig under utsendelse. DPF/SCC.</li>
             <li><span class="legal-highlight">OpenAI (AI-bildeanalyse, USA):</span> Mottar utelukkende kamerabilder av himmelen — ingen personopplysninger.</li>
           </ul>
@@ -511,7 +512,7 @@
           <h2 class="legal-section__title">Data We Collect and Purpose</h2>
           <p>To deliver the service you have purchased, we process the following data:</p>
           <ul>
-            <li><span class="legal-highlight">Phone Number:</span> This is used exclusively to send you automated SMS alerts when our AI detects Northern Lights activity.</li>
+            <li><span class="legal-highlight">Phone Number:</span> This is used exclusively to send you automated SMS alerts when our AI detects Northern Lights activity, or WhatsApp messages if you chose WhatsApp at checkout.</li>
             <li><span class="legal-highlight">Language:</span> We derive the language for your SMS from the country code of your phone number and store this language code.</li>
             <li><span class="legal-highlight">Payment Metadata:</span> We collect transaction timestamps and subscription status via Stripe to manage your access pass. <em>Note: We do not store your credit card information; this is handled securely by our PCI-compliant partner, Stripe.</em></li>
             <li><span class="legal-highlight">Operational Logs:</span> We store an aggregate count of alerts sent for operations and statistics. We do not keep our own log of which messages were sent to which numbers — SMS delivery logs are handled by Twilio per their retention policy.</li>
@@ -587,6 +588,7 @@
             <li><span class="legal-highlight">Supabase (database and file storage, EU/EEA):</span> Stores your phone number, subscription status, timestamps, language and camera images.</li>
             <li><span class="legal-highlight">Stripe (payments, USA):</span> Processes card details, email, phone number and IP address. PCI-DSS, DPF/SCC.</li>
             <li><span class="legal-highlight">Twilio (SMS delivery, USA):</span> Receives your phone number and message content to deliver SMS. DPF/SCC.</li>
+            <li><span class="legal-highlight">WhatsApp / Meta Platforms Ireland (only if you choose WhatsApp, Ireland/USA):</span> Receives your phone number and message content to deliver the alert in WhatsApp. DPF/SCC.</li>
             <li><span class="legal-highlight">Railway (backend hosting, USA):</span> Runs the application; your phone number is processed transiently during delivery. DPF/SCC.</li>
             <li><span class="legal-highlight">OpenAI (AI image analysis, USA):</span> Receives only camera images of the sky — no personal data.</li>
           </ul>
