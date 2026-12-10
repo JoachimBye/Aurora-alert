@@ -136,6 +136,14 @@
     .hero__cta-group { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
     .hero__cta-group .btn-primary { padding: 1rem 2rem; font-size: 1.125rem; width: 100%; max-width: 22rem; }
     .hero__cta-note { font-size: 0.875rem; color: var(--color-text-secondary); }
+    .badge--live-now { border-color: rgba(34, 197, 94, 0.5); color: var(--color-text-primary); box-shadow: 0 0 24px rgba(34, 197, 94, 0.25); }
+    .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom)); background: rgba(10, 15, 26, 0.92); backdrop-filter: blur(12px); border-top: 1px solid var(--color-border); transform: translateY(110%); transition: transform var(--transition-smooth); }
+    .sticky-cta.is-visible { transform: translateY(0); }
+    .sticky-cta__text { flex: 1; min-width: 0; font-size: 0.8125rem; line-height: 1.3; color: var(--color-text-secondary); }
+    .sticky-cta__text strong { display: block; color: var(--color-text-primary); font-size: 0.9375rem; }
+    .sticky-cta .btn-primary { padding: 0.75rem 1.25rem; font-size: 0.9375rem; white-space: nowrap; }
+    @media (min-width: 768px) { .sticky-cta { display: none; } }
+    @media (max-width: 767px) { .footer { padding-bottom: 5.5rem; } }
     .notification-demo { max-width: 24rem; margin-inline: auto; margin-top: 3rem; }
     .notification-demo__phone-label { text-align: center; font-size: 0.75rem; color: var(--color-text-muted); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-heading); }
     .notification-preview__inner { display: flex; align-items: flex-start; gap: 0.875rem; padding: 1.125rem; }
@@ -197,7 +205,9 @@
       { "@type": "Question", "name": "How is this different from aurora forecast apps?", "acceptedAnswer": { "@type": "Answer", "text": "Apps like \"My Aurora Forecast\" use solar wind predictions. We use actual camera verification from professional weather cameras at UiT. Think of it as the difference between a weather forecast and looking out the window." } },
       { "@type": "Question", "name": "Will I get spam messages?", "acceptedAnswer": { "@type": "Answer", "text": "No. Maximum one alert per hour, only during prime viewing hours (6 PM – 12 AM). Your phone number is automatically anonymized (permanently overwritten) within 48 hours after your pass expires. We never use it for marketing." } },
       { "@type": "Question", "name": "What if I'm not in Tromsø city center?", "acceptedAnswer": { "@type": "Answer", "text": "Our cameras are in Breivika, approximately 5 km from Tromsø center. Aurora visibility is regional, if it's visible on our cameras, you'll likely see it within a 50 km radius, assuming clear skies at your location." } },
-      { "@type": "Question", "name": "What happens after my 5 days expire?", "acceptedAnswer": { "@type": "Answer", "text": "Your alerts stop automatically. No recurring charges, no subscription to cancel. Your phone number is anonymized in our system within 48 hours — permanently overwritten. If you want more time, simply purchase a new pass." } }
+      { "@type": "Question", "name": "What happens after my 5 days expire?", "acceptedAnswer": { "@type": "Answer", "text": "Your alerts stop automatically. No recurring charges, no subscription to cancel. Your phone number is anonymized in our system within 48 hours — permanently overwritten. If you want more time, simply purchase a new pass." } },
+      { "@type": "Question", "name": "Do I need to install an app?", "acceptedAnswer": { "@type": "Answer", "text": "No. Alerts arrive as a normal text message (SMS), so they work on any phone, even without mobile data. You just enter your mobile number at checkout." } },
+      { "@type": "Question", "name": "Which phone numbers can receive alerts?", "acceptedAnswer": { "@type": "Answer", "text": "Most international mobile numbers work, including Norwegian, UK and European numbers. SMS alerts can't be delivered to US phone numbers yet. Enter your number with country code at checkout, for example +44 7700 900123." } }
     ]
   }
   </script>
@@ -262,9 +272,9 @@
         <main id="main-content">
           <section class="hero container" aria-labelledby="hero-heading">
             <div class="animate-slide-up">
-              <div class="badge mx-auto" style="margin-bottom:2rem">
+              <div id="live-status" class="badge mx-auto" style="margin-bottom:2rem" aria-live="polite">
                 <span class="badge__dot" aria-hidden="true"></span>
-                Live monitoring from Tromsø, Norway
+                <span id="live-status-text">Live monitoring from Tromsø, Norway</span>
               </div>
               <h1 id="hero-heading" class="hero__title">
                 See the Northern Lights in Tromsø Tonight<br>
@@ -277,7 +287,7 @@
             </div>
             <div class="hero__cta-group animate-slide-up-delayed">
               <button class="btn-primary" data-action="register">Get Real Time Access $7.99</button>
-              <span class="hero__cta-note">One time payment · 5 days of alerts</span>
+              <span class="hero__cta-note">One time payment · 5 days of alerts · No app needed</span>
             </div>
             <div class="notification-demo animate-slide-up-delayed-2">
               <p class="notification-demo__phone-label" aria-hidden="true">What you'll receive</p>
@@ -382,6 +392,8 @@
                 <details class="faq-item"><summary><span>Will I get spam messages?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>No. Maximum one alert per hour, only during prime viewing hours (6 PM – 12 AM). Your phone number is automatically anonymized (permanently overwritten) <strong style="color: var(--color-text-primary)">within 48 hours after your pass expires</strong>. We never use it for marketing.</p></div></details>
                 <details class="faq-item"><summary><span>What if I'm not in Tromsø city center?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Our cameras are in Breivika, approximately 5 km from Tromsø center. Aurora visibility is regional, if it's visible on our cameras, you'll likely see it within a 50 km radius, assuming clear skies at your location.</p></div></details>
                 <details class="faq-item"><summary><span>What happens after my 5 days expire?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Your alerts stop automatically. No recurring charges, no subscription to cancel. Your phone number is anonymized in our system within 48 hours — permanently overwritten. If you want more time, simply purchase a new pass.</p></div></details>
+                <details class="faq-item"><summary><span>Do I need to install an app?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>No. Alerts arrive as a normal text message (SMS), so they work on any phone, <strong style="color: var(--color-text-primary)">even without mobile data</strong>. You just enter your mobile number at checkout.</p></div></details>
+                <details class="faq-item"><summary><span>Which phone numbers can receive alerts?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Most international mobile numbers work, including Norwegian, UK and European numbers. <strong style="color: var(--color-text-primary)">SMS alerts can't be delivered to US phone numbers yet.</strong> Enter your number with country code at checkout, for example +44 7700 900123.</p></div></details>
               </div>
             </div>
           </section>
@@ -486,6 +498,10 @@
             </div>
           </section>
         </main>
+        <div id="sticky-cta" class="sticky-cta" aria-hidden="true">
+          <div class="sticky-cta__text"><strong>$7.99 · 5 days of alerts</strong>SMS when aurora is visible</div>
+          <button class="btn-primary" data-action="register" tabindex="-1">Get Alerts</button>
+        </div>
         <footer class="footer">
           <div class="container">
             <div class="footer__top">
@@ -839,12 +855,71 @@
           document.getElementById("stat-alerts-label").textContent = "Alerts since January " + d.alerts_year;
         }
         document.getElementById("stat-interval").textContent = d.scan_interval_minutes + " min";
+        if (typeof updateLiveStatus === "function") updateLiveStatus(d);
       })
       .catch(() => {
         // No live data — hide the alert counter instead of showing a stale number.
         const wrap = document.getElementById("stat-alerts-wrap");
         if (wrap) wrap.style.display = "none";
       });
+  </script>
+  <script>
+    // Live status badge in the hero, from the same /stats payload.
+    // Only real data is shown; anything unknown keeps the default text.
+    function updateLiveStatus(d) {
+      const badge = document.getElementById("live-status");
+      const text = document.getElementById("live-status-text");
+      if (!badge || !text) return;
+      const status = d.latest_check && d.latest_check.status;
+      if (status === "visible_now") {
+        text.textContent = "Aurora visible over Tromsø right now";
+        badge.classList.add("badge--live-now");
+        return;
+      }
+      if (status === "off_season") return;
+      const last = d.last_aurora_detected_at ? new Date(d.last_aurora_detected_at) : null;
+      const ageDays = last ? (Date.now() - last.getTime()) / 86400000 : Infinity;
+      if (last && ageDays >= 0 && ageDays <= 7) {
+        const tz = "Europe/Oslo";
+        const dayKey = (dt) => dt.toLocaleDateString("en-CA", { timeZone: tz });
+        const time = last.toLocaleTimeString("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit" });
+        const now = new Date();
+        const yesterday = new Date(now.getTime() - 86400000);
+        let when;
+        if (dayKey(last) === dayKey(now)) when = "tonight";
+        else if (dayKey(last) === dayKey(yesterday)) when = "last night";
+        else when = "on " + last.toLocaleDateString("en-GB", { timeZone: tz, weekday: "long" });
+        text.textContent = "Aurora last detected " + when + " at " + time + " (Tromsø time)";
+        return;
+      }
+      if (status === "not_visible") {
+        text.textContent = "Cameras checking the Tromsø sky now";
+      } else if (status === "monitoring_paused") {
+        text.textContent = "Monitoring tonight from 6 PM (Tromsø time)";
+      }
+    }
+
+    // Sticky buy bar on mobile: shown once the hero button has scrolled away,
+    // hidden again while the pricing card's own button is on screen.
+    (function () {
+      const bar = document.getElementById("sticky-cta");
+      const heroBtn = document.querySelector(".hero__cta-group .btn-primary");
+      const pricingBtn = document.querySelector("#pricing .btn-primary");
+      if (!bar || !heroBtn || !("IntersectionObserver" in window)) return;
+      const barBtn = bar.querySelector("button");
+      const seen = new Map();
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+        const heroVisible = seen.get(heroBtn);
+        const pastHero = heroBtn.getBoundingClientRect().bottom < 0;
+        const show = !heroVisible && pastHero && !seen.get(pricingBtn);
+        bar.classList.toggle("is-visible", show);
+        bar.setAttribute("aria-hidden", show ? "false" : "true");
+        barBtn.tabIndex = show ? 0 : -1;
+      });
+      io.observe(heroBtn);
+      if (pricingBtn) io.observe(pricingBtn);
+    })();
   </script>
   <script src="/ads.js" defer></script>
 </body>
