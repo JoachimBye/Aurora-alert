@@ -156,7 +156,16 @@
     .lock-phone__date { font-size: 0.9375rem; font-weight: 500; color: rgba(255, 255, 255, 0.85); }
     .lock-phone__time { font-family: var(--font-heading); font-size: clamp(3.5rem, 17vw, 4.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
     .lock-phone__sms { position: absolute; z-index: 1; left: 0.625rem; right: 0.625rem; bottom: 22%; display: flex; gap: 0.625rem; padding: 0.75rem 0.875rem; border-radius: 1.25rem;
-      background: rgba(30, 34, 44, 0.62); border-color: rgba(255, 255, 255, 0.12); }
+      background: rgba(30, 34, 44, 0.62); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); }
+    /* Arrival animation: JS arms it, so without JS (or with reduced motion) the SMS is simply shown */
+    .lock-phone--armed .lock-phone__sms { opacity: 0; transform: translateY(-28px) scale(0.94); }
+    .lock-phone--arrived .lock-phone__sms { opacity: 1; transform: none; transition: opacity 0.35s ease-out, transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .lock-phone--arrived { animation: phone-buzz 0.45s ease-in-out 0.05s 2; }
+    @keyframes phone-buzz { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px) rotate(-0.6deg); } 75% { transform: translateX(3px) rotate(0.6deg); } }
+    .lock-phone--arrived::before { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 2px rgba(34, 197, 94, 0.0); animation: phone-glow 1.6s ease-out forwards; }
+    @keyframes phone-glow { 0% { box-shadow: inset 0 0 40px rgba(34, 197, 94, 0.45); } 100% { box-shadow: inset 0 0 0 rgba(34, 197, 94, 0); } }
+    .lock-caption { margin-top: 1rem; text-align: center; font-size: 0.875rem; color: var(--color-text-secondary); }
+    .lock-caption strong { color: var(--color-text-primary); font-family: var(--font-heading); }
     .lock-phone__icon { width: 2.125rem; height: 2.125rem; border-radius: 0.5625rem; background: #34c759; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
     .lock-phone__head { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.8125rem; }
     .lock-phone__head span { color: rgba(255, 255, 255, 0.6); }
@@ -312,7 +321,7 @@
                   <div id="lock-date" class="lock-phone__date">Tonight in Tromsø</div>
                   <div class="lock-phone__time">21:14</div>
                 </div>
-                <div class="lock-phone__sms notification-preview" aria-hidden="true">
+                <div class="lock-phone__sms" aria-hidden="true">
                   <div class="lock-phone__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
                   <div style="min-width:0">
                     <div class="lock-phone__head"><strong>Aurora Real Time</strong><span>now</span></div>
@@ -320,13 +329,7 @@
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="animate-slide-up-delayed-3" style="max-width:28rem;margin:2.5rem auto 0">
-              <div class="stats-grid" aria-live="polite">
-                <div id="stat-alerts-wrap"><div id="stat-alerts" class="stat__number">&mdash;</div><div id="stat-alerts-label" class="stat__label">Alerts since January 2026</div></div>
-                <div><div class="stat__number">4</div><div class="stat__label">Sky cameras (N·E·S·W)</div></div>
-                <div><div id="stat-interval" class="stat__number">15 min</div><div class="stat__label">Updated every 15 min</div></div>
-              </div>
+              <p id="stat-alerts-wrap" class="lock-caption" hidden><strong id="stat-alerts">&mdash;</strong> <span id="stat-alerts-label">alerts like this since January 2026</span></p>
             </div>
           </section>
           <section id="how-it-works" class="section" aria-labelledby="how-heading">
@@ -794,13 +797,13 @@
         const count = (d.alerts_since_jan !== undefined) ? d.alerts_since_jan : d.alerts_since_jan_2026;
         if (count >= 5) {
           document.getElementById("stat-alerts").textContent = count;
+          document.getElementById("stat-alerts-wrap").hidden = false;
         } else {
           document.getElementById("stat-alerts-wrap").style.display = "none";
         }
         if (d.alerts_year) {
-          document.getElementById("stat-alerts-label").textContent = "Alerts since January " + d.alerts_year;
+          document.getElementById("stat-alerts-label").textContent = "alerts like this since January " + d.alerts_year;
         }
-        document.getElementById("stat-interval").textContent = d.scan_interval_minutes + " min";
         if (typeof updateLiveStatus === "function") updateLiveStatus(d);
       })
       .catch(() => {
@@ -873,6 +876,25 @@
       var el = document.getElementById("lock-date");
       if (!el) return;
       try { el.textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Oslo" }); } catch (e) {}
+    })();
+    // The SMS lands once the phone is on screen: clock ticks 21:13 -> 21:14, the text slides in, the phone buzzes.
+    (function () {
+      var phone = document.querySelector(".lock-phone");
+      var time = phone && phone.querySelector(".lock-phone__time");
+      if (!phone || !time || !("IntersectionObserver" in window)) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      phone.classList.add("lock-phone--armed");
+      time.textContent = "21:13";
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        setTimeout(function () {
+          time.textContent = "21:14";
+          phone.classList.add("lock-phone--arrived");
+          phone.classList.remove("lock-phone--armed");
+        }, 900);
+      }, { threshold: 0.6 });
+      io.observe(phone);
     })();
   </script>
   <script src="/ads.js" defer></script>
