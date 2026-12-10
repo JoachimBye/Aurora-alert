@@ -1,3 +1,7 @@
 # Addresses seen in Google that never existed
 /northern-lights.html          /northern-lights-tonight-tromso.html   301
 /northern-lights/*             /:splat                                301
+
+# Short link used in the aurora alert SMS. 302 so the target can change later;
+# the UTM tags let us count SMS clicks separately from search traffic.
+/live   /northern-lights-tonight-tromso.html?utm_source=sms&utm_medium=alert   302
