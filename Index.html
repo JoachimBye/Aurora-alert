@@ -157,9 +157,6 @@
     .lock-phone__time { font-family: var(--font-heading); font-size: clamp(3.5rem, 17vw, 4.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
     .lock-phone__sms { position: absolute; z-index: 1; left: 0.625rem; right: 0.625rem; bottom: 22%; display: flex; gap: 0.625rem; padding: 0.75rem 0.875rem; border-radius: 1.25rem;
       background: rgba(30, 34, 44, 0.62); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); }
-    /* Arrival animation: JS arms it, so without JS (or with reduced motion) the SMS is simply shown */
-    .lock-phone--armed .lock-phone__sms { opacity: 0; transform: translateY(-28px) scale(0.94); }
-    .lock-phone--arrived .lock-phone__sms { opacity: 1; transform: none; transition: opacity 0.35s ease-out, transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
     .lock-caption { margin-top: 1rem; text-align: center; font-size: 0.875rem; color: var(--color-text-secondary); }
     .lock-caption strong { color: var(--color-text-primary); font-family: var(--font-heading); }
     .lock-phone__icon { width: 2.125rem; height: 2.125rem; border-radius: 0.5625rem; background: #34c759; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
@@ -737,22 +734,6 @@
       var el = document.getElementById("lock-date");
       if (!el) return;
       try { el.textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Oslo" }); } catch (e) {}
-    })();
-    // The SMS pops in once the phone is on screen.
-    (function () {
-      var phone = document.querySelector(".lock-phone");
-      if (!phone || !("IntersectionObserver" in window)) return;
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      phone.classList.add("lock-phone--armed");
-      var io = new IntersectionObserver(function (entries) {
-        if (!entries[0].isIntersecting) return;
-        io.disconnect();
-        setTimeout(function () {
-          phone.classList.add("lock-phone--arrived");
-          phone.classList.remove("lock-phone--armed");
-        }, 900);
-      }, { threshold: 0.6 });
-      io.observe(phone);
     })();
   </script>
   <script src="/ads.js" defer></script>
