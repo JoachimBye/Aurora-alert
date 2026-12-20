@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Northern Lights Alerts in Tromsø by SMS | Aurora Real Time</title>
+  <title>Northern Lights in Tromsø: Aurora Tours and Live Status</title>
   <link rel="canonical" href="https://aurorarealtime.com/">
-  <meta name="description" content="Get an SMS when the northern lights are actually visible in Tromsø. AI checks four university sky cameras every 15 minutes. $7.99 for 5 days.">
+  <meta name="description" content="Live aurora status from Tromsø’s sky cameras, plus honest help picking a northern lights tour: minibus chase, budget bus or reindeer camp, with rough prices.">
   <meta name="theme-color" content="#0a0f1a">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,9 +13,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" media="(min-width: 768px)" href="img/tours/aurora-fjord-tromso-960.webp" imagesrcset="img/tours/aurora-fjord-tromso-960.webp 960w, img/tours/aurora-fjord-tromso-1440.webp 1440w" imagesizes="(min-width: 768px) 48rem, 100vw">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Northern Lights Alerts in Tromsø by SMS">
-  <meta property="og:description" content="Get an SMS when the northern lights are actually visible in Tromsø. AI checks four university sky cameras every 15 minutes. $7.99 for 5 days.">
+  <meta property="og:title" content="Northern Lights in Tromsø: Aurora Tours and Live Status">
+  <meta property="og:description" content="Live aurora status from Tromsø’s sky cameras, plus honest help picking a northern lights tour.">
   <meta property="og:url" content="https://aurorarealtime.com/">
   <meta property="og:image" content="https://aurorarealtime.com/nordlysbilde1.jpeg">
   <meta property="og:image:alt" content="Northern Lights visible over Tromsø, Norway">
@@ -24,73 +25,34 @@
   <style>
     html, body { height: 100%; }
     .font-heading { font-family: var(--font-heading); }
-    .font-body { font-family: var(--font-body); }
-    .font-mono { font-family: var(--font-mono); }
     .container { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.5rem; }
     .container--narrow { max-width: 40rem; }
     .container--mid { max-width: 56rem; }
     .aurora-glow { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: linear-gradient(180deg, transparent 0%, rgba(34, 197, 94, 0.03) 20%, rgba(34, 197, 94, 0.07) 40%, rgba(45, 212, 191, 0.04) 60%, rgba(139, 92, 246, 0.02) 80%, transparent 100%); animation: pulse-glow 8s ease-in-out infinite; }
     .aurora-ribbon { position: absolute; top: 0; left: 0; right: 0; height: 360px; background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.12), rgba(45, 212, 191, 0.18), rgba(34, 197, 94, 0.12), rgba(139, 92, 246, 0.08), transparent); background-size: 200% 100%; animation: aurora-flow 15s ease-in-out infinite; filter: blur(50px); pointer-events: none; z-index: 0; }
-    @keyframes scanline-move { from { top: -1%; } to { top: 101%; } }
-    #checkout-scanline { animation: scanline-move 4s linear infinite; }
-    @keyframes float-gentle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
     @keyframes slide-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes pop-in { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
     .animate-slide-up { animation: slide-up 0.7s ease-out forwards; }
     .animate-slide-up-delayed { opacity: 0; animation: slide-up 0.7s ease-out 0.3s forwards; }
     .animate-slide-up-delayed-2 { opacity: 0; animation: slide-up 0.7s ease-out 0.55s forwards; }
-    .animate-slide-up-delayed-3 { opacity: 0; animation: slide-up 0.7s ease-out 0.8s forwards; }
-    .animate-float { animation: float-gentle 6s ease-in-out infinite; }
-    .animate-pulse-soft { animation: pulse-glow 2s ease-in-out infinite; }
     .card { background: var(--color-bg-card); backdrop-filter: blur(12px); border: 1px solid var(--color-border); border-radius: var(--radius-2xl); transition: border-color var(--transition-smooth); }
     .card:hover { border-color: var(--color-border-hover); }
-    .card--elevated { box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.04); }
     .card--green-border { border-color: rgba(34, 197, 94, 0.2); }
-    .card--red-border { border-color: rgba(239, 68, 68, 0.15); }
     .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: linear-gradient(135deg, var(--color-green-primary) 0%, var(--color-green-dark) 100%); color: #fff; font-family: var(--font-heading); font-weight: 600; border: none; border-radius: var(--radius-xl); cursor: pointer; transition: all var(--transition-smooth); text-decoration: none; line-height: 1.2; }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--color-green-glow); }
     .btn-primary:active { transform: translateY(0); }
     .btn-primary[disabled] { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.8); transform: none !important; box-shadow: none !important; }
-    .btn-ghost { display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border); color: var(--color-text-primary); font-family: var(--font-heading); font-weight: 500; border-radius: var(--radius-xl); cursor: pointer; transition: all var(--transition-base); text-decoration: none; }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--color-border-hover); }
-    .notification-preview { background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: var(--radius-2xl); box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1); opacity: 0; animation: pop-in 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.6s forwards; }
-    .badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 9999px; font-size: 0.875rem; background: var(--color-bg-card); border: 1px solid var(--color-border); color: var(--color-text-secondary); }
-    .badge__dot { width: 0.5rem; height: 0.5rem; background: var(--color-green-primary); border-radius: 50%; animation: pulse-glow 2s ease-in-out infinite; }
+    .badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 9999px; font-size: 0.875rem; background: var(--color-bg-card); border: 1px solid var(--color-border); color: var(--color-text-secondary); text-decoration: none; transition: border-color var(--transition-base); }
+    a.badge:hover { border-color: var(--color-border-hover); color: var(--color-text-primary); }
+    .badge__dot { width: 0.5rem; height: 0.5rem; background: var(--color-green-primary); border-radius: 50%; animation: pulse-glow 2s ease-in-out infinite; flex-shrink: 0; }
+    .badge--live-now { border-color: rgba(34, 197, 94, 0.5); color: var(--color-text-primary); box-shadow: 0 0 24px rgba(34, 197, 94, 0.25); }
     .icon-box { width: 3.5rem; height: 3.5rem; border-radius: var(--radius-xl); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .icon-box--green { background: rgba(34, 197, 94, 0.12); }
-    .icon-box--purple { background: rgba(139, 92, 246, 0.12); }
-    .icon-box--blue { background: rgba(59, 130, 246, 0.12); }
-    .icon-box--red { background: rgba(239, 68, 68, 0.12); }
-    .comparison-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.375rem 0; }
-    .comparison-icon { flex-shrink: 0; margin-top: 0.125rem; font-size: 1rem; line-height: 1.5; }
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: center; }
-    .stat__number { font-family: var(--font-heading); font-weight: 700; font-size: 1.75rem; color: var(--color-text-primary); line-height: 1.2; }
-    .stat__label { font-size: 0.75rem; color: var(--color-text-secondary); margin-top: 0.25rem; }
-    .input-field { width: 100%; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 0.875rem 1rem; color: var(--color-text-primary); font-family: var(--font-body); font-size: 1rem; transition: border-color var(--transition-base), box-shadow var(--transition-base); }
-    .input-field::placeholder { color: var(--color-text-muted); }
-    .input-field:focus { border-color: rgba(34, 197, 94, 0.5); box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1); outline: none; }
     .checkbox-wrapper { display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer; }
     .checkbox-wrapper input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 1.25rem; height: 1.25rem; border: 2px solid rgba(255, 255, 255, 0.25); border-radius: 0.375rem; background: transparent; cursor: pointer; flex-shrink: 0; margin-top: 0.125rem; transition: all var(--transition-base); position: relative; }
     .checkbox-wrapper input[type="checkbox"]:checked { background: var(--color-green-primary); border-color: var(--color-green-primary); }
     .checkbox-wrapper input[type="checkbox"]:checked::after { content: ''; position: absolute; top: 1px; left: 5px; width: 5px; height: 9px; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg); }
     .checkbox-wrapper input[type="checkbox"]:focus-visible { outline: 2px solid var(--color-green-primary); outline-offset: 2px; }
-    .modal-overlay { display: none; position: fixed; inset: 0; z-index: 2000; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px); padding: 1rem; }
-    .modal-overlay.active { display: flex; }
-    .modal-content { background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(10, 15, 26, 0.99)); border: 1px solid var(--color-border-hover); border-radius: var(--radius-3xl); max-width: 28rem; width: 100%; padding: 2rem; animation: pop-in 0.25s ease-out; max-height: 90vh; overflow-y: auto; }
-    .camera-card { background: var(--color-bg-card); backdrop-filter: blur(12px); border: 1px solid var(--color-border); border-radius: var(--radius-2xl); overflow: hidden; transition: border-color var(--transition-smooth); }
-    .camera-card:hover { border-color: var(--color-border-hover); }
-    .camera-card--active { border-color: rgba(34, 197, 94, 0.25); }
-    .camera-card__image-wrap { position: relative; background: #000; overflow: hidden; }
-    .camera-card__image { width: 100%; height: auto; display: block; aspect-ratio: 16 / 10; object-fit: cover; }
-    .camera-card__badge { position: absolute; top: 0.75rem; right: 0.75rem; padding: 0.375rem 0.75rem; border-radius: var(--radius-lg); font-size: 0.75rem; font-weight: 600; backdrop-filter: blur(8px); }
-    .camera-card__badge--inactive { background: rgba(0, 0, 0, 0.65); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--color-text-muted); }
-    .camera-card__badge--active { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.3); color: var(--color-green-primary); }
-    .camera-card__meta { position: absolute; bottom: 0; left: 0; right: 0; padding: 0.625rem 0.875rem; background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, transparent 100%); font-size: 0.6875rem; font-family: var(--font-mono); color: rgba(255, 255, 255, 0.5); display: flex; justify-content: space-between; }
-    .camera-card__body { padding: 1.25rem; }
-    .camera-card__title { font-family: var(--font-heading); font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
-    .camera-card__desc { color: var(--color-text-secondary); font-size: 0.875rem; line-height: 1.6; margin: 0; }
-    @media (max-width: 480px) { .camera-card__body { padding: 1rem; } .camera-card__title { font-size: 0.9375rem; } .camera-card__desc { font-size: 0.8125rem; } .camera-card__meta { font-size: 0.625rem; } }
     .faq-item { background: var(--color-bg-card); backdrop-filter: blur(12px); border: 1px solid var(--color-border); border-radius: var(--radius-2xl); padding: 1.5rem; transition: border-color var(--transition-smooth); }
     .faq-item:hover { border-color: var(--color-border-hover); }
     .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; list-style: none; font-family: var(--font-heading); font-weight: 600; font-size: 1.0625rem; line-height: 1.4; }
@@ -98,86 +60,120 @@
     .faq-item summary .faq-chevron { flex-shrink: 0; width: 20px; height: 20px; color: var(--color-text-secondary); transition: transform var(--transition-smooth); }
     .faq-item[open] summary .faq-chevron { transform: rotate(180deg); }
     .faq-item .faq-answer { color: var(--color-text-secondary); font-size: 0.9375rem; line-height: 1.75; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--color-border); }
+    .faq-item .faq-answer a { color: var(--color-green-primary); }
     @media (max-width: 480px) { .faq-item { padding: 1.25rem; } .faq-item summary { font-size: 0.9375rem; } .faq-item .faq-answer { font-size: 0.875rem; } }
-    .map-promo { position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(45, 212, 191, 0.06) 0%, rgba(34, 197, 94, 0.04) 100%); border: 1px solid rgba(45, 212, 191, 0.15); border-radius: var(--radius-2xl); padding: 2rem 2.25rem; display: flex; align-items: center; gap: 2rem; transition: border-color var(--transition-smooth); }
-    .map-promo:hover { border-color: rgba(45, 212, 191, 0.3); }
-    .map-promo::before { content: ''; position: absolute; top: -40%; right: -10%; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(45, 212, 191, 0.08) 0%, transparent 70%); pointer-events: none; }
-    .map-promo__icon { flex-shrink: 0; width: 3.5rem; height: 3.5rem; border-radius: var(--radius-xl); background: rgba(45, 212, 191, 0.12); display: flex; align-items: center; justify-content: center; }
-    .map-promo__content { flex: 1; min-width: 0; position: relative; z-index: 1; }
-    .map-promo__title { font-family: var(--font-heading); font-weight: 600; font-size: 1.125rem; margin-bottom: 0.375rem; }
-    .map-promo__desc { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.55; }
-    .map-promo__link { flex-shrink: 0; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; border-radius: var(--radius-xl); border: 1px solid rgba(45, 212, 191, 0.25); background: rgba(45, 212, 191, 0.08); color: var(--color-teal); font-family: var(--font-heading); font-weight: 600; font-size: 0.875rem; text-decoration: none; transition: all var(--transition-smooth); white-space: nowrap; position: relative; z-index: 1; }
-    .map-promo__link:hover { background: rgba(45, 212, 191, 0.15); border-color: rgba(45, 212, 191, 0.4); transform: translateX(2px); }
-    .map-promo__link svg { transition: transform var(--transition-smooth); }
-    .map-promo:hover .map-promo__link svg { transform: translateX(3px); }
-    @media (max-width: 640px) { .map-promo { flex-direction: column; align-items: flex-start; padding: 1.5rem; gap: 1.25rem; } .map-promo__link { width: 100%; justify-content: center; } }
-    .checkout-hero { width: 100%; border-radius: var(--radius-2xl); overflow: hidden; margin-bottom: 1.5rem; border: 1px solid var(--color-border); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 60px rgba(34, 197, 94, 0.06); }
     .season-notice { background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.45); color: #fcd34d; border-radius: var(--radius-xl); padding: 0.875rem 1rem; font-size: 0.85rem; line-height: 1.55; margin-bottom: 1.25rem; }
-    .season-notice a { color: #fcd34d; text-decoration: underline; }
-    .checkout-hero img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
     .section { padding-block: 5rem; }
     @media (max-width: 767px) { .section { padding-block: 3.5rem; } }
-    .section-label { display: inline-block; padding: 0.375rem 1rem; border-radius: 9999px; font-size: 0.875rem; color: var(--color-green-primary); background: rgba(34, 197, 94, 0.08); margin-bottom: 1rem; }
     .section-title { font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.15; margin-bottom: 1rem; }
     .section-subtitle { color: var(--color-text-secondary); max-width: 36rem; margin-inline: auto; line-height: 1.6; }
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-    @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
     .nav { position: relative; z-index: 50; padding: 1.25rem 0; }
-    .nav__inner { display: flex; align-items: center; justify-content: space-between; }
+    .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .nav__right { display: flex; align-items: center; gap: 2rem; }
     .nav__links { display: none; align-items: center; gap: 2rem; list-style: none; }
     .nav__links a { font-size: 0.875rem; color: var(--color-text-secondary); text-decoration: none; transition: color var(--transition-base); }
     .nav__links a:hover { color: var(--color-text-primary); }
     @media (min-width: 768px) { .nav__links { display: flex; } }
-    .hero { padding-top: 4rem; padding-bottom: 3rem; text-align: center; position: relative; }
+    .nav__brand { min-width: 0; }
+    .nav__brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav__cta { display: inline-flex; align-items: center; padding: 0.45rem 1rem; border-radius: 9999px; background: var(--color-green-primary); color: #04130a;
+      font-family: var(--font-heading); font-size: 0.8125rem; font-weight: 600; text-decoration: none; white-space: nowrap; box-shadow: 0 2px 12px rgba(34,197,94,0.25); }
+    .hero { padding-top: 3rem; padding-bottom: 2rem; text-align: center; position: relative; }
     .hero__title { font-family: var(--font-heading); font-weight: 700; font-size: clamp(2rem, 5.5vw, 3.5rem); line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.02em; }
     .hero__accent { color: var(--color-green-primary); }
-    .hero__subtitle { font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--color-text-secondary); max-width: 36rem; margin-inline: auto; margin-bottom: 2.5rem; line-height: 1.6; }
+    .hero__subtitle { font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--color-text-secondary); max-width: 36rem; margin-inline: auto; margin-bottom: 2rem; line-height: 1.6; }
     .hero__cta-group { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
-    .hero__cta-group .btn-primary { padding: 1rem 2rem; font-size: 1.125rem; width: 100%; max-width: 22rem; }
-    .hero__cta-note { font-size: 0.875rem; color: var(--color-text-secondary); }
-    .badge--live-now { border-color: rgba(34, 197, 94, 0.5); color: var(--color-text-primary); box-shadow: 0 0 24px rgba(34, 197, 94, 0.25); }
-    .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom)); background: rgba(10, 15, 26, 0.92); backdrop-filter: blur(12px); border-top: 1px solid var(--color-border); transform: translateY(110%); transition: transform var(--transition-smooth); }
-    .sticky-cta.is-visible { transform: translateY(0); }
-    .sticky-cta__text { flex: 1; min-width: 0; font-size: 0.8125rem; line-height: 1.3; color: var(--color-text-secondary); }
-    .sticky-cta__text strong { display: block; color: var(--color-text-primary); font-size: 0.9375rem; }
-    .sticky-cta .btn-primary { padding: 0.75rem 1.25rem; font-size: 0.9375rem; white-space: nowrap; }
-    @media (min-width: 768px) { .sticky-cta { display: none; } }
-    @media (max-width: 767px) { .footer { padding-bottom: 5.5rem; } }
-    .notification-demo { max-width: 24rem; margin-inline: auto; margin-top: 3rem; }
-    .notification-demo__phone-label { text-align: center; font-size: 0.75rem; color: var(--color-text-muted); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-heading); }
-    /* Lock-screen example: the SMS as it lands on a phone at night */
-    .lock-phone { position: relative; width: min(18.75rem, 78vw); aspect-ratio: 300 / 540; margin: 0 auto; border-radius: 2.75rem; border: 8px solid #1c2433; overflow: hidden; text-align: left;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(34, 197, 94, 0.14); }
-    .lock-phone > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .lock-phone::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, transparent 40%, rgba(0,0,0,0.25) 100%); pointer-events: none; }
-    .lock-phone__clock { position: absolute; z-index: 1; top: 8%; left: 0; right: 0; text-align: center; }
-    .lock-phone__date { font-size: 0.9375rem; font-weight: 500; color: rgba(255, 255, 255, 0.85); }
-    .lock-phone__time { font-family: var(--font-heading); font-size: clamp(3.5rem, 17vw, 4.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
-    .lock-phone__sms { position: absolute; z-index: 1; left: 0.625rem; right: 0.625rem; bottom: 22%; display: flex; gap: 0.625rem; padding: 0.75rem 0.875rem; border-radius: 1.25rem;
-      background: rgba(30, 34, 44, 0.62); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); }
-    .lock-caption { margin-top: 1rem; text-align: center; font-size: 0.875rem; color: var(--color-text-secondary); }
-    .lock-caption strong { color: var(--color-text-primary); font-family: var(--font-heading); }
-    .lock-phone__icon { width: 2.125rem; height: 2.125rem; border-radius: 0.5625rem; background: #34c759; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .lock-phone__head { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.8125rem; }
-    .lock-phone__head span { color: rgba(255, 255, 255, 0.6); }
-    .lock-phone__sms p { margin-top: 2px; font-size: 0.8125rem; line-height: 1.35; color: rgba(255, 255, 255, 0.92); }
-    .notification-preview__inner { display: flex; align-items: flex-start; gap: 0.875rem; padding: 1.125rem; }
-    .notification-preview__icon { width: 2.5rem; height: 2.5rem; border-radius: var(--radius-lg); background: rgba(34, 197, 94, 0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .notification-preview__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem; }
-    .notification-preview__app-name { font-family: var(--font-heading); font-weight: 600; font-size: 0.875rem; }
-    .notification-preview__time { font-size: 0.75rem; color: var(--color-text-secondary); }
-    .notification-preview__body { font-size: 0.875rem; color: rgba(255, 255, 255, 0.85); line-height: 1.5; }
-    #landing-page { display: block; }
+    .hero__cta-group .btn-primary { padding: 1rem 2rem; font-size: 1.125rem; width: 100%; max-width: 22rem; min-height: 56px; }
+    .hero__plan { font-size: 0.9375rem; color: var(--color-text-primary); font-family: var(--font-heading); font-weight: 500; min-height: 1.5em; max-width: 26rem; line-height: 1.5; }
+    @media (max-width: 480px) { .hero__plan { min-height: 3em; } }
+    @media (max-width: 359px) { .hero__plan { min-height: 4.5em; } }
+    .hero__sky { font-size: 0.9375rem; color: var(--color-text-secondary); min-height: 1.5em; margin-bottom: -0.25rem; }
+    .hero__sky.is-now { color: var(--color-text-primary); font-family: var(--font-heading); font-weight: 600; font-size: 1.0625rem; }
+    @media (max-width: 400px) { .badge__cams { display: none; } }
+    .hero__live { font-size: 0.875rem; color: var(--color-green-primary); text-decoration: none; font-family: var(--font-heading); font-weight: 500; }
+    .hero__live:hover { text-decoration: underline; }
+    .hero__cta-note { font-size: 0.8125rem; color: var(--color-text-muted); max-width: 26rem; line-height: 1.5; }
+    .ad-tag { display: inline-block; padding: 1px 7px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); color: #cbd5e1;
+      font-family: var(--font-body); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; vertical-align: 1px; }
+    .hero__photo { margin: 2.25rem auto 0; max-width: 48rem; border-radius: var(--radius-2xl); overflow: hidden; border: 1px solid var(--color-border);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(34, 197, 94, 0.12); position: relative; }
+    .hero__photo img { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+    .hero__photo figcaption { position: absolute; right: 0.5rem; bottom: 0.4rem; padding: 1px 6px; border-radius: 6px; background: rgba(4,8,16,0.6); font-size: 0.6875rem; color: rgba(255,255,255,0.85); }
+
+    /* ===== Tour picker (same cards as the webcam page) ===== */
+    .ad-note { font-size: 0.75rem; line-height: 1.5; color: var(--color-text-secondary); }
+    .tour__best { font-size: 0.8125rem; color: var(--color-text-primary); }
+    .tour__best b { font-weight: 600; color: #86efac; }
+    .tour-grid { display: grid; grid-template-columns: 1fr; gap: 0.85rem; margin-top: 1.25rem; text-align: left; }
+    .tour { display: flex; border-radius: var(--radius-xl); border: 1px solid var(--color-border); background: var(--color-bg-card);
+      overflow: hidden; color: inherit; text-decoration: none; transition: border-color var(--transition-base), transform var(--transition-base); }
+    .tour:hover { border-color: rgba(34,197,94,0.45); transform: translateY(-2px); }
+    .tour img { width: 34%; height: auto; align-self: stretch; flex-shrink: 0; object-fit: cover; display: block; background: #0d1626; }
+    .tour__body { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.9rem 1rem 1rem; min-width: 0; flex: 1; }
+    .tour__tag { align-self: flex-start; padding: 2px 9px; border-radius: 9999px; background: rgba(34,197,94,0.14); color: #86efac;
+      font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .tour__title { font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 700; line-height: 1.3; }
+    .tour__text { font-size: 0.875rem; line-height: 1.55; color: var(--color-text-secondary); }
+    .tour__meta { margin-top: auto; padding-top: 0.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; white-space: nowrap; gap: 0.25rem 0.75rem; font-size: 0.8125rem; color: var(--color-text-secondary); }
+    .tour__cta { font-family: var(--font-heading); font-weight: 600; color: var(--color-green-primary); }
+    @media (max-width: 759px) { .tour__meta { flex-direction: column; align-items: flex-start; gap: 0.2rem; } }
+    @media (min-width: 760px) {
+      .tour-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tour { flex-direction: column; }
+      .tour img { width: 100%; aspect-ratio: 4 / 3; height: auto; }
+      .tour__body { padding: 1rem 1.1rem 1.15rem; }
+    }
+    #tours.is-offseason, #why-guide.is-offseason { display: none; }
+    .price-note { margin-top: 0.75rem; }
+    .tours-more { margin-top: 1.25rem; }
+    .tours-more .ad-tag { margin-right: 0.35rem; }
+    .tours-more a { font-family: var(--font-heading); font-weight: 600; color: var(--color-green-primary); text-decoration: none; }
+    .tours-more a:hover { text-decoration: underline; }
+
+    /* ===== Why a guide ===== */
+    .why-card { padding: 1.75rem; display: flex; flex-direction: column; gap: 1.5rem; text-align: left; }
+    .why-row { display: flex; gap: 1rem; align-items: flex-start; }
+    .why-row h3 { font-family: var(--font-heading); font-weight: 600; font-size: 1.125rem; margin-bottom: 0.25rem; }
+    .why-row p { color: var(--color-text-secondary); line-height: 1.55; }
+    .why-tip { margin-top: 1.25rem; text-align: center; color: var(--color-text-secondary); font-size: 0.9375rem; line-height: 1.6; }
+    .why-tip strong { color: var(--color-text-primary); }
+    .why-tip a { color: var(--color-green-primary); font-family: var(--font-heading); font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .why-tip a:hover { text-decoration: underline; }
+
+    /* ===== Things to do by day ===== */
+    .day-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+    /* The whale tile is removed outside its season, so the grid must work with 3 or 4 tiles */
+    @media (max-width: 759px) { .day-grid > .day:nth-last-child(1):nth-child(odd) { grid-column: 1 / -1; } }
+    @media (min-width: 760px) { .day-grid { display: flex; } .day-grid > .day { flex: 1 1 0; min-width: 0; } .day-grid > .day:only-child { flex: 0 1 50%; margin-inline: auto; } }
+    .day { position: relative; display: block; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-border); color: #fff; text-decoration: none; }
+    .day img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; display: block; transition: transform var(--transition-smooth); }
+    .day:hover img { transform: scale(1.04); }
+    .day__label { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.75rem 0.75rem 0.65rem; font-family: var(--font-heading); font-size: 0.9375rem; font-weight: 600; line-height: 1.25; text-align: left;
+      background: linear-gradient(to top, rgba(4,8,16,0.92) 0%, rgba(4,8,16,0.6) 55%, transparent 100%); }
+    .day__label small { display: block; font-family: var(--font-body); font-size: 0.75rem; font-weight: 400; color: #cbd5e1; }
+
+    /* ===== Guides ===== */
     .guides-title { font-family: var(--font-heading); font-size: clamp(1.4rem, 3.5vw, 1.85rem); font-weight: 700; text-align: center; margin-bottom: 1.5rem; }
     .guides-grid { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
     @media (min-width: 640px) { .guides-grid { grid-template-columns: 1fr 1fr; } }
     .guide-card { display: block; height: 100%; padding: 1.1rem 1.25rem; text-decoration: none; color: inherit; }
     .guide-card h3 { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
     .guide-card p { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.5; }
-    #landing-page.hidden { display: none; }
-    #registration-page { display: none; position: fixed; inset: 0; z-index: 1000; overflow-y: auto; padding: 1rem; background: rgba(3, 6, 12, 0.75); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .alert-line { margin-top: 1.5rem; text-align: center; font-size: 0.9375rem; color: var(--color-text-secondary); }
+    .alert-line a { color: var(--color-green-primary); }
+
+    /* ===== Phone bar: the tour button, once the hero button has scrolled away ===== */
+    .sticky-tours { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+      background: rgba(10,15,26,0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-top: 1px solid var(--color-border);
+      transform: translateY(110%); transition: transform var(--transition-smooth); }
+    .sticky-tours .btn-primary { flex: 1; min-height: 48px; padding-inline: 0.75rem; font-size: 0.9375rem; white-space: nowrap; }
+    .sticky-tours.is-shown { transform: none; }
+    @media (min-width: 760px) { .sticky-tours { display: none; } }
+    @media (max-width: 759px) { .footer { padding-bottom: 5.5rem; } html { scroll-padding-bottom: 5rem; } }
+
+    /* ===== SMS checkout (opened from /#checkout and the alert line) ===== */
+    #registration-page { display: none; position: fixed; inset: 0; z-index: 2000; overflow-y: auto; padding: 1rem; background: rgba(3, 6, 12, 0.75); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
     #registration-page.active { display: flex; }
     .reg-card { position: relative; width: min(30rem, 100%); margin: auto; padding: 1.5rem; border-radius: var(--radius-2xl); border: 1px solid var(--color-border); background: #0d1626; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6); animation: pop-in 0.25s ease-out; }
     .reg-card__title { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; line-height: 1.2; padding-right: 2.75rem; }
@@ -193,9 +189,7 @@
     .reg-card__secure { margin-top: 0.75rem; text-align: center; font-size: 0.72rem; color: var(--color-text-muted); }
     .reg-close-btn { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1; width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--color-border); border-radius: var(--radius-lg); color: var(--color-text-secondary); cursor: pointer; transition: all var(--transition-base); line-height: 0; }
     .reg-close-btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--color-text-primary); }
-    .order-summary { border-top: 1px solid var(--color-border); margin-top: 1rem; padding-top: 1rem; }
-    .order-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; padding: 0.25rem 0; }
-    .order-row--total { font-weight: 600; font-size: 1rem; border-top: 1px solid var(--color-border); margin-top: 0.5rem; padding-top: 0.75rem; }
+
     .footer { border-top: 1px solid rgba(255, 255, 255, 0.05); padding-block: 3rem; }
     .footer__top { display: flex; flex-direction: column; gap: 2rem; }
     .footer__links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
@@ -203,41 +197,19 @@
     .footer__links a:hover { color: var(--color-text-primary); }
     .footer__bottom { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.04); font-size: 0.75rem; color: var(--color-text-muted); line-height: 1.8; }
     @media (min-width: 768px) { .footer__top { flex-direction: row; align-items: center; justify-content: space-between; } }
-    .text-green { color: var(--color-green-primary); }
-    .text-red { color: var(--color-red-muted); }
     .text-secondary { color: var(--color-text-secondary); }
-    .text-muted { color: var(--color-text-muted); }
     .text-center { text-align: center; }
     .relative { position: relative; }
     .z-10 { z-index: 10; }
     .mx-auto { margin-inline: auto; }
   </style>
-  <link rel="dns-prefetch" href="https://buy.stripe.com">
-  <link rel="preconnect" href="https://buy.stripe.com" crossorigin>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Aurora Real Time Alerts",
-    "description": "Real time Northern Lights SMS notifications from university cameras in Tromsø, Norway. AI verified sightings, not predictions.",
-    "image": "https://aurorarealtime.com/nordlysbilde1.jpeg",
-    "brand": { "@type": "Brand", "name": "Aurora Real Time", "url": "https://aurorarealtime.com/" },
-    "offers": { "@type": "Offer", "price": "7.99", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "priceValidUntil": "2027-03-31", "url": "https://aurorarealtime.com/#pricing" }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "What if it's cloudy my entire stay?", "acceptedAnswer": { "@type": "Answer", "text": "Weather is unpredictable in the Arctic. We monitor continuously, but cloud cover may prevent visibility. Our service is about maximizing your chances, you'll know the instant conditions are favorable, rather than guessing or wasting hours outside in the cold." } },
-      { "@type": "Question", "name": "How is this different from aurora forecast apps?", "acceptedAnswer": { "@type": "Answer", "text": "Apps like \"My Aurora Forecast\" use solar wind predictions. We use actual camera verification from professional weather cameras at UiT. Think of it as the difference between a weather forecast and looking out the window." } },
-      { "@type": "Question", "name": "Will I get spam messages?", "acceptedAnswer": { "@type": "Answer", "text": "No. Maximum one alert per hour, only during prime viewing hours (6 PM – 12 AM). Your phone number is automatically anonymized (permanently overwritten) within 48 hours after your pass expires. We never use it for marketing." } },
-      { "@type": "Question", "name": "What if I'm not in Tromsø city center?", "acceptedAnswer": { "@type": "Answer", "text": "Our cameras are in Breivika, approximately 5 km from Tromsø center. Aurora visibility is regional, if it's visible on our cameras, you'll likely see it within a 50 km radius, assuming clear skies at your location." } },
-      { "@type": "Question", "name": "What happens after my 5 days expire?", "acceptedAnswer": { "@type": "Answer", "text": "Your alerts stop automatically. No recurring charges, no subscription to cancel. Your phone number is anonymized in our system within 48 hours — permanently overwritten. If you want more time, simply purchase a new pass." } },
-      { "@type": "Question", "name": "Do I need to install an app?", "acceptedAnswer": { "@type": "Answer", "text": "No. Alerts arrive as a normal text message (SMS), so they work on any phone, even without mobile data. You just enter your mobile number at checkout." } },
-      { "@type": "Question", "name": "Which phone numbers can receive alerts?", "acceptedAnswer": { "@type": "Answer", "text": "Most international mobile numbers work, including Norwegian, UK and European numbers. SMS alerts can't be delivered to US phone numbers yet. Enter your number with country code at checkout, for example +44 7700 900123." } }
-    ]
+    "@type": "WebSite",
+    "name": "Aurora Real Time",
+    "alternateName": ["Aurora Realtime", "aurorarealtime.com"],
+    "url": "https://aurorarealtime.com/"
   }
   </script>
   <script type="application/ld+json">
@@ -248,11 +220,25 @@
     "url": "https://aurorarealtime.com/",
     "logo": "https://aurorarealtime.com/favicon.svg",
     "image": "https://aurorarealtime.com/nordlysbilde1.jpeg",
-    "description": "Real-time, AI-verified Northern Lights SMS alerts for Tromsø, Norway, using live sky cameras at UiT The Arctic University of Norway.",
+    "description": "Live, AI-checked northern lights status for Tromsø, Norway, from sky cameras at UiT The Arctic University of Norway, plus guides to aurora tours and viewing spots.",
     "email": "support@aurorarealtime.com",
     "areaServed": { "@type": "City", "name": "Tromsø, Norway" },
     "address": { "@type": "PostalAddress", "addressLocality": "Tromsø", "addressCountry": "NO" },
     "identifier": { "@type": "PropertyValue", "name": "Norwegian organization number", "value": "934 948 920" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Are aurora tours in Tromsø worth the money?", "acceptedAnswer": {"@type": "Answer", "text": "For most visitors without a car, yes. In town, street lights hide faint aurora, and one cloud bank can cover the whole city. A guide watches the weather all evening and can drive more than 100 km to find a gap in the clouds. No tour can promise the aurora, but your odds are better than waiting in one place."}},
+      {"@type": "Question", "name": "Which northern lights tour should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "A minibus chase suits most people: a small group lets the guide move quickly to clear sky. A budget bus chase costs about half as much and still drives to the clearest area. A reindeer camp is cosier, with dinner by the fire, but it stays in one place, so it depends more on the local weather."}},
+      {"@type": "Question", "name": "Can I still book a tour for tonight?", "acceptedAnswer": {"@type": "Answer", "text": "Often, yes. Some tours take bookings until a few hours before they leave, and GetYourGuide shows what's still available. Most tours start from the city centre. Same-day bookings are often past the free-cancellation window, so check the terms before you pay."}},
+      {"@type": "Question", "name": "When should I book my aurora tour?", "acceptedAnswer": {"@type": "Answer", "text": "Book for one of your first nights in Tromsø. If clouds or a quiet sky spoil that night, you still have other nights to try again. Many tours on GetYourGuide can be cancelled for free up to 24 hours before; check the conditions on the tour's page."}},
+      {"@type": "Question", "name": "What happens if we don't see the aurora on the tour?", "acceptedAnswer": {"@type": "Answer", "text": "Nature can't be booked, so no honest tour guarantees the aurora. Some operators offer a discount or a second trip if the sky stays empty; others don't. It is listed on each tour's page, so check it before you book."}},
+      {"@type": "Question", "name": "Can I see the northern lights in Tromsø without a tour?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on a clear night with aurora you can see it from dark spots near town, such as Telegrafbukta or Prestvannet. Our viewing map lists 15 spots, and the live webcam page shows when the aurora is out."}}
+    ]
   }
   </script>
 </head>
@@ -278,8 +264,8 @@
         <nav class="nav" aria-label="Main navigation">
           <div class="container">
             <div class="nav__inner">
-              <a href="#" class="nav__brand" aria-label="Aurora Real Time – Home">
-                <svg class="w-8 h-8" width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <a href="/" class="nav__brand" aria-label="Aurora Real Time – Home">
+                <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
                   <path d="M5 32 L20 12 L35 32" stroke="url(#a-line)" stroke-width="2" fill="none"/>
                   <path d="M8 28 Q20 5 32 28" stroke="#22c55e" stroke-width="3" fill="none" opacity="0.8"/>
                   <path d="M12 25 Q20 8 28 25" stroke="#2dd4bf" stroke-width="2" fill="none" opacity="0.6"/>
@@ -287,142 +273,150 @@
                 </svg>
                 <span class="nav__brand-name">Aurora Real Time</span>
               </a>
-              <ul class="nav__links" role="list">
-                <li><a href="#how-it-works">How It Works</a></li>
-                <li><a href="northern-lights-tonight-tromso.html">Tonight</a></li>
-                <li><a href="tromso-aurora-forecast.html">Forecast</a></li>
-                <li><a href="map.html">Viewing Map</a></li>
-                <li><a href="#faq-heading">FAQ</a></li>
-                <li><a href="#pricing">Pricing</a></li>
-              </ul>
+              <div class="nav__right">
+                <ul class="nav__links" role="list">
+                  <li><a href="northern-lights-tonight-tromso.html">Live Webcam</a></li>
+                  <li><a href="tromso-aurora-forecast.html">Forecast</a></li>
+                  <li><a href="map.html">Viewing Map</a></li>
+                  <li><a href="#faq-heading">FAQ</a></li>
+                </ul>
+                <a href="#tours" class="nav__cta" id="nav-cta">Aurora tours</a>
+              </div>
             </div>
           </div>
         </nav>
         <main id="main-content">
           <section class="hero container" aria-labelledby="hero-heading">
             <div class="animate-slide-up">
-              <div id="live-status" class="badge mx-auto" style="margin-bottom:2rem" aria-live="polite">
+              <a id="live-status" class="badge mx-auto" style="margin-bottom:2rem" href="northern-lights-tonight-tromso.html">
                 <span class="badge__dot" aria-hidden="true"></span>
-                <span id="live-status-text">Live monitoring from Tromsø, Norway</span>
-              </div>
+                <span data-nosnippet><span id="live-status-text">Live aurora status</span><span class="badge__cams" aria-hidden="true"> · Live cams</span></span><span class="sr-only"> (open the live webcams)</span>
+              </a>
               <h1 id="hero-heading" class="hero__title">
-                See the Northern Lights in Tromsø Tonight<br>
-                <span class="hero__accent">Without the $150 Safari Price Tag</span>
+                Northern Lights in Tromsø<span id="hero-tonight"> Tonight</span><br>
+                <span class="hero__accent" id="hero-accent">Let a Guide Chase the Clear Sky</span>
               </h1>
-              <p class="hero__subtitle">
-                Real time SMS notifications when aurora is actually visible in Tromsø.
-                Not predictions, verified sightings from university cameras.
+              <p class="hero__subtitle" id="hero-sub">
+                Tromsø sits under the aurora belt, so clouds are usually the problem, not the aurora.
+                A guide drives you to wherever the sky looks clearest.
               </p>
             </div>
-            <div class="hero__cta-group animate-slide-up-delayed">
-              <button class="btn-primary" data-action="register">Get Real Time Access $7.99</button>
-              <span class="hero__cta-note">One time payment · 5 days of alerts · No app needed</span>
+            <div class="hero__cta-group animate-slide-up-delayed" data-nosnippet>
+              <p class="hero__sky" id="sky-line" style="visibility:hidden">&nbsp;</p>
+              <p class="hero__plan"><span class="ad-tag">Ad</span> <span id="plan-line">Tonight’s tours leave around 6–7 PM</span></p>
+              <a class="btn-primary" id="plan-btn" data-aff="hero" href="https://www.getyourguide.com/tromso-l32375/northern-lights-tc310/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=home_hero" target="_blank" rel="sponsored noopener"><span id="plan-btn-text">See aurora tours</span></a>
+              <p class="hero__cta-note" id="plan-note">You book on GetYourGuide; we earn a commission at no extra cost to you. No tour can guarantee the aurora.</p>
+              <a class="hero__live" href="northern-lights-tonight-tromso.html">Or watch the live sky cameras →</a>
             </div>
-            <div class="notification-demo animate-slide-up-delayed-2">
-              <p class="notification-demo__phone-label" aria-hidden="true">What you'll receive</p>
-              <div class="lock-phone" role="img" aria-label="Example: a phone lock screen at 21:14 with the SMS: Northern Lights are visible to the north and west in Tromsø right now. Get outside!">
-                <img src="lockscreen-aurora.jpg" alt="" width="346" height="624" loading="eager" decoding="async">
-                <div class="lock-phone__clock" aria-hidden="true">
-                  <div id="lock-date" class="lock-phone__date">Tonight in Tromsø</div>
-                  <div class="lock-phone__time">21:14</div>
-                </div>
-                <div class="lock-phone__sms" aria-hidden="true">
-                  <div class="lock-phone__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-                  <div style="min-width:0">
-                    <div class="lock-phone__head"><strong>Aurora Real Time</strong><span>now</span></div>
-                    <p>Northern Lights are visible to the north and west in Tromsø RIGHT NOW. Get outside!</p>
+            <figure class="hero__photo">
+              <img src="img/tours/aurora-fjord-tromso-960.webp" srcset="img/tours/aurora-fjord-tromso-960.webp 960w, img/tours/aurora-fjord-tromso-1440.webp 1440w" sizes="(min-width: 768px) 48rem, 100vw" width="1440" height="810" alt="Green northern lights over a snowy fjord near Tromsø, reflected in the water" fetchpriority="high" decoding="async">
+              <figcaption>Photo: Pratima Patel / Pexels</figcaption>
+            </figure>
+          </section>
+
+          <section id="tours" class="section" aria-labelledby="tours-heading">
+            <div class="container container--mid text-center">
+              <h2 id="tours-heading" class="section-title">Which Northern Lights Tour in Tromsø Is Right for You?</h2>
+              <p class="section-subtitle">We’re based in Tromsø and don’t run tours. Not sure? We’d pick the minibus chase.</p>
+              <p class="ad-note" style="margin-top:1rem">Ad · These cards link to GetYourGuide. We earn a commission if you book, at no extra cost to you.</p>
+              <div class="tour-grid" id="tour-grid">
+                <a class="tour" data-aff="card_minibus" href="https://www.getyourguide.com/tromso-l32375/tromso-northern-lights-pioneer-tour-with-photos-included-t323058/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=home_card_minibus" target="_blank" rel="sponsored noopener">
+                  <img src="img/tours/aurora-minibus-chase.webp" width="720" height="540" alt="" loading="lazy" decoding="async">
+                  <div class="tour__body">
+                    <span class="tour__tag">Our pick</span>
+                    <h3 class="tour__title">Minibus aurora chase</h3>
+                    <p class="tour__text">A smaller group, so the guide can move fast to wherever the sky is clear. Photos of you under the aurora included.</p>
+                    <p class="tour__best"><b>Best for:</b> a first aurora night</p>
+                    <span class="sr-only">(opens GetYourGuide in a new tab)</span>
+                    <span class="tour__meta"><span>6 h · about $145–195</span><span class="tour__cta">See dates →</span></span>
                   </div>
-                </div>
+                </a>
+                <a class="tour" data-aff="card_bus" href="https://www.getyourguide.com/tromso-l32375/tromso-northern-lights-safari-t890634/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=home_card_bus" target="_blank" rel="sponsored noopener">
+                  <img src="img/tours/aurora-group-tour.webp" width="720" height="540" alt="" loading="lazy" decoding="async">
+                  <div class="tour__body">
+                    <span class="tour__tag">Budget</span>
+                    <h3 class="tour__title">Budget aurora chase</h3>
+                    <p class="tour__text">A bigger group, so it costs less, and it still heads for the clearest sky of the night. A photo is included.</p>
+                    <p class="tour__best"><b>Best for:</b> a tight budget</p>
+                    <span class="sr-only">(opens GetYourGuide in a new tab)</span>
+                    <span class="tour__meta"><span>6 h · about $70–110</span><span class="tour__cta">See dates →</span></span>
+                  </div>
+                </a>
+                <a class="tour" data-aff="card_reindeer" href="https://www.getyourguide.com/tromso-l32375/tromso-reindeer-sled-dinner-and-northern-lights-day-trip-t180836/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=home_card_reindeer" target="_blank" rel="sponsored noopener">
+                  <img src="img/tours/reindeer-camp.webp" width="720" height="540" alt="" loading="lazy" decoding="async">
+                  <div class="tour__body">
+                    <span class="tour__tag">Cosy</span>
+                    <h3 class="tour__title">Reindeer camp and dinner</h3>
+                    <p class="tour__text">Meet the reindeer (sledding in some options), a 3-course dinner by the fire in a lavvu (a traditional tent), and the aurora if it shows.</p>
+                    <p class="tour__best"><b>Best for:</b> a cosy evening with dinner</p>
+                    <span class="sr-only">(opens GetYourGuide in a new tab)</span>
+                    <span class="tour__meta"><span>4.5 h · from about $195</span><span class="tour__cta">See dates →</span></span>
+                  </div>
+                </a>
               </div>
-              <p id="stat-alerts-wrap" class="lock-caption" hidden><strong id="stat-alerts">&mdash;</strong> <span id="stat-alerts-label">alerts like this since January 2026</span></p>
+              <p class="ad-note price-note">Rough prices per adult, checked December 2026; GetYourGuide shows the current price. No tour can guarantee the aurora. Some offer a discount or a second trip if it stays away, so check the tour’s page. Photos are illustrative.</p>
+              <p class="tours-more"><span class="ad-tag">Ad</span><a data-aff="all" href="https://www.getyourguide.com/tromso-l32375/northern-lights-tc310/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=home_all" target="_blank" rel="sponsored noopener">Compare all northern lights tours from Tromsø →</a></p>
             </div>
           </section>
-          <section id="how-it-works" class="section" aria-labelledby="how-heading">
+
+          <section id="why-guide" class="section" aria-labelledby="why-heading">
             <div class="container container--narrow">
               <div class="text-center" style="margin-bottom:2.5rem">
-                <h2 id="how-heading" class="section-title">How It Works</h2>
-                <p class="section-subtitle">Three steps. No app, no forecast-watching.</p>
+                <h2 id="why-heading" class="section-title">Why See the Aurora With a Guide?</h2>
+                <p class="section-subtitle">In town you get one patch of sky. A guide gets you the best one within reach.</p>
               </div>
-              <div class="card card--green-border" style="padding:1.75rem;display:flex;flex-direction:column;gap:1.5rem">
-                <div style="display:flex;gap:1rem;align-items:flex-start"><div class="icon-box icon-box--green font-heading" style="font-size:1.25rem;font-weight:700;color:var(--color-green-primary)" aria-hidden="true">1</div><div><h3 class="font-heading" style="font-weight:600;font-size:1.125rem;margin-bottom:0.25rem">Get a 5-day pass</h3><p class="text-secondary" style="line-height:1.55">Pay once and enter your mobile number. Done.</p></div></div>
-                <div style="display:flex;gap:1rem;align-items:flex-start"><div class="icon-box icon-box--green font-heading" style="font-size:1.25rem;font-weight:700;color:var(--color-green-primary)" aria-hidden="true">2</div><div><h3 class="font-heading" style="font-weight:600;font-size:1.125rem;margin-bottom:0.25rem">We watch the sky</h3><p class="text-secondary" style="line-height:1.55">AI checks four university sky cameras every 15 minutes, every evening.</p></div></div>
-                <div style="display:flex;gap:1rem;align-items:flex-start"><div class="icon-box icon-box--green font-heading" style="font-size:1.25rem;font-weight:700;color:var(--color-green-primary)" aria-hidden="true">3</div><div><h3 class="font-heading" style="font-weight:600;font-size:1.125rem;margin-bottom:0.25rem">Your phone buzzes</h3><p class="text-secondary" style="line-height:1.55">Only when the aurora is really out. Cloudy night? No message, you sleep.</p></div></div>
+              <div class="card card--green-border why-card">
+                <div class="why-row"><div class="icon-box icon-box--green font-heading" style="font-size:1.25rem;font-weight:700;color:var(--color-green-primary)" aria-hidden="true">1</div><div><h3>They chase the clear sky</h3><p>Guides watch the cloud maps all evening and drive to where it looks clearest, sometimes all the way to Finland.</p></div></div>
+                <div class="why-row"><div class="icon-box icon-box--green font-heading" style="font-size:1.25rem;font-weight:700;color:var(--color-green-primary)" aria-hidden="true">2</div><div><h3>Real darkness</h3><p>Faint aurora disappears in the city glow. Tours stop far from street lights, where it looks its best.</p></div></div>
+                <div class="why-row"><div class="icon-box icon-box--green font-heading" style="font-size:1.25rem;font-weight:700;color:var(--color-green-primary)" aria-hidden="true">3</div><div><h3>Warm, fed and photographed</h3><p>Tours usually bring hot drinks, and many light a campfire when the weather allows, lend warm suits and take photos for you. Each tour’s page lists what’s included.</p></div></div>
               </div>
+              <p class="why-tip"><strong>Tip:</strong> book one of your first nights. If the sky is cloudy, you still have nights left to try again. <span class="ad-tag">Ad</span> <a data-aff="tip" href="https://www.getyourguide.com/tromso-l32375/northern-lights-tc310/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=home_tip" target="_blank" rel="sponsored noopener">Compare tour dates →</a></p>
             </div>
           </section>
-          <section class="section" aria-labelledby="see-it-work">
-            <div class="container container--mid">
-              <div class="text-center" style="margin-bottom: 3rem;">
-                <span class="section-label">Real Camera Data</span>
-                <h2 id="see-it-work" class="section-title">Forecasts Guess. Cameras See.</h2>
-                <p class="section-subtitle">A 60% forecast means nothing under clouds. These are real frames our AI checked.</p>
-              </div>
-              <div class="grid-2" style="gap: 1.5rem; max-width: 48rem; margin: 0 auto;">
-                <div class="camera-card">
-                  <div class="camera-card__image-wrap">
-                    <img src="Nordlysbilde2.jpg" alt="StormCast camera feed showing a cloudy night sky over Tromsø with no aurora visible" class="camera-card__image" loading="lazy" decoding="async" width="800" height="500" />
-                    <div class="camera-card__badge camera-card__badge--inactive">✗ No alert sent</div>
-                    <div class="camera-card__meta"><span>UiT Breivika · Cam-04</span><span>69.68°N, 18.97°E</span></div>
-                  </div>
-                  <div class="camera-card__body">
-                    <h3 class="camera-card__title">Cloudy Night</h3>
-                    <p class="camera-card__desc">AI detected cloud cover. No aurora visible. <strong style="color: var(--color-text-primary)">You sleep peacefully</strong>, no unnecessary wake up.</p>
-                  </div>
-                </div>
-                <div class="camera-card camera-card--active">
-                  <div class="camera-card__image-wrap">
-                    <img src="nordlysbilde1.jpeg" alt="StormCast camera feed showing green Northern Lights visible over Tromsø" class="camera-card__image" loading="lazy" decoding="async" width="800" height="500" />
-                    <div class="camera-card__badge camera-card__badge--active">✓ Alert triggered</div>
-                    <div class="camera-card__meta"><span>UiT Breivika · Cam-04</span><span>69.68°N, 18.97°E</span></div>
-                  </div>
-                  <div class="camera-card__body">
-                    <h3 class="camera-card__title">Aurora Detected</h3>
-                    <p class="camera-card__desc">AI confirmed visible aurora. <strong style="color: var(--color-green-primary)">SMS sent immediately</strong>. You're outside in 3 minutes.</p>
-                  </div>
-                </div>
-              </div>
-              <p class="text-center" style="margin-top: 1.5rem; font-size: 0.8125rem; color: var(--color-text-muted);">Actual images from UiT StormCast (CC BY 4.0). This is exactly what our AI sees, not retouched photographs.</p>
-            </div>
-          </section>
-          <!-- PRICING -->
-          <section id="pricing" class="section" aria-labelledby="pricing-heading">
-            <div class="container container--narrow text-center">
-              <h2 id="pricing-heading" class="section-title">Chase Aurora, Not Prices</h2>
-              <p class="section-subtitle mx-auto" style="margin-bottom:3rem">A fraction of safari costs. All the magic.</p>
-              <div class="card card--green-border card--elevated" style="padding:2.5rem">
-                <div style="margin-bottom:1.5rem"><span class="font-heading text-green" style="font-size:clamp(2.5rem,8vw,3.5rem);font-weight:700">$7.99</span><span class="text-secondary" style="font-size:1.125rem;margin-left:0.5rem">for 5 days</span></div>
-                <div style="display:flex;flex-direction:column;gap:0.875rem;max-width:18rem;margin:0 auto 2rem;text-align:left">
-                  <div style="display:flex;align-items:center;gap:0.75rem"><svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" style="flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>Instant SMS notifications</span></div>
-                  <div style="display:flex;align-items:center;gap:0.75rem"><svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" style="flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>15 minute monitoring cycles</span></div>
-                  <div style="display:flex;align-items:center;gap:0.75rem"><svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" style="flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>Only alerts for visible aurora</span></div>
-                  <div style="display:flex;align-items:center;gap:0.75rem"><svg width="20" height="20" fill="none" stroke="#22c55e" viewBox="0 0 24 24" style="flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg><span>No subscription, one time purchase</span></div>
-                </div>
-                <button class="btn-primary" data-action="register" style="width:100%;padding:1rem;font-size:1.125rem">Notify Me When Aurora Appears</button>
-                <p class="text-secondary" style="font-size:0.875rem;margin-top:1rem">Compare to $150+ for guided aurora tours</p>
-                <p class="text-secondary" style="font-size:0.8rem;margin-top:0.375rem">Aurora season in Tromsø: September – March</p>
+
+          <section id="day" class="section" aria-labelledby="day-heading">
+            <div class="container container--mid text-center">
+              <h2 id="day-heading" class="section-title">Things to Do in Tromsø by Day</h2>
+              <p class="ad-note">Ad · These link to GetYourGuide too; we earn a commission if you book.</p>
+              <div class="day-grid">
+                <a class="day" data-winter data-aff="day_dogsled" href="https://www.getyourguide.com/tromso-l32375/tromso-self-drive-husky-dog-sledding-adventure-t193904/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=home_day_dogsled" target="_blank" rel="sponsored noopener">
+                  <img src="img/tours/dog-sledding-tromso.webp" width="720" height="540" alt="" loading="lazy" decoding="async">
+                  <span class="day__label">Husky sledding</span><span class="sr-only"> (opens GetYourGuide in a new tab)</span>
+                </a>
+                <a class="day" id="day-whales" data-aff="day_whales" href="https://www.getyourguide.com/tromso-l32375/dolphin-whale-watching-tc49/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=home_day_whales" target="_blank" rel="sponsored noopener">
+                  <img src="img/tours/whale-watching-orca.webp" width="720" height="540" alt="" loading="lazy" decoding="async">
+                  <span class="day__label">Whale watching <small>Nov–Jan</small></span><span class="sr-only"> (opens GetYourGuide in a new tab)</span>
+                </a>
+                <a class="day" data-winter data-aff="day_reindeer" href="https://www.getyourguide.com/tromso-l32375/sleigh-rides-tc121/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=home_day_reindeer" target="_blank" rel="sponsored noopener">
+                  <img src="img/tours/reindeer-sledding.webp" width="720" height="540" alt="" loading="lazy" decoding="async">
+                  <span class="day__label">Reindeer sledding</span><span class="sr-only"> (opens GetYourGuide in a new tab)</span>
+                </a>
+                <a class="day" data-aff="day_fjord" href="https://www.getyourguide.com/tromso-l32375/cruises-boat-tours-tc48/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=home_day_fjord" target="_blank" rel="sponsored noopener">
+                  <img src="img/tours/fjord-tromso.webp" width="720" height="540" alt="" loading="lazy" decoding="async">
+                  <span class="day__label">Fjord cruises</span><span class="sr-only"> (opens GetYourGuide in a new tab)</span>
+                </a>
               </div>
             </div>
           </section>
 
-          <!-- FAQ — moved up for tourist decision flow -->
-          <section class="section" aria-labelledby="faq-heading" style="background: rgba(255, 255, 255, 0.008);">
+          <section class="section" aria-labelledby="faq-heading">
             <div class="container container--mid">
-              <div class="text-center" style="margin-bottom: 3rem;"><h2 id="faq-heading" class="section-title">Common Questions</h2><p class="section-subtitle">Everything you need to know before purchasing.</p></div>
+              <div class="text-center" style="margin-bottom: 3rem;"><h2 id="faq-heading" class="section-title">Before You Book an Aurora Tour</h2><p class="section-subtitle">Straight answers about aurora tours in Tromsø.</p></div>
               <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 40rem; margin: 0 auto;">
-                <details class="faq-item"><summary><span>What if it's cloudy my entire stay?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Weather is unpredictable in the Arctic. We monitor continuously, but cloud cover may prevent visibility. Our service is about <strong style="color: var(--color-text-primary)">maximizing your chances</strong>, you'll know the instant conditions are favorable, rather than guessing or wasting hours outside in the cold.</p></div></details>
-                <details class="faq-item"><summary><span>How is this different from aurora forecast apps?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Apps like "My Aurora Forecast" use <strong style="color: var(--color-text-primary)">solar wind predictions</strong>. We use <strong style="color: var(--color-green-primary)">actual camera verification</strong> from professional weather cameras at UiT. Think of it as the difference between a weather forecast and looking out the window.</p></div></details>
-                <details class="faq-item"><summary><span>Will I get spam messages?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>No. Maximum one alert per hour, only during prime viewing hours (6 PM – 12 AM). Your phone number is automatically anonymized (permanently overwritten) <strong style="color: var(--color-text-primary)">within 48 hours after your pass expires</strong>. We never use it for marketing.</p></div></details>
-                <details class="faq-item"><summary><span>What if I'm not in Tromsø city center?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Our cameras are in Breivika, approximately 5 km from Tromsø center. Aurora visibility is regional, if it's visible on our cameras, you'll likely see it within a 50 km radius, assuming clear skies at your location.</p></div></details>
-                <details class="faq-item"><summary><span>What happens after my 5 days expire?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Your alerts stop automatically. No recurring charges, no subscription to cancel. Your phone number is anonymized in our system within 48 hours — permanently overwritten. If you want more time, simply purchase a new pass.</p></div></details>
-                <details class="faq-item"><summary><span>Do I need to install an app?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>No. Alerts arrive as a normal text message (SMS), so they work on any phone, <strong style="color: var(--color-text-primary)">even without mobile data</strong>. You just enter your mobile number at checkout.</p></div></details>
-                <details class="faq-item"><summary><span>Which phone numbers can receive alerts?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Most international mobile numbers work, including Norwegian, UK and European numbers. <strong style="color: var(--color-text-primary)">SMS alerts can't be delivered to US phone numbers yet.</strong> Enter your number with country code at checkout, for example +44 7700 900123.</p></div></details>
+                <details class="faq-item"><summary><span>Are aurora tours in Tromsø worth the money?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>For most visitors without a car, yes. In town, street lights hide faint aurora, and one cloud bank can cover the whole city. A guide watches the weather all evening and can drive more than 100 km to find a gap in the clouds. No tour can promise the aurora, but your odds are better than waiting in one place.</p></div></details>
+                <details class="faq-item"><summary><span>Which northern lights tour should I choose?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>A minibus chase suits most people: a small group lets the guide move quickly to clear sky. A budget bus chase costs about half as much and still drives to the clearest area. A reindeer camp is cosier, with dinner by the fire, but it stays in one place, so it depends more on the local weather.</p></div></details>
+                <details class="faq-item"><summary><span>Can I still book a tour for tonight?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Often, yes. Some tours take bookings until a few hours before they leave, and GetYourGuide shows what’s still available. Most tours start from the city centre. Same-day bookings are often past the free-cancellation window, so check the terms before you pay.</p></div></details>
+                <details class="faq-item"><summary><span>When should I book my aurora tour?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Book for one of your first nights in Tromsø. If clouds or a quiet sky spoil that night, you still have other nights to try again. Many tours on GetYourGuide can be cancelled for free up to 24 hours before; check the conditions on the tour’s page.</p></div></details>
+                <details class="faq-item"><summary><span>What happens if we don’t see the aurora on the tour?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Nature can’t be booked, so no honest tour guarantees the aurora. Some operators offer a discount or a second trip if the sky stays empty; others don’t. It is listed on each tour’s page, so check it before you book.</p></div></details>
+                <details class="faq-item"><summary><span>Can I see the northern lights in Tromsø without a tour?</span><svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></summary><div class="faq-answer"><p>Yes, on a clear night with aurora you can see it from dark spots near town, such as Telegrafbukta or Prestvannet. Our <a href="map.html">viewing map</a> lists 15 spots, and the <a href="northern-lights-tonight-tromso.html">live webcam page</a> shows when the aurora is out.</p></div></details>
               </div>
+              <p class="alert-line">Going out on your own? <a href="#checkout" data-action="register">Get a text when our cameras see the aurora</a> · $7.99 for 5 days.</p>
             </div>
           </section>
 
           <section id="guides" class="section" aria-labelledby="guides-heading">
             <div class="container container--mid">
-              <h2 id="guides-heading" class="guides-title">Plan your aurora night in Tromsø</h2>
+              <h2 id="guides-heading" class="guides-title">Plan Your Aurora Night in Tromsø</h2>
               <ul class="guides-grid" role="list">
                 <li><a class="card guide-card" href="northern-lights-tonight-tromso.html"><h3>Live aurora webcams</h3><p>Four sky cameras in Tromsø and the current AI-checked status.</p></a></li>
                 <li><a class="card guide-card" href="tromso-aurora-forecast.html"><h3>3-night aurora forecast</h3><p>Cloud cover and KP index for tonight and the next two nights.</p></a></li>
@@ -435,40 +429,30 @@
               </ul>
             </div>
           </section>
-
-          <section class="section" style="padding-block:3rem" aria-label="About the data">
-            <div class="container container--narrow">
-              <div class="card" style="padding:1.5rem;display:flex;flex-direction:column;align-items:center;gap:0.75rem;text-align:center">
-                  <div class="icon-box" style="width:4rem;height:4rem;background:rgba(255,255,255,0.06);border-radius:0.75rem"><svg width="28" height="28" viewBox="0 0 40 40" fill="#94a3b8" aria-hidden="true"><path d="M20 4C11.16 4 4 11.16 4 20C4 28.84 11.16 36 20 36C28.84 36 36 28.84 36 20C36 11.16 28.84 4 20 4ZM20 8C26.63 8 32 13.37 32 20C32 26.63 26.63 32 20 32C13.37 32 8 26.63 8 20C8 13.37 13.37 8 20 8Z"/></svg></div>
-                <h2 class="font-heading" style="font-weight:600;font-size:1.125rem">UiT The Arctic University of Norway</h2>
-                <p class="text-secondary" style="font-size:0.875rem;line-height:1.6">Camera images come from the StormCast project (CC BY 4.0), fetched through official interfaces at a gentle rate. The cameras face the sky, so no people can be identified. AI analysis: GPT-4o. Not affiliated with Tromsø Geophysical Observatory (TGO).</p>
-              </div>
-            </div>
-          </section>
         </main>
-        <div id="sticky-cta" class="sticky-cta" aria-hidden="true">
-          <div class="sticky-cta__text"><strong>$7.99 · 5 days of alerts</strong>SMS when aurora is visible</div>
-          <button class="btn-primary" data-action="register" tabindex="-1">Get Alerts</button>
+        <div class="sticky-tours" id="sticky-tours" aria-hidden="true" data-nosnippet>
+          <span class="ad-tag">Ad</span>
+          <a class="btn-primary" data-aff="sticky" href="https://www.getyourguide.com/tromso-l32375/northern-lights-tc310/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=home_sticky" target="_blank" rel="sponsored noopener" tabindex="-1"><span id="sticky-text">Aurora tours · GetYourGuide</span></a>
         </div>
         <footer class="footer">
           <div class="container">
             <div class="footer__top">
               <div>
-                <a href="#" class="nav__brand" style="margin-bottom:0.375rem" aria-label="Aurora Real Time – Home"><svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M8 28 Q20 5 32 28" stroke="#22c55e" stroke-width="3" fill="none" opacity="0.8"/><path d="M12 25 Q20 8 28 25" stroke="#2dd4bf" stroke-width="2" fill="none" opacity="0.6"/></svg><span class="nav__brand-name">Aurora Real Time</span></a>
+                <a href="/" class="nav__brand" style="margin-bottom:0.375rem" aria-label="Aurora Real Time – Home"><svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M8 28 Q20 5 32 28" stroke="#22c55e" stroke-width="3" fill="none" opacity="0.8"/><path d="M12 25 Q20 8 28 25" stroke="#2dd4bf" stroke-width="2" fill="none" opacity="0.6"/></svg><span class="nav__brand-name">Aurora Real Time</span></a>
                 <p style="font-size:0.875rem;color:var(--color-text-secondary);margin-top:0.25rem">Tromsø, Norway</p>
               </div>
               <nav class="footer__links" aria-label="Footer navigation"><a href="northern-lights-tonight-tromso.html">Live Webcams</a><a href="tromso-aurora-forecast.html">Forecast</a><a href="map.html">Viewing Map</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="contact.html">Contact</a></nav>
             </div>
-            <div class="footer__bottom"><p>Data: UiT StormCast (CC BY 4.0) · Not affiliated with TGO</p><p>© 2026 Aurora Real Time, operated by BYE TJENESTER (org.nr 934 948 920). Tromsø, Norway.</p></div>
+            <div class="footer__bottom"><p>Tour links go to GetYourGuide, which handles bookings; we earn a commission. Cloud forecast: MET Norway (CC BY 4.0) · Camera data: UiT StormCast (CC BY 4.0) · Not affiliated with TGO</p><p>© 2026 Aurora Real Time, operated by BYE TJENESTER (org.nr 934 948 920). Tromsø, Norway.</p></div>
           </div>
         </footer>
       </div>
     </div>
 
-    <!-- ======================== CHECKOUT (compact, same as the webcam page) ======================== -->
-    <div id="registration-page" role="dialog" aria-modal="true" aria-labelledby="reg-heading">
+    <!-- ======================== SMS CHECKOUT (opened by /#checkout and the alert line) ======================== -->
+    <div id="registration-page" role="dialog" aria-modal="true" aria-labelledby="reg-heading" data-nosnippet>
       <div class="reg-card">
-        <button class="reg-close-btn" data-action="close-registration" aria-label="Close">
+        <button type="button" class="reg-close-btn" data-action="close-registration" aria-label="Close">
           <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
         <h2 id="reg-heading" class="reg-card__title">Get an SMS when the aurora appears</h2>
@@ -489,251 +473,264 @@
 
         <label class="checkbox-wrapper reg-card__terms">
           <input type="checkbox" id="terms-checkbox" aria-required="true">
-          <span>I accept the <a href="terms.html" target="_blank" rel="noopener" onclick="event.stopPropagation()">Terms of Service</a> and want my pass to start now (no 14-day cancellation).</span>
+          <span>I accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and want my pass to start now (no 14-day cancellation).</span>
         </label>
-        <button id="stripe-btn" class="btn-primary reg-card__btn" disabled>Accept terms to continue</button>
+        <button type="button" id="stripe-btn" class="btn-primary reg-card__btn" disabled>Accept terms to continue</button>
         <p class="reg-card__secure">Secure payment via Stripe · No US numbers yet</p>
       </div>
     </div>
-
   </div>
 
   <script>
-    // --- Configuration ---
-    const STRIPE_LINK = "https://buy.stripe.com/00w28t4w7f5dfE5cmQds404";
-    const CAMERA_URL = "https://weather.cs.uit.no/wcam0/wcam0_1280.jpg";
-    const CAMERA_REFRESH_MS = 5 * 60 * 1000; // 5 minutes
+    // ===== SMS checkout dialog =====
+    // The SMS pass is no longer promoted here, but the webcam page, the guides and
+    // old links still send people to /#checkout, so the dialog stays.
+    (function () {
+      var STRIPE_LINK = 'https://buy.stripe.com/00w28t4w7f5dfE5cmQds404';
+      var page = document.getElementById('registration-page');
+      var behind = document.getElementById('landing-page');
+      var terms = document.getElementById('terms-checkbox');
+      var btn = document.getElementById('stripe-btn');
+      var month = parseInt(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', month: 'numeric' }).format(new Date()), 10);
+      if (!(month >= 9 || month <= 3)) document.getElementById('season-notice').hidden = false;
+      var opener = null;
 
-    // --- DOM References ---
-    const landingPage = document.getElementById('landing-page');
-    const registrationPage = document.getElementById('registration-page');
-    const termsCheckbox = document.getElementById('terms-checkbox');
-    const stripeBtn = document.getElementById('stripe-btn');
-    const liveCamImg = document.getElementById('live-cam-img');
-
-    // --- Season handling (monitoring runs Sep–Mar only; mirrors map.html) ---
-    const seasonNotice = document.getElementById('season-notice');
-    const nowMonth = new Date().getMonth() + 1;
-    const inAuroraSeason = (nowMonth >= 9 || nowMonth <= 3);
-    if (!inAuroraSeason) {
-      if (seasonNotice) seasonNotice.hidden = false;
-      const regHeadingAccent = document.querySelector('#reg-heading .text-green');
-      if (regHeadingAccent) regHeadingAccent.textContent = 'this winter';
-    }
-
-    // --- Navigation ---
-    let cameraInterval = null;
-    let openerElement = null;
-
-    function openRegistration() {
-      openerElement = document.activeElement;
-      registrationPage.classList.add('active');
-      document.body.style.overflow = 'hidden';  // the page stays visible, dimmed, behind the dialog
-      // preventScroll: keep the dialog's own scroll at the top
-      if (termsCheckbox) termsCheckbox.focus({ preventScroll: true });
-      registrationPage.scrollTop = 0;
-      refreshCameraImage();
-      cameraInterval = setInterval(refreshCameraImage, CAMERA_REFRESH_MS);
-      // Give the overlay a history entry so the back button closes it instead of
-      // navigating away mid-purchase (mobile instinct).
-      if (!(history.state && history.state.checkout)) {
-        history.pushState({ checkout: true }, '', '#checkout');
+      function open() {
+        opener = document.activeElement;
+        page.classList.add('active');
+        behind.inert = true;  // screen readers stay inside the dialog
+        document.body.style.overflow = 'hidden';
+        terms.focus({ preventScroll: true });
+        page.scrollTop = 0;
+        // The back button closes the dialog instead of leaving the page.
+        if (!(history.state && history.state.checkout)) history.pushState({ checkout: true }, '', '#checkout');
       }
-    }
-
-    function closeRegistration(fromPopstate) {
-      registrationPage.classList.remove('active');
-      document.body.style.overflow = '';
-      clearInterval(cameraInterval);
-      cameraInterval = null;
-      if (openerElement && typeof openerElement.focus === 'function') {
-        openerElement.focus();  // WCAG 2.4.3: return focus to the trigger
+      function close(fromPopstate) {
+        page.classList.remove('active');
+        behind.inert = false;
+        document.body.style.overflow = '';
+        if (opener && typeof opener.focus === 'function') opener.focus();
+        if (!fromPopstate && history.state && history.state.checkout) history.back();
       }
-      if (!fromPopstate && history.state && history.state.checkout) {
-        history.back();
-      }
-    }
-
-    window.addEventListener('popstate', () => {
-      if (registrationPage.classList.contains('active')) closeRegistration(true);
-    });
-
-    // --- Camera Feed ---
-    function refreshCameraImage() {
-      if (liveCamImg) {
-        liveCamImg.src = CAMERA_URL + '?t=' + Date.now();
-      }
-    }
-
-    // If UiT's camera is unreachable, hide the whole camera card rather than
-    // showing a broken image under a "LIVE" badge in the purchase moment.
-    if (liveCamImg) {
-      liveCamImg.addEventListener('error', () => {
-        clearInterval(cameraInterval);
-        cameraInterval = null;
-        const card = liveCamImg.closest('.card');
-        if (card) card.style.display = 'none';
+      window.addEventListener('popstate', function (e) {
+        var wanted = e.state && e.state.checkout, isOpen = page.classList.contains('active');
+        if (wanted && !isOpen) open();
+        else if (!wanted && isOpen) close(true);
       });
-    }
 
-
-    // --- Checkout Logic ---
-    function updateCheckoutButton() {
-      if (termsCheckbox.checked) {
-        stripeBtn.disabled = false;
-        stripeBtn.textContent = 'Proceed to Checkout — $7.99';
-      } else {
-        stripeBtn.disabled = true;
-        stripeBtn.textContent = 'Accept terms to continue';
-      }
-    }
-
-    function goToStripe() {
-      if (stripeBtn.disabled) return;
-      if (!STRIPE_LINK) { alert("Please configure your Stripe link."); return; }
-      const go = () => { window.location.href = STRIPE_LINK; };
-      if (typeof window.artBeginCheckout === 'function') window.artBeginCheckout('home', go);
-      else go();
-    }
-
-    // --- Event Delegation ---
-    document.addEventListener('click', (e) => {
-      const target = e.target.closest('[data-action]');
-      if (!target) return;
-      const action = target.getAttribute('data-action');
-      switch (action) {
-        case 'register':
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-action]');
+        if (!t) return;
+        var action = t.getAttribute('data-action');
+        if (action === 'register') {
           e.preventDefault();
           if (typeof window.gtag === 'function') window.gtag('event', 'cta_click', { cta_location: 'home' });
-          openRegistration();
-          break;
-        case 'close-registration': closeRegistration(); break;
-      }
-    });
-
-    registrationPage.addEventListener('click', (e) => { if (e.target === registrationPage) closeRegistration(); });
-    if (termsCheckbox) termsCheckbox.addEventListener('change', updateCheckoutButton);
-    if (stripeBtn) stripeBtn.addEventListener('click', goToStripe);
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && registrationPage.classList.contains('active')) {
-        closeRegistration();
-        return;
-      }
-      if (e.key === 'Tab' && registrationPage.classList.contains('active')) {
-        const focusable = Array.from(registrationPage.querySelectorAll(
-          'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        ));
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (e.shiftKey) {
-          if (document.activeElement === first) { e.preventDefault(); last.focus(); }
-        } else {
-          if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+          open();
+        } else if (action === 'close-registration') {
+          close();
         }
-      }
-    });
-
-    if (location.hash === '#checkout') {
-      history.replaceState(null, '', location.pathname + location.search);
-      openRegistration();
-    }
-
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-      link.addEventListener('click', (e) => {
-        const targetId = link.getAttribute('href');
-        if (targetId === '#') return;
-        const target = document.querySelector(targetId);
-        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
       });
-    });
-  </script>
-  <script>
-    fetch("https://aurora-real-time-backend-production.up.railway.app/stats")
-      .then(r => r.json())
-      .then(d => {
-        const count = (d.alerts_since_jan !== undefined) ? d.alerts_since_jan : d.alerts_since_jan_2026;
-        if (count >= 5) {
-          document.getElementById("stat-alerts").textContent = count;
-          document.getElementById("stat-alerts-wrap").hidden = false;
-        } else {
-          document.getElementById("stat-alerts-wrap").style.display = "none";
+      page.addEventListener('click', function (e) { if (e.target === page) close(); });
+      terms.addEventListener('change', function () {
+        btn.disabled = !terms.checked;
+        btn.textContent = terms.checked ? 'Proceed to Checkout — $7.99' : 'Accept terms to continue';
+      });
+      btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        var go = function () { window.location.href = STRIPE_LINK; };
+        if (typeof window.artBeginCheckout === 'function') window.artBeginCheckout('home', go);
+        else go();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!page.classList.contains('active')) return;
+        if (e.key === 'Escape') { close(); return; }
+        if (e.key === 'Tab') {
+          var f = Array.prototype.slice.call(page.querySelectorAll('a[href], button:not([disabled]), input'));
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
         }
-        if (d.alerts_year) {
-          document.getElementById("stat-alerts-label").textContent = "alerts like this since January " + d.alerts_year;
-        }
-        if (typeof updateLiveStatus === "function") updateLiveStatus(d);
-      })
-      .catch(() => {
-        // No live data — hide the alert counter instead of showing a stale number.
-        const wrap = document.getElementById("stat-alerts-wrap");
-        if (wrap) wrap.style.display = "none";
       });
-  </script>
-  <script>
-    // Live status badge in the hero, from the same /stats payload.
-    // Only real data is shown; anything unknown keeps the default text.
-    function updateLiveStatus(d) {
-      const badge = document.getElementById("live-status");
-      const text = document.getElementById("live-status-text");
-      if (!badge || !text) return;
-      const status = d.latest_check && d.latest_check.status;
-      if (status === "visible_now") {
-        text.textContent = "Aurora visible over Tromsø right now";
-        badge.classList.add("badge--live-now");
-        return;
+      if (location.hash === '#checkout') {
+        history.replaceState(null, '', location.pathname + location.search);
+        open();
       }
-      if (status === "off_season") return;
-      const last = d.last_aurora_detected_at ? new Date(d.last_aurora_detected_at) : null;
-      const ageDays = last ? (Date.now() - last.getTime()) / 86400000 : Infinity;
-      if (last && ageDays >= 0 && ageDays <= 7) {
-        const tz = "Europe/Oslo";
-        const dayKey = (dt) => dt.toLocaleDateString("en-CA", { timeZone: tz });
-        const time = last.toLocaleTimeString("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit" });
-        const now = new Date();
-        const yesterday = new Date(now.getTime() - 86400000);
-        let when;
-        if (dayKey(last) === dayKey(now)) when = "tonight";
-        else if (dayKey(last) === dayKey(yesterday)) when = "last night";
-        else when = "on " + last.toLocaleDateString("en-GB", { timeZone: tz, weekday: "long" });
-        text.textContent = "Aurora last detected " + when + " at " + time + " (Tromsø time)";
-        return;
-      }
-      if (status === "not_visible") {
-        text.textContent = "Cameras checking the Tromsø sky now";
-      } else if (status === "monitoring_paused") {
-        text.textContent = "Monitoring tonight from 6 PM (Tromsø time)";
-      }
-    }
-
-    // Sticky buy bar on mobile: shown once the hero button has scrolled away,
-    // hidden again while the pricing card's own button is on screen.
-    (function () {
-      const bar = document.getElementById("sticky-cta");
-      const heroBtn = document.querySelector(".hero__cta-group .btn-primary");
-      const pricingBtn = document.querySelector("#pricing .btn-primary");
-      if (!bar || !heroBtn || !("IntersectionObserver" in window)) return;
-      const barBtn = bar.querySelector("button");
-      const seen = new Map();
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => seen.set(e.target, e.isIntersecting));
-        const heroVisible = seen.get(heroBtn);
-        const pastHero = heroBtn.getBoundingClientRect().bottom < 0;
-        const show = !heroVisible && pastHero && !seen.get(pricingBtn);
-        bar.classList.toggle("is-visible", show);
-        bar.setAttribute("aria-hidden", show ? "false" : "true");
-        barBtn.tabIndex = show ? 0 : -1;
-      });
-      io.observe(heroBtn);
-      if (pricingBtn) io.observe(pricingBtn);
     })();
   </script>
   <script>
-    // Lock-screen example shows today's date, like a real phone.
+    // ===== Tonight's plan =====
+    // The hero offer fits the moment, like the offer on the webcam page: daytime
+    // (tonight's tours), late evening (tomorrow's), aurora out now, cloudy, or
+    // off-season. Every GetYourGuide link carries our partner id and a cmp tag
+    // (home_<placement>_<state>), so the partner dashboard shows what sells.
+    var BACKEND = 'https://aurora-real-time-backend-production.up.railway.app';
+    var sky = { status: null, cloud: null };
+    var GYG_BASE = 'https://www.getyourguide.com';
+    var GYG_PARAMS = 'partner_id=QLCIOPF&utm_medium=online_publisher';
+    var NOTE_BASE = 'You book on GetYourGuide; we earn a commission at no extra cost to you.';
+    function gygUrl(path, cmp, date) {
+      var url = GYG_BASE + path + '?' + GYG_PARAMS + '&cmp=' + cmp;
+      if (date) url += '&date_from=' + date + '&date_to=' + date;
+      return url;
+    }
+    function osloNow() {
+      var parts = {};
+      new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Oslo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+      return { date: parts.year + '-' + parts.month + '-' + parts.day, hour: parseInt(parts.hour, 10), month: parseInt(parts.month, 10) };
+    }
+    function nextDay(iso) {
+      var d = new Date(iso + 'T12:00:00Z');
+      d.setUTCDate(d.getUTCDate() + 1);
+      return d.toISOString().slice(0, 10);
+    }
+    function planTonight() {
+      var now = osloNow();
+      var known = sky.cloud !== null;
+      var cloudy = known && sky.cloud >= 70;
+      var clear = known && sky.cloud < 40;
+      var NL = '/tromso-l32375/northern-lights-tc310/';
+      var tomorrow = now.hour < 6 ? now.date : nextDay(now.date);  // just after midnight, "tomorrow night" is today's date
+      var offSeason = sky.status === 'off_season' || (sky.status === null && now.month >= 4 && now.month <= 8);
+      var p;
+      if (offSeason) {
+        p = { tag: 'off', sky: '', line: 'Summer trips from Tromsø', btn: 'Things to do in Tromsø', sticky: 'Tromsø tours · GetYourGuide', path: '/tromso-l32375/', date: null };
+      } else if (sky.status === 'visible_now') {
+        p = { tag: 'vis', sky: 'It’s out now. Step outside and look up!', line: 'Want a guide tomorrow night?', btn: 'See tours for tomorrow night', sticky: 'Tomorrow’s tours · GetYourGuide', path: NL, date: tomorrow };
+      } else if (now.hour >= 19 || now.hour < 6) {
+        p = { tag: 'late', line: cloudy ? 'Tomorrow, a guide can look for clear sky' : 'Most of tonight’s tours have left. Book tomorrow’s',
+          btn: 'See tours for tomorrow night', sticky: 'Tomorrow’s tours · GetYourGuide', path: NL, date: tomorrow };
+      } else if (now.hour >= 14) {
+        // Many tours stop taking bookings a few hours before they leave, so no date
+        // filter from mid-afternoon: GetYourGuide then shows what's still open.
+        p = { tag: 'eve', line: cloudy ? 'Chase tours look for clearer sky' : 'See what’s still bookable tonight',
+          btn: 'See tours for tonight', sticky: 'Aurora tours · GetYourGuide', path: NL, date: null };
+      } else {
+        p = { tag: 'day', line: cloudy ? 'Chase tours look for clearer sky' : 'Tonight’s tours leave around 6–7 PM',
+          btn: 'See tours for tonight', sticky: 'Tonight’s tours · GetYourGuide', path: NL, date: now.date };
+      }
+      // The weather line is a fact, so it sits above the Ad-labelled offer.
+      if (p.sky === undefined) p.sky = !known ? '' : cloudy ? 'Cloudy forecast tonight · ' + sky.cloud + '% cloud'
+        : clear ? 'Tonight’s forecast: fairly clear · ' + sky.cloud + '% cloud' : 'Tonight’s forecast · ' + sky.cloud + '% cloud';
+      if (cloudy) p.tag += '_cloudy';
+      // Off-season: no "tonight", no aurora tours; the hero sends people to summer trips.
+      document.getElementById('hero-tonight').hidden = offSeason;
+      document.getElementById('hero-accent').textContent = offSeason ? 'The Aurora Is Back in September' : 'Let a Guide Chase the Clear Sky';
+      var skyLine = document.getElementById('sky-line');
+      // Keeps its height while the forecast loads, so the button doesn't jump.
+      skyLine.textContent = p.sky || '\u00a0';
+      skyLine.hidden = offSeason;
+      skyLine.style.visibility = p.sky ? '' : 'hidden';
+      skyLine.classList.toggle('is-now', p.tag === 'vis');
+      if (offSeason) document.querySelectorAll('[data-winter]').forEach(function (t) { t.remove(); });  // snow trips don't fit summer
+      document.getElementById('tours').classList.toggle('is-offseason', offSeason);
+      document.getElementById('why-guide').classList.toggle('is-offseason', offSeason);
+      var sub = document.getElementById('hero-sub');
+      if (!sub.dataset.text) sub.dataset.text = sub.textContent;
+      sub.textContent = offSeason ? 'Tromsø’s summer nights are too bright to see the aurora. The long days are perfect for fjords, wildlife and mountain views.' : sub.dataset.text;
+      var navCta = document.getElementById('nav-cta');
+      navCta.href = offSeason ? '#day' : '#tours';
+      navCta.textContent = offSeason ? 'Things to do' : 'Aurora tours';
+      document.getElementById('plan-line').textContent = offSeason ? 'Summer trips from Tromsø' : p.line;
+      document.getElementById('plan-note').textContent = NOTE_BASE + (offSeason ? '' : ' No tour can guarantee the aurora.');
+      document.getElementById('plan-btn-text').textContent = p.btn;
+      document.getElementById('plan-btn').href = gygUrl(p.path, 'home_hero_' + p.tag, p.date);
+      document.getElementById('sticky-text').textContent = p.sticky;
+      document.querySelector('#sticky-tours a').href = gygUrl(p.path, 'home_sticky_' + p.tag, p.date);
+      // The other tour links keep their placement and get the state added, e.g. home_card_minibus_day.
+      document.querySelectorAll('main [data-aff]:not(#plan-btn)').forEach(function (a) {
+        var url = new URL(a.href);
+        if (!a.dataset.cmp) a.dataset.cmp = url.searchParams.get('cmp');
+        url.searchParams.set('cmp', a.dataset.cmp + '_' + p.tag);
+        a.href = url.toString();
+      });
+    }
+
+    // Live badge in the hero (links to the webcams). Only real data is shown;
+    // anything unknown keeps the default text.
+    function updateLiveStatus(d) {
+      var badge = document.getElementById('live-status');
+      var text = document.getElementById('live-status-text');
+      var status = d && d.latest_check && d.latest_check.status;
+      sky.status = status || null;
+      planTonight();
+      if (status === 'visible_now') {
+        text.textContent = 'Aurora visible over Tromsø now';
+        badge.classList.add('badge--live-now');
+        return;
+      }
+      if (status === 'off_season' || !d) return;
+      var last = d.last_aurora_detected_at ? new Date(d.last_aurora_detected_at) : null;
+      var ageDays = last ? (Date.now() - last.getTime()) / 86400000 : Infinity;
+      if (last && ageDays >= 0 && ageDays <= 7) {
+        // An aurora night runs from noon to noon, so a sighting at 00:30 belongs to
+        // the evening before.
+        var tz = 'Europe/Oslo', HALF_DAY = 43200000;
+        var night = function (t) { return new Date(t - HALF_DAY).toLocaleDateString('en-CA', { timeZone: tz }); };
+        var nowMs = Date.now();
+        var time = last.toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' });
+        var h = osloNow().hour, morning = h >= 6 && h < 12, key = night(last.getTime());
+        var tonightKey = morning ? null : night(nowMs);
+        var lastKey = morning ? night(nowMs) : night(nowMs - 86400000);
+        var when = key === tonightKey ? 'tonight' : key === lastKey ? 'last night'
+          : 'on ' + new Date(last.getTime() - HALF_DAY).toLocaleDateString('en-GB', { timeZone: tz, weekday: 'long' });
+        text.textContent = 'Aurora seen ' + when + ' at ' + time;
+      } else if (status === 'not_visible') {
+        text.textContent = 'Cameras watching the sky now';
+      }
+    }
+
+    // Whale season around Tromsø is roughly November to January.
     (function () {
-      var el = document.getElementById("lock-date");
-      if (!el) return;
-      try { el.textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Oslo" }); } catch (e) {}
+      var m = osloNow().month;
+      if (!(m === 11 || m === 12 || m === 1)) document.getElementById('day-whales').remove();
+    })();
+
+    planTonight();
+    fetch(BACKEND + '/stats').then(function (r) { return r.json(); }).then(updateLiveStatus).catch(function () {});
+    fetch(BACKEND + '/forecast')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var tonight = d.nights && d.nights[0];
+        if (!tonight || tonight.cloud_avg === null || tonight.cloud_avg === undefined) return;
+        sky.cloud = Math.round(tonight.cloud_avg);
+        planTonight();
+      })
+      .catch(function () {});
+  </script>
+  <script>
+    // Tour links: count clicks per placement (sent only if the visitor accepted
+    // Google cookies), and show the phone bar once the hero button has scrolled
+    // away, except while the tour cards, the day tiles, the footer or the cookie
+    // box fill the middle of the screen.
+    (function () {
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest('[data-aff]');
+        if (a && typeof window.artAffiliateClick === 'function') window.artAffiliateClick(a.getAttribute('data-aff'), a.href);
+      });
+      var bar = document.getElementById('sticky-tours');
+      var btn = document.getElementById('plan-btn');
+      var zones = [document.getElementById('tour-grid'), document.querySelector('#day .day-grid'), document.querySelector('.footer')];
+      if (!bar || !btn || !('IntersectionObserver' in window)) return;
+      var btnGone = false, inView = new Map();
+      function update() {
+        var banner = document.querySelector('[aria-label="Cookie choice"]');  // ads.js consent box
+        var overZone = zones.some(function (z) { return inView.get(z); });
+        var show = btnGone && !overZone && !banner;
+        bar.classList.toggle('is-shown', show);
+        bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        bar.querySelector('a').tabIndex = show ? 0 : -1;
+      }
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { btnGone = !en.isIntersecting && en.boundingClientRect.top < 0; });
+        update();
+      }).observe(btn);
+      var zoneIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { inView.set(en.target, en.isIntersecting); });
+        update();
+      }, { rootMargin: '-25% 0px -25% 0px' });
+      zones.forEach(function (z) { if (z) zoneIo.observe(z); });
+      document.addEventListener('click', function () { setTimeout(update, 0); });
     })();
   </script>
   <script src="/ads.js" defer></script>
