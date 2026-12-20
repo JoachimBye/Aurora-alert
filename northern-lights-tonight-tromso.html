@@ -145,7 +145,6 @@
     .cam-note a, .cta-link { color: var(--color-green-primary); }
     .live-hero h1 { font-family: var(--font-heading); font-size: clamp(1.85rem, 4.5vw, 2.5rem); font-weight: 700;
       letter-spacing: -0.025em; line-height: 1.1; margin-top: 1.5rem; }
-    .live-lead { margin-top: 0.6rem; font-size: 1.0625rem; color: var(--color-text-secondary); line-height: 1.55; max-width: 40rem; }
     @media (max-width: 420px) { #last-pill { display: none; } }
     /* ===== CTA ===== */
     .cta-inline { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
@@ -303,7 +302,6 @@
       <p class="cam-note">The camera image refreshes every 2 minutes.</p>
 
       <h1>Northern lights in Tromsø tonight, live</h1>
-      <p class="live-lead" id="status-sub">Four live aurora webcams. Our AI checks them every 15 minutes on winter evenings, so you don’t have to.</p>
     </section>
 
     <section class="section wrap" id="tours" aria-labelledby="tours-heading">
@@ -543,19 +541,11 @@
         return new Date(isoStr).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Oslo' });
       } catch (e) { return ''; }
     }
-    function joinDirections(dirs) {
-      var names = (dirs || []).map(function (d) { return DIRS[d] || d; });
-      if (names.length === 0) return '';
-      if (names.length === 1) return names[0];
-      if (names.length >= 3) return 'across the sky';
-      return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
-    }
 
     function renderStatus(d) {
       var card = document.getElementById('status-card');
       var orb = document.getElementById('status-orb');
       var title = document.getElementById('status-title');
-      var sub = document.getElementById('status-sub');
       var lc = (d && d.latest_check) || {};
       var status = lc.status;
       var at = lc.checked_at ? osloTime(lc.checked_at) : '';
@@ -565,22 +555,15 @@
       card.classList.remove('is-visible');
       if (status === 'visible_now') {
         card.classList.add('is-visible');
-        var where = joinDirections(lc.directions);
         title.textContent = 'Yes — the aurora is visible in Tromsø now';
-        sub.textContent = (where ? 'Confirmed ' + where + '. ' : 'Confirmed by the live cameras. ')
-          + (at ? 'As of ' + at + ' local time. ' : '') + 'Get outside and look up.';
       } else if (status === 'not_visible') {
         title.textContent = 'No aurora right now';
-        // Keep the page's own intro text; the time is shown on the camera.
       } else if (status === 'monitoring_paused') {
         title.textContent = 'Monitoring resumes this evening';
-        sub.textContent = 'Our AI checks the cameras from about 6 PM to midnight, Tromsø time. Check back tonight.';
       } else if (status === 'off_season') {
         title.textContent = 'Off-season — aurora returns in autumn';
-        sub.textContent = 'Tromsø has midnight sun in summer, so the Northern Lights are not visible. Aurora season runs from late September to late March.';
       } else {
         title.textContent = 'Live status temporarily unavailable';
-        sub.textContent = 'Could not reach the camera service. Try refreshing in a moment.';
       }
 
       sky.status = status || null;
@@ -719,7 +702,7 @@
         if (a && typeof window.artAffiliateClick === 'function') window.artAffiliateClick(a.getAttribute('data-aff'), a.href);
       });
       var bar = document.getElementById('sticky-tours');
-      var btn = document.getElementById('status-sub');  // end of the camera hero
+      var btn = document.querySelector('h1');  // end of the camera hero
       var tours = document.getElementById('tours');
       var footer = document.querySelector('.footer');
       if (!bar || !btn || !tours || !footer || !('IntersectionObserver' in window)) return;
