@@ -7,6 +7,7 @@
   var ADS_ID = 'AW-17297857808';
   var PURCHASE_LABEL = 'SqjmCJaeiMgdEJC6obhA';  // the "Kjøp" conversion action
   var CHECKOUT_LABEL = 'U4lVCOycyskdEJC6obhA';  // "Klikk til Stripe (begin_checkout)"
+  var GYG_CLICK_LABEL = '';  // a "Klikk til GetYourGuide" conversion action, once it exists in Google Ads
 
   if (!ADS_ID) return;
 
@@ -57,6 +58,15 @@
     setTimeout(next, 800);
   };
 
+  // Called by tour links to GetYourGuide: counts the click (which link, where on the
+  // page) and, once GYG_CLICK_LABEL is set, as a Google Ads conversion. Without
+  // consent gtag doesn't exist and nothing is sent.
+  window.artAffiliateClick = function (placement, url) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', 'affiliate_click', { placement: placement, link_url: url });
+    if (GYG_CLICK_LABEL) window.gtag('event', 'conversion', { send_to: ADS_ID + '/' + GYG_CLICK_LABEL });
+  };
+
   function banner() {
     var box = document.createElement('div');
     box.setAttribute('role', 'region');
@@ -67,7 +77,7 @@
 
     var text = document.createElement('p');
     text.style.margin = '0 0 10px';
-    text.append('May we use Google Ads cookies to see which ads lead to purchases? ');
+    text.append('May we use Google Ads cookies to see which ads lead to purchases and which links are clicked? ');
     var link = document.createElement('a');
     link.href = '/privacy.html';
     link.textContent = 'Privacy policy';
