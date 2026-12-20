@@ -7,7 +7,7 @@
   var ADS_ID = 'AW-17297857808';
   var PURCHASE_LABEL = 'SqjmCJaeiMgdEJC6obhA';  // the "Kjøp" conversion action
   var CHECKOUT_LABEL = 'U4lVCOycyskdEJC6obhA';  // "Klikk til Stripe (begin_checkout)"
-  var GYG_CLICK_LABEL = '';  // a "Klikk til GetYourGuide" conversion action, once it exists in Google Ads
+  var GYG_CLICK_LABEL = 'newmCLu579AdEJC6obhA';  // Google Ads conversion "Klikk til GetYourGuide"
 
   if (!ADS_ID) return;
 
