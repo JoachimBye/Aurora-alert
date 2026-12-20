@@ -301,7 +301,7 @@
       </div>
       <p class="cam-note">The camera image refreshes every 2 minutes.</p>
 
-      <h1>Northern lights in Tromsø tonight, live</h1>
+      <h1 class="sr-only">Northern lights in Tromsø tonight, live</h1>
     </section>
 
     <section class="section wrap" id="tours" aria-labelledby="tours-heading">
@@ -702,7 +702,7 @@
         if (a && typeof window.artAffiliateClick === 'function') window.artAffiliateClick(a.getAttribute('data-aff'), a.href);
       });
       var bar = document.getElementById('sticky-tours');
-      var btn = document.querySelector('h1');  // end of the camera hero
+      var btn = document.querySelector('.cam-note');  // end of the camera hero
       var tours = document.getElementById('tours');
       var footer = document.querySelector('.footer');
       if (!bar || !btn || !tours || !footer || !('IntersectionObserver' in window)) return;
