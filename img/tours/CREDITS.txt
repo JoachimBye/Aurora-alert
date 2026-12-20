@@ -1,0 +1,11 @@
+Photos on the webcam page's tour cards. All from Pexels (free licence, https://www.pexels.com/license/),
+downloaded 2026-12-20, cropped to 4:3 and saved as WebP. They illustrate a kind of trip and are not
+photos of the specific tours they link to.
+
+aurora-group-tour.webp      Ken Cheung         https://www.pexels.com/photo/photographers-taking-photos-of-the-northern-lights-6828432/
+aurora-minibus-chase.webp   Noel Bauza         https://www.pexels.com/photo/aurora-borealis-in-arctic-14732001/
+reindeer-camp.webp          Shojol Islam       https://www.pexels.com/photo/majestic-reindeer-standing-in-snowy-tromso-landscape-30890854/
+reindeer-sledding.webp      Efrem Efre         https://www.pexels.com/photo/majestic-reindeers-in-tromso-winter-landscape-31038013/
+dog-sledding-tromso.webp    Vivek Tedla        https://www.pexels.com/photo/exciting-dog-sledding-adventure-in-tromso-norway-29276592/
+whale-watching-orca.webp    Krister P          https://www.pexels.com/photo/orca-swimming-in-winter-fjord-34300246/
+fjord-tromso.webp           Efrem Efre         https://www.pexels.com/photo/snow-capped-mountains-reflecting-in-tromso-fjord-31573173/
