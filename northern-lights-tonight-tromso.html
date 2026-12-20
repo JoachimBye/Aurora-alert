@@ -156,20 +156,8 @@
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--color-green-glow); }
     .cta-note { font-size: 0.8125rem; color: var(--color-text-muted); }
 
-    /* ===== Tonight's plan: the one tour offer under the camera ===== */
-    .plan-card { margin-top: 1.5rem; max-width: 40rem; padding: 1.35rem 1.35rem 1.2rem; border-radius: var(--radius-2xl);
-      border: 1px solid rgba(34,197,94,0.35); box-shadow: 0 0 40px rgba(34,197,94,0.08);
-      background: linear-gradient(160deg, rgba(34,197,94,0.10) 0%, rgba(45,212,191,0.04) 55%, rgba(255,255,255,0.02) 100%); }
-    .plan-card__eyebrow { display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-green-primary); }
-    .ad-tag { display: inline-block; padding: 1px 7px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22); color: #cbd5e1;
-      font-family: var(--font-body); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: none; }
-    .plan-card__title { margin-top: 0.4rem; font-family: var(--font-heading); font-size: clamp(1.25rem, 3.2vw, 1.5rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
-    /* Room for the longest state's text, so the page doesn't jump when the live status arrives */
-    .plan-card__text { margin-top: 0.85rem; min-height: 3.2em; font-size: 0.9375rem; line-height: 1.6; color: var(--color-text-secondary); }
-    @media (max-width: 480px) { .plan-card__text { min-height: 4.8em; } }
-    .plan-card__actions { margin-top: 0.9rem; display: flex; flex-direction: column; max-width: 26rem; }
-    .plan-card .btn-primary, .sticky-tours .btn-primary { min-height: 54px; border-radius: 16px; background: var(--color-green-primary); color: #04130a; font-size: 1.0625rem; text-align: center; box-shadow: none; }
-    .plan-card .btn-primary:hover, .sticky-tours .btn-primary:hover { background: #4ade80; transform: none; box-shadow: none; }
+    .sticky-tours .btn-primary { min-height: 54px; border-radius: 16px; background: var(--color-green-primary); color: #04130a; font-size: 1.0625rem; text-align: center; box-shadow: none; }
+    .sticky-tours .btn-primary:hover { background: #4ade80; transform: none; box-shadow: none; }
     .ad-note { margin-top: 0.75rem; font-size: 0.75rem; line-height: 1.5; color: var(--color-text-muted); }
     .section p.ad-note, .section p.price-note { font-size: 0.75rem; line-height: 1.5; color: var(--color-text-muted); margin-bottom: 0; }
     .section p.price-note { margin-top: 0.75rem; }
@@ -316,18 +304,6 @@
 
       <h1>Northern lights in Tromsø tonight, live</h1>
       <p class="live-lead" id="status-sub">Four live aurora webcams. Our AI checks them every 15 minutes on winter evenings, so you don’t have to.</p>
-
-      <!-- Tonight's plan: one tour offer that follows the sky, the clouds and the clock (see planTonight() below).
-           A div with data-nosnippet, so Google doesn't take this changing ad text for the page's snippet. -->
-      <div class="plan-card" id="plan-card" role="complementary" aria-label="Ad: aurora tours" data-nosnippet>
-        <p class="plan-card__eyebrow"><span class="ad-tag">Ad</span> <span id="plan-eyebrow">Tonight in Tromsø</span></p>
-        <p class="plan-card__title" id="plan-title">Let a guide find the aurora for you</p>
-        <div class="plan-card__actions">
-          <a class="btn-primary" id="plan-btn" data-aff="plan" href="https://www.getyourguide.com/tromso-l32375/northern-lights-tc310/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=webcam_plan" target="_blank" rel="sponsored noopener"><span id="plan-btn-text">See tours on GetYourGuide</span></a>
-        </div>
-        <p class="plan-card__text" id="plan-text">Tours leave around 6 PM and drive away from city lights and clouds to the clearest sky of the night.</p>
-        <p class="ad-note">Many tours: free cancellation up to 24 h before. You book on GetYourGuide and we earn a commission, at no extra cost to you. No tour can guarantee the aurora.</p>
-      </div>
     </section>
 
     <section class="section wrap" id="tours" aria-labelledby="tours-heading">
@@ -481,8 +457,8 @@
     var sky = { status: null, cloud: null };  // filled in by loadStatus() and loadClouds()
 
     // ===== Tonight's plan =====
-    // One offer under the camera that fits the moment: daytime (book tonight's tour),
-    // late evening (book tomorrow's), aurora visible now, cloudy, or off-season.
+    // The sticky tour bar and the tour links follow the moment: daytime (book tonight's
+    // tour), late evening (book tomorrow's), aurora visible now, cloudy, or off-season.
     // Links carry our GetYourGuide partner id and a cmp tag per state, so the
     // partner dashboard shows which message sells.
     var GYG_BASE = 'https://www.getyourguide.com';
@@ -535,12 +511,7 @@
       }
       if (cloudy) p.tag += '_cloudy';
       document.getElementById('tours').classList.toggle('is-offseason', sky.status === 'off_season');
-      document.getElementById('plan-eyebrow').textContent = p.eyebrow;
-      document.getElementById('plan-title').textContent = p.title;
-      document.getElementById('plan-text').textContent = p.text;
-      document.getElementById('plan-btn-text').textContent = p.btn;
       document.getElementById('sticky-text').textContent = p.sticky;
-      document.getElementById('plan-btn').href = gygUrl(p.path, 'webcam_plan_' + p.tag, p.date);
       var sticky = document.querySelector('#sticky-tours a');
       sticky.href = gygUrl(p.path, 'webcam_sticky_' + p.tag, p.date);
       // Every other tour link keeps its own place in the cmp tag and gets the state
@@ -748,7 +719,7 @@
         if (a && typeof window.artAffiliateClick === 'function') window.artAffiliateClick(a.getAttribute('data-aff'), a.href);
       });
       var bar = document.getElementById('sticky-tours');
-      var btn = document.getElementById('plan-btn');
+      var btn = document.getElementById('status-sub');  // end of the camera hero
       var tours = document.getElementById('tours');
       var footer = document.querySelector('.footer');
       if (!bar || !btn || !tours || !footer || !('IntersectionObserver' in window)) return;
