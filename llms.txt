@@ -1,11 +1,11 @@
 # Aurora Real Time
 
-> SMS alerts when the northern lights are actually visible in Tromsø, Norway. AI checks live sky cameras from UiT The Arctic University of Norway (StormCast project) every 15 minutes during the evening (6 PM to midnight, September to March) and sends a text message only when aurora is confirmed on camera. One-time payment of $7.99 for 5 days of alerts. No app needed, no subscription. SMS can't be delivered to US phone numbers yet.
+> Live northern lights status for Tromsø, Norway, and help choosing an aurora tour. AI checks live sky cameras from UiT The Arctic University of Norway (StormCast project) every 15 minutes during the evening (6 PM to midnight, September to March). Tour links go to GetYourGuide (affiliate). Optional SMS alerts: $7.99 for 5 days, no subscription; SMS can't be delivered to US phone numbers yet.
 
 Operated from Tromsø, Norway. Contact: support@aurorarealtime.com
 
 ## Service
-- [Aurora Real Time: SMS alerts for Tromsø](https://aurorarealtime.com/): How the alerts work, pricing and FAQ
+- [Northern lights in Tromsø: live status and aurora tours](https://aurorarealtime.com/): Which aurora tour to pick, why a guide helps, and tour FAQ
 - [Live Tromsø aurora webcams](https://aurorarealtime.com/northern-lights-tonight-tromso.html): Four sky cameras and the latest AI check
 - [Tromsø aurora forecast](https://aurorarealtime.com/tromso-aurora-forecast.html): Cloud cover and KP index for the next three nights
 

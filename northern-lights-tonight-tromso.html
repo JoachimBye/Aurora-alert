@@ -199,9 +199,8 @@
     .section p.tours-more a { font-family: var(--font-heading); font-weight: 600; }
     .day-heading { margin-top: 2rem; font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; }
     .day-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.9rem; }
-    @media (min-width: 760px) { .day-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    .day[hidden] { display: none; }
-    .day-grid > .day:nth-last-child(1):nth-child(odd) { grid-column: 1 / -1; }
+    @media (max-width: 759px) { .day-grid > .day:nth-last-child(1):nth-child(odd) { grid-column: 1 / -1; } }
+    @media (min-width: 760px) { .day-grid { display: flex; } .day-grid > .day { flex: 1 1 0; min-width: 0; } }
     .day { position: relative; display: block; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-border); color: #fff; text-decoration: none; }
     .day img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; display: block; transition: transform var(--transition-smooth); }
     .day:hover img { transform: scale(1.04); }
@@ -326,7 +325,7 @@
           <a class="btn-primary" id="plan-btn" data-aff="plan" href="https://www.getyourguide.com/tromso-l32375/northern-lights-tc310/?partner_id=QLCIOPF&amp;utm_medium=online_publisher&amp;cmp=webcam_plan" target="_blank" rel="sponsored noopener"><span id="plan-btn-text">See tours on GetYourGuide</span></a>
         </div>
         <p class="plan-card__text" id="plan-text">Tours leave around 6 PM and drive away from city lights and clouds to the clearest sky of the night.</p>
-        <p class="ad-note">Many tours: free cancellation up to 24 h before. You book on GetYourGuide and we earn a commission, at no extra cost to you. No tour can guarantee the aurora.</p>
+        <p class="ad-note" id="plan-note">You book on GetYourGuide and we earn a commission, at no extra cost to you. No tour can guarantee the aurora.</p>
       </div>
     </section>
 
@@ -348,8 +347,8 @@
           <img src="img/tours/aurora-group-tour.webp" width="720" height="540" alt="A group with tripods watching the northern lights over snow" loading="lazy" decoding="async">
           <div class="tour__body">
             <span class="tour__tag">Budget</span>
-            <h3 class="tour__title">Big-bus aurora chase</h3>
-            <p class="tour__text">A large coach heads for the clearest sky of the night. Group photos included.</p>
+            <h3 class="tour__title">Budget aurora chase</h3>
+            <p class="tour__text">A bigger group, so it costs less, and it still heads for the clearest sky of the night. A photo is included.</p>
             <span class="tour__meta"><span>6 h · about $70–110</span><span class="tour__cta">See dates →</span></span>
           </div>
         </a>
@@ -358,8 +357,8 @@
           <div class="tour__body">
             <span class="tour__tag">Cosy</span>
             <h3 class="tour__title">Reindeer camp and dinner</h3>
-            <p class="tour__text">Reindeer sledding, dinner by the fire in a lavvu (a traditional tent), and the aurora if it shows.</p>
-            <span class="tour__meta"><span>4.5 h · about $190</span><span class="tour__cta">See dates →</span></span>
+            <p class="tour__text">Meet the reindeer (sledding in some options), a 3-course dinner by the fire in a lavvu (a traditional tent), and the aurora if it shows.</p>
+            <span class="tour__meta"><span>4.5 h · from about $195</span><span class="tour__cta">See dates →</span></span>
           </div>
         </a>
       </div>
@@ -454,7 +453,7 @@
         <a href="contact.html">Contact</a>
       </nav>
       <div class="footer__copy">
-        <p>Kp data: NOAA SWPC · Aurora cam: UiT StormCast (CC BY 4.0) · © 2026 Aurora Real Time, operated by BYE TJENESTER (org.nr 934 948 920) · Tromsø, Norway</p>
+        <p>Kp data: NOAA SWPC · Cloud forecast: MET Norway (CC BY 4.0) · Aurora cam: UiT StormCast (CC BY 4.0) · © 2026 Aurora Real Time, operated by BYE TJENESTER (org.nr 934 948 920) · Tromsø, Norway</p>
       </div>
     </div>
   </footer>
@@ -524,7 +523,7 @@
           btn: 'See tours for tomorrow night', sticky: 'Tomorrow’s tours · GetYourGuide', path: NL, date: tomorrow };
       } else if (now.hour >= 16) {
         // Many tours stop taking bookings a few hours before pickup, so no date filter here.
-        p = { tag: 'eve', eyebrow: 'Tonight', title: cloudy ? 'Cloudy tonight? Chase tours drive to clearer sky' : 'Still time to book tonight’s aurora tour',
+        p = { tag: 'eve', eyebrow: 'Tonight', title: cloudy ? 'Cloudy tonight? Chase tours drive to clearer sky' : 'See which aurora tours still take bookings tonight',
           text: 'Most tours pick up around 6 PM. Popular small-group tours can fill up in peak season.',
           btn: 'See tours on GetYourGuide', sticky: 'Aurora tours · GetYourGuide', path: NL, date: null };
       } else {
@@ -556,7 +555,7 @@
     (function () {
       var m = new Date().getMonth() + 1;
       var whales = document.getElementById('day-whales');
-      if (whales && !(m === 11 || m === 12 || m === 1)) whales.hidden = true;
+      if (whales && !(m === 11 || m === 12 || m === 1)) whales.remove();
     })();
 
     function timeAgo(isoStr) {
