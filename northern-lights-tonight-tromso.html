@@ -118,6 +118,14 @@
       padding: 5px 11px; background: rgba(0,0,0,0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 20px;
       font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; color: #f1f5f9; font-family: var(--font-heading); }
     .cam-live-tag .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-green-primary); animation: pulse-glow 2s ease-in-out infinite; }
+    /* Camera server not answering: say so instead of showing an empty dark box */
+    .cam-offline { display: none; position: absolute; inset: 2.75rem 1rem 5.5rem; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.35rem; text-align: center; }
+    .cam-offline strong { font-family: var(--font-heading); font-size: clamp(1.125rem, 3vw, 1.5rem); font-weight: 600; line-height: 1.25; }
+    .cam-offline span { font-size: 0.875rem; line-height: 1.45; color: #cbd5e1; max-width: 24rem; text-wrap: balance; }
+    .cam-stage.is-offline .cam-offline { display: flex; }
+    .cam-stage.is-offline .cam-frame img { visibility: hidden; }
+    .cam-stage.is-offline .live-dot { background: var(--color-text-muted); animation: none; }
     /* Status: frosted glass on top of the live image */
     .status-card { position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; display: flex; align-items: center; gap: 0.85rem;
       padding: 0.85rem 1rem; border-radius: 18px; background: rgba(10,15,26,0.72); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
@@ -140,7 +148,6 @@
     .cam-switch button { height: 40px; border: 0; border-radius: 9px; background: transparent; color: #cbd5e1; font-family: var(--font-heading);
       font-size: 0.9375rem; cursor: pointer; transition: background var(--transition-base), color var(--transition-base); }
     .cam-switch button[aria-pressed="true"] { background: var(--color-text-primary); color: var(--color-bg-primary); font-weight: 600; }
-    .cam-switch button[disabled] { opacity: 0.35; cursor: not-allowed; }
     .cam-note { margin-top: 0.6rem; font-size: 0.8125rem; color: var(--color-text-muted); line-height: 1.5; }
     .cam-note a, .cta-link { color: var(--color-green-primary); }
     .live-hero h1 { font-family: var(--font-heading); font-size: clamp(1.85rem, 4.5vw, 2.5rem); font-weight: 700;
@@ -277,7 +284,8 @@
         <figure class="cam-frame" data-dir="W" hidden>
           <img data-cam="wcam2" src="https://weather.cs.uit.no/wcam2/wcam2_1280.jpg" width="1280" height="720" alt="Live aurora webcam in Tromsø facing west" loading="lazy" decoding="async">
         </figure>
-        <span class="cam-live-tag"><span class="live-dot" aria-hidden="true"></span> Live · <span id="cam-dir-label">North</span></span>
+        <span class="cam-live-tag"><span class="live-dot" aria-hidden="true"></span> <span id="cam-live-label">Live</span> · <span id="cam-dir-label">North</span></span>
+        <div class="cam-offline" id="cam-offline" role="status"></div>
         <div class="status-card" id="status-card" aria-live="polite">
           <span class="status-orb" id="status-orb" aria-hidden="true"></span>
           <div class="status-text">
@@ -298,7 +306,7 @@
         <button type="button" data-show="S" aria-pressed="false" aria-label="South camera">S</button>
         <button type="button" data-show="W" aria-pressed="false" aria-label="West camera">W</button>
       </div>
-      <p class="cam-note">The camera image refreshes every 2 minutes.</p>
+      <p class="cam-note" id="cam-note">The camera image refreshes every 2 minutes.</p>
 
       <h1 class="sr-only">Northern lights in Tromsø tonight, live</h1>
     </section>
@@ -541,7 +549,9 @@
       } catch (e) { return ''; }
     }
 
+    var lastStats;  // undefined until the first answer; kept so the text can follow the cameras
     function renderStatus(d) {
+      lastStats = d;
       var card = document.getElementById('status-card');
       var orb = document.getElementById('status-orb');
       var title = document.getElementById('status-title');
@@ -549,12 +559,17 @@
       var status = lc.status;
       var at = lc.checked_at ? osloTime(lc.checked_at) : '';
       var timeEl = document.getElementById('status-time');
-      if (at) { timeEl.textContent = 'Checked ' + at; timeEl.hidden = false; }
+      // The nightly check looks at the same cameras. If they are down, "no aurora" is not something we know.
+      var blind = status === 'not_visible' && camsDown();
+      if (at) timeEl.textContent = 'Checked ' + at;
+      timeEl.hidden = !at || blind;
 
       card.classList.remove('is-visible');
       if (status === 'visible_now') {
         card.classList.add('is-visible');
         title.textContent = 'Yes — the aurora is visible in Tromsø now';
+      } else if (blind) {
+        title.textContent = 'Can’t check the sky right now';
       } else if (status === 'not_visible') {
         title.textContent = 'No aurora right now';
       } else if (status === 'monitoring_paused') {
@@ -618,30 +633,58 @@
     // One camera at a time, chosen with the N/E/S/W switch
     var DIR_NAMES = { N: 'North', E: 'East', S: 'South', W: 'West' };
     var switchBtns = Array.prototype.slice.call(document.querySelectorAll('.cam-switch button'));
+    var cams = Array.prototype.slice.call(document.querySelectorAll('img[data-cam]'));
+    var camState = {};  // direction -> 'ok' or 'down'; missing while we wait for the first answer
+    var activeDir = 'N';
+    var CAM_TIMEOUT = 8000;  // a dead server can hang for 20 s or more before the browser gives up
+
+    function camsDown() {
+      return camState[activeDir] === 'down' && !Object.keys(camState).some(function (d) { return camState[d] === 'ok'; });
+    }
+    function renderCam() {
+      var down = camState[activeDir] === 'down';
+      document.querySelector('.cam-stage').classList.toggle('is-offline', down);
+      document.getElementById('cam-live-label').textContent = down ? 'Offline' : 'Live';
+      document.getElementById('cam-offline').innerHTML = down
+        ? '<strong>Camera temporarily offline</strong><span>The live view comes back here as soon as the camera does.</span>' : '';
+      document.getElementById('cam-note').textContent = down
+        ? 'We try the camera again every 2 minutes.' : 'The camera image refreshes every 2 minutes.';
+      if (lastStats !== undefined) renderStatus(lastStats);
+    }
+    function setCam(dir, state) {
+      if (camState[dir] === state) return;
+      camState[dir] = state;
+      // One camera down: load the others too, to know if it is just this one.
+      if (state === 'down') cams.forEach(function (img) { img.loading = 'eager'; });
+      renderCam();
+    }
     function showCam(dir) {
+      activeDir = dir;
       document.querySelectorAll('.cam-stage .cam-frame').forEach(function (f) { f.hidden = f.getAttribute('data-dir') !== dir; });
       switchBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-show') === dir ? 'true' : 'false'); });
       document.getElementById('cam-dir-label').textContent = DIR_NAMES[dir];
+      setTimeout(function () { if (!camState[dir]) setCam(dir, 'down'); }, CAM_TIMEOUT);
+      renderCam();
     }
     switchBtns.forEach(function (b) { b.addEventListener('click', function () { showCam(b.getAttribute('data-show')); }); });
-    showCam('N');
 
-    // Refresh the camera images; disable a direction if that camera is unreachable
-    var cams = Array.prototype.slice.call(document.querySelectorAll('img[data-cam]'));
     cams.forEach(function (img) {
       var dir = img.closest('.cam-frame').getAttribute('data-dir');
-      var btn = document.querySelector('.cam-switch button[data-show="' + dir + '"]');
-      img.addEventListener('error', function () { if (btn) btn.disabled = true; });
-      img.addEventListener('load', function () { if (btn) btn.disabled = false; });
+      img.addEventListener('error', function () { setCam(dir, 'down'); });
+      img.addEventListener('load', function () { setCam(dir, 'ok'); });
+      // The first image may have finished before this script ran.
+      if (img.complete && img.naturalWidth) camState[dir] = 'ok';
+      else if (img.complete && img.loading === 'eager') setCam(dir, 'down');
     });
+    showCam('N');
+
+    // Refresh the camera images
     function refreshCams() {
       if (document.visibilityState !== 'visible') return;
       cams.forEach(function (img) {
         var id = img.getAttribute('data-cam');
         img.src = 'https://weather.cs.uit.no/' + id + '/' + id + '_1280.jpg?t=' + Date.now();
       });
-      var active = document.querySelector('.cam-switch button[aria-pressed="true"]');
-      if (active) showCam(active.getAttribute('data-show'));
     }
 
     planTonight();
